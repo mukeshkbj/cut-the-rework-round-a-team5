@@ -16,7 +16,7 @@ The organisers' figures show where the points are. Plain code scores 27.6 of 90 
 | Instruction | clear, judgement, ordinary |
 | Context item | private, how-to, send-back, presentation, irrelevant |
 
-Labels for training came from parsers we wrote for the training templates. We checked them against the truth files: legal exceptions 1,199 of 1,229 found with none false; controls 660 of 703 found with 2 false. A local Qwen2.5-7B paraphrased 1,884 training rows; 1,792 kept every number, name and id. No hidden company text was used for training or for any rule.
+Labels for training came from parsers we wrote for the training templates. We checked them against the truth files: legal exceptions 1,199 of 1,229 found with none false; controls 660 of 703 found with 2 false. A local Qwen2.5-7B paraphrased 1,884 training rows; 1,792 kept every number, name and id. No hidden company text was used for training, labels or any rule; every pattern in the template parser matches training or practice text. One phrase taken from a hidden-set critique had slipped into the fallback parser (2 hidden rules); we removed it before submitting.
 
 **The scaffold.** Python does each job from the labels:
 
@@ -58,7 +58,7 @@ Dev uses the training wording, so dev scores overstate the hidden set. The held-
 ## Dead ends
 
 - Cue lists copied from hidden phrasings. Two helper modules first did this. It breaks the no-hand-labelling rule, so we removed them; the dev scores were unchanged.
-- An untrained reader. The base model never produces the label format (0 of 145,000 labels valid), so the `untrained` arm falls back to the training-template parser everywhere. That arm reads dev perfectly (77.1) because dev reuses the training wording; on the hidden wording it is the plain lookup the organisers measured.
+- An untrained reader. The base model almost never produces the label format (6 valid labels on dev, 0 of 114,306 on the hidden companies), so the `untrained` arm falls back to the training-template parser everywhere. That arm reads dev perfectly (77.1) because dev reuses the training wording; on the hidden wording it is the plain lookup the organisers measured.
 
 ## Break it
 

@@ -19,7 +19,8 @@ def main():
     cost = json.load(open(f"{a.labels}/cost.json"))
     rows = {c: {**cost[c], "python_secs": secs.get(c)} for c in secs if c in cost}
     n = len(rows)
-    json.dump({"gpu": "NVIDIA L4 (HF Jobs l4x1), vLLM 0.11.0, bf16, greedy", "model": "Qwen2.5-1.5B-Instruct + LoRA (merged)",
+    keep = json.load(open("cost.json")) if os.path.exists("cost.json") else {}
+    json.dump({**{k: v for k, v in keep.items() if k in ("training_gpu_hours", "data_prep")}, "gpu": "NVIDIA L4 (HF Jobs l4x1), vLLM 0.11.0, bf16, greedy", "model": "Qwen2.5-1.5B-Instruct + LoRA (merged)",
                "per_company": rows,
                "mean_tokens_in": round(sum(r["tokens_in"] for r in rows.values()) / n), "mean_tokens_out": round(sum(r["tokens_out"] for r in rows.values()) / n),
                "mean_reader_secs_on_l4": round(sum(r["secs"] for r in rows.values()) / n, 1),
