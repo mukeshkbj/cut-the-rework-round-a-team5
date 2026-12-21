@@ -1,9 +1,10 @@
-"""Job 6, staff and upskill. Stdlib only, no model calls.
+"""Job 6, staff and upskill. Stdlib inference, no model calls.
 
     run_job6(company_dir, upstream, out_dir, arm="full")     writes out_dir/job6.jsonl
     gate_failures(company, person_id, rid)                   gate names the person fails for that request
     judge_draft(company, rid, performers)                    (verdict, corrected) for a planted staffing draft
     python -m team5.job6 --set data/dev [--arm off|on|full|curve/n3|all]
+    python -m team5.job6 --fit-ranker out/labels/v2      refits the shared Job 6/8 ranker on train (offline, NumPy and SciPy)
     python -m team5.job6 --fit-reviewer                      refits REVIEW_WEIGHTS on data/train from truth
     python -m team5.job6 --fit [--labels DIR]                refits WEIGHTS on data/train from truth, reading notes through the labels in DIR
 
@@ -12,7 +13,7 @@ corrections.jsonl and no approved_job files. `upstream` is unused: Job 6 depends
 All note wording goes through team5.reader (labels capacity, leaving, refusal, waiver, rumour). Only structure is read here:
 authors, names, request ids and numbers.
 """
-import argparse, datetime as dt, json, math, os, random, re, statistics
+import argparse, collections, datetime as dt, itertools, json, math, os, random, re, statistics
 from team5 import reader
 
 KINDS = ("wfm", "pm", "hr", "tech")
@@ -199,7 +200,145 @@ def upskill(C, r, team):
     return out
 
 
+# A Plackett-Luce model fitted to public train Job 6 decisions. Performers and
+# reviewers share a utility, but have different gates and different teammates.
+# Experience and capacity saturate at five years and 1.5x demand. Extra hours matter
+# most near the request size, especially for a reviewer with no hours gate.
+RANK_FEATURES = ("lvl", "ev", "track", "pref", "task", "team", "dev_pref", "dev_fam", "head")
+RANK_WEIGHTS = {
+    "wfm":  (11.147, 13.377, 8.335, 13.54, 21.601, 13.229, 4.196, 7.357, 18.584, 13.198, 19.230, 10.545),
+    "pm":   (11.224, 13.638, 8.335, 13.54, 40.345, 13.229, 4.168, 8.228, 18.584, 13.198, 18.324, 2.282),
+    "hr":   (11.640, 12.659, 8.335, 13.54, 21.269, 13.229, 9.134, 18.162, 18.584, 13.198, 20.378, 6.445),
+    "tech": (20.153, 24.162, 8.335, 13.54, 22.493, 13.229, 4.252, 6.807, 18.584, 13.198, 17.362, 5.995),
+}
+
+
+def rank_features(staff, pid, r, team):
+    p = staff["P"][pid]
+    features = dict(zip(FEATURES, feats(staff, p, r, team)))
+    years = p["years_in_dept"].get(r["dept"], 0)
+    hours = staff["hours"].get(pid, p["free_hours"])
+    return tuple(features[k] for k in RANK_FEATURES) + (
+        min(years / 5, 1), min(hours / (1.5 * r["hours"]), 1), float(hours >= r["hours"]))
+
+
+def choices(staff, r, row, features=rank_features):
+    """Each role has alternative pick orders. At each pick, put the chosen candidate first."""
+    team = row["performers"]
+    up = [x["person"] for x in row.get("upskill", [])]
+    for review in (False, True):
+        chosen = [row.get("reviewer")] if review else team
+        if not chosen or not chosen[0]: continue
+        eligible = reviewers(staff, r, team) if review else pool(staff, r)
+        if len(eligible) < 2 or not set(chosen).issubset(eligible): continue
+        orders = []
+        # Only upskill preserves selection order. Never assume the sorted
+        # submission order is the order in which teammates were selected.
+        if len(chosen) > 5: continue  # bound factorial work on atypically large teams
+        for order in itertools.permutations(chosen):
+            if not review and [q for q in order if q in up] != up: continue
+            picks = []
+            for i, pid in enumerate(order):
+                rest = team if review else order[:i]
+                candidates = [pid] + [q for q in eligible if q != pid and q not in rest]
+                if len(candidates) > 1:
+                    picks.append([features(staff, q, r, rest) for q in candidates])
+            orders.append(picks)
+        if orders: yield orders
+
+
+def infer_styles(staff, features=rank_features):
+    """Estimate department preferences before departures, demand changes and arrivals."""
+    scores = collections.defaultdict(lambda: dict.fromkeys(KINDS, 0.0))
+    for row in staff["evidence"]:
+        r = staff["R"].get(row["rid"])
+        if not r: continue
+        ll = scores[r["dept"]]
+        for orders in choices(staff, r, row, features):
+            for kind, weights in RANK_WEIGHTS.items():
+                probability = 0.0
+                for picks in orders:
+                    p = 1.0
+                    for cand in picks:
+                        utilities = [dot(weights, x) for x in cand]
+                        p /= sum(math.exp(v - utilities[0]) for v in utilities)
+                    probability += p
+                ll[kind] += math.log(probability + 0.002)  # tolerate occasional noisy approvals
+        if "consult" in row and len(row["performers"]) + bool(row.get("reviewer")) >= 2:
+            # Consultation strongly suggests HR. Its absence is weaker evidence.
+            ll["hr"] += 5.0 if row["consult"] else math.log(1 - P_CONSULT[True])
+    for dept, ll in scores.items():
+        peak = max(ll.values())
+        prob = {k: math.exp(v - peak) for k, v in ll.items()}
+        total = sum(prob.values())
+        staff["post"][dept] = {k: v / total for k, v in prob.items()}
+
+
+def ranked_row(C, r, post, weights, *, prior=None, fresh=frozenset(), features=rank_features):
+    """Pick a team in order. An approved team can be retained across monthly events."""
+    rid = r["rid"]
+    team = []
+
+    def merit(pid):
+        return dot(weights, features(C, pid, r, team))
+
+    remaining = pool(C, r)
+    old = prior["performers"] if prior else []
+    eligible = bool(prior) and len(old) == r["n"] and set(old).issubset(remaining)
+    while remaining and len(team) < r["n"]:
+        pick = max(remaining, key=merit)
+        team.append(pick)
+        remaining.remove(pick)
+
+    # A reviewer loss alone need not displace approved performers. A
+    # newcomer can still win either job, subject to the normal gates.
+    if eligible and not fresh.intersection(team):
+        team, training = old, prior["upskill"]
+    else:
+        training = upskill(C, r, team)
+    reviewer = None
+    if r["need_reviewer"]:
+        candidates = reviewers(C, r, team)
+        if prior and prior["reviewer"] in candidates:
+            candidates = [q for q in candidates if q in fresh or q == prior["reviewer"]]
+        reviewer = max(candidates, default=None, key=merit)
+    escalate = (len(team) < r["n"] or (r["need_reviewer"] and not reviewer)
+                or any((q, rid) in C["waive"] for q in team))
+    return {"rid": rid, "performers": sorted(team), "reviewer": reviewer, "upskill": training,
+            "escalate": escalate, "consult": post["hr"] > 0.5 and len(team) + bool(reviewer) >= 2}
+
+
+def rank_blend(post):
+    return tuple(sum(post[k] * w[i] for k, w in RANK_WEIGHTS.items())
+                 for i in range(len(RANK_FEATURES) + 3))
+
+
+def team_key(row):
+    return tuple(sorted(row["performers"])), row["reviewer"]
+
+
+def proposals(C, r, post):
+    """Accumulate each style's posterior mass by complete team, including the reviewer."""
+    rows = []
+    support = collections.Counter()
+    for kind, weights in RANK_WEIGHTS.items():
+        row = ranked_row(C, r, post, weights)
+        key = team_key(row)
+        support[key] = min(1.0, support[key] + post[kind])
+        rows.append(row)
+    return rows, support
+
+
+def vote(C, r, post):
+    """Choose the most probable complete team, breaking ties with the blended choice."""
+    blended = ranked_row(C, r, post, rank_blend(post))
+    rows, support = proposals(C, r, post)
+    chosen = max([blended, *rows], key=lambda row: support[team_key(row)])
+    return chosen, support[team_key(chosen)]
+
+
 def row_for(C, r, post):
+    if C["fit"]: return vote(C, r, post)[0]
     w = blend(post); team, rev = build_team(C, r, w)
     esc = len(team) < r["n"] or (r["need_reviewer"] and not rev) or any((q, r["rid"]) in C["waive"] for q in team)
     consult = post["hr"] > 0.5 and len(team) + bool(rev) >= 2
@@ -228,6 +367,7 @@ def kind_loglik(C, rows):
 
 
 def posterior(C, dept):
+    if not C["post"] and C.get("fit") and C["evidence"]: infer_styles(C)
     if dept in C["post"]: return C["post"][dept]
     rows = [e for e in C["evidence"] if C["R"].get(e["rid"], {}).get("dept") == dept]
     ll = kind_loglik(C, rows) if rows else dict.fromkeys(KINDS, 0.0); m = max(ll.values()); z = sum(math.exp(v - m) for v in ll.values())
@@ -255,6 +395,9 @@ AGREE = {}   # rid -> chance, under the approver posterior, that the approver wo
 
 def agreement(C, r, post, row):
     """Posterior mass of the approver kinds whose own best team (and reviewer) equals mine."""
+    if C["fit"]:
+        _, support = proposals(C, r, post)
+        return support[team_key(row)]
     same = lambda team, rev: sorted(team) == sorted(row["performers"]) and rev == row["reviewer"]
     return sum(post[k] for k in KINDS if same(*build_team(C, r, WEIGHTS[k])))
 
@@ -263,9 +406,82 @@ def run_job6(company_dir, upstream, out_dir, arm="full"):
     C = load(company_dir, arm); rows = []; AGREE.clear()
     for r in C["R"].values():
         if r["kind"] != "live": continue
-        post = posterior(C, r["dept"]); rows.append(row_for(C, r, post)); AGREE[r["rid"]] = agreement(C, r, post, rows[-1])
+        post = posterior(C, r["dept"])
+        if C["fit"]:
+            row, support = vote(C, r, post)
+        else:
+            # The shared ranker depends on task and team fit. With no human
+            # context, use the original pairwise model and its own agreement.
+            row = row_for(C, r, post)
+            support = agreement(C, r, post, row)
+        rows.append(row)
+        AGREE[r["rid"]] = support
     wr(f"{out_dir}/job6.jsonl", rows)
     return rows
+
+
+def fit_ranker(labels):
+    """Refit RANK_WEIGHTS on train only. NumPy and SciPy are offline dependencies."""
+    import numpy as np
+    from scipy.optimize import minimize
+
+    # Share all coefficients across styles, with regularized offsets for the
+    # skill, task, development and capacity signals that distinguish styles.
+    columns = RANK_FEATURES + ("years", "room", "available")
+    varying = [columns.index(k) for k in ("lvl", "ev", "task", "dev_pref", "dev_fam", "room", "available")]
+    features, starts, order_ids, role_ids, styles = [], [], [], [], []
+    if not os.path.isdir(labels): raise FileNotFoundError(labels)
+    for company in sorted(os.listdir("data/train")):
+        path = f"data/train/{company}"
+        if not os.path.isdir(path): continue
+        reader.CACHE.clear()
+        label_file = f"{labels}/{company}.jsonl"
+        if not os.path.isfile(label_file): raise FileNotFoundError(label_file)
+        reader.load(label_file)
+        staff = load(path, "full")
+        prefs = rd(f"{path}/truth/prefs.json")["staffing"]
+        for rid, row in rd(f"{path}/truth/job6.json")["rows"].items():
+            r = staff["R"][rid]
+            for orders in choices(staff, r, row):
+                role = len(styles)
+                styles.append(prefs[r["dept"]])
+                for order in orders:
+                    for candidates in order:
+                        starts.append(len(features))
+                        order_ids.append(len(role_ids))
+                        features.extend(candidates)
+                    role_ids.append(role)
+
+    # Group candidates into picks, picks into orders and orders into roles.
+    role_ids = np.asarray(role_ids)
+    role_starts = np.r_[0, 1 + np.flatnonzero(np.diff(role_ids))]
+    pick_ids = np.repeat(np.arange(len(starts)), np.diff(starts + [len(features)]))
+    order_per_candidate = np.asarray(order_ids)[pick_ids]
+    kinds = np.asarray(styles)[role_ids[order_per_candidate]]
+    x = np.asarray(features)
+    x -= x[np.asarray(starts)[pick_ids]]
+    x = np.column_stack([x] + [x[:, varying] * (kinds == k)[:, None] for k in KINDS])
+
+    def loss(w):
+        # Negative log likelihood of the unordered team, summing over all
+        # admissible paths. Each path's gradient is weighted by its posterior.
+        z = x @ w
+        peak = np.maximum.reduceat(z, starts)
+        prob = np.exp(z - peak[pick_ids])
+        denom = np.add.reduceat(prob, starts)
+        ll = np.bincount(order_ids, -peak - np.log(denom))
+        best = np.maximum.reduceat(ll, role_starts)
+        mass = np.exp(ll - best[role_ids])
+        total = np.add.reduceat(mass, role_starts)
+        posterior = mass / total[role_ids]
+        gradient = x.T @ ((prob / denom[pick_ids]) * posterior[order_per_candidate])
+        return -(best + np.log(total)).sum() + 0.01 * (w @ w), gradient + 0.02 * w
+
+    result = minimize(loss, np.zeros(x.shape[1]), jac=True, method="L-BFGS-B", options={"ftol": 1e-10})
+    if not result.success: raise RuntimeError(result.message)
+    weights = np.tile(result.x[:len(columns)], (len(KINDS), 1))
+    weights[:, varying] += result.x[len(columns):].reshape(len(KINDS), -1)
+    return dict(zip(KINDS, np.round(weights, 3).tolist()))
 
 
 def fit_reviewer(data="data/train"):
@@ -362,9 +578,11 @@ def show(res):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--set"); ap.add_argument("--arm", default="all"); ap.add_argument("--fit", action="store_true")
+    ap.add_argument("--fit-ranker", metavar="TRAIN_LABEL_DIR")
     ap.add_argument("--fit-reviewer", action="store_true"); ap.add_argument("--labels")
     ap.add_argument("--company"); ap.add_argument("--out"); ap.add_argument("--no-baseline", action="store_true"); a = ap.parse_args()
-    if a.fit_reviewer: print(json.dumps(fit_reviewer()))
+    if a.fit_ranker: print(json.dumps(fit_ranker(a.fit_ranker)))
+    elif a.fit_reviewer: print(json.dumps(fit_reviewer()))
     elif a.fit: print(json.dumps(fit(labels=a.labels)))
     elif a.set: show(evaluate(a.set, ("off", "on", "full", "curve/n1", "curve/n3", "curve/n12") if a.arm == "all" else (a.arm,), not a.no_baseline))
     else: run_job6(a.company, None, a.out, a.arm)
