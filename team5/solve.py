@@ -51,21 +51,22 @@ def solve(co, out, arm="full", labels=None):
     with tempfile.TemporaryDirectory() as tmp:
         cv = view(co, arm, tmp); need = lambda j: j in jobs or (j < max(jobs) and j not in given)
         if need(1): up[1] = run_job1(cv); wr(f"{out}/job1.jsonl", up[1])
+        U = lambda: {**up, **{str(k): v for k, v in up.items()}}
+        import team5.job345 as J
+        if need(3) or need(2):
+            r = job(3, lambda: J.run_job3(cv, up[1], out, "full")); up[3] = r if isinstance(r, list) else rd(f"{out}/job3.jsonl")
         if need(2):
             from team5.job27 import run_job2
-            job(2, lambda: run_job2(cv, up[1], out, "full", {"job3": {}}))
-        if need(3) or need(4) or need(5):
-            import team5.job345 as J
-            for j, fn in ((3, J.run_job3), (4, J.run_job4), (5, J.run_job5)):
-                if need(j):
-                    r = job(j, lambda: fn(cv, up[1], out, "full") if j == 3 else fn(cv, up, out, "full"))
-                    up[j] = r if isinstance(r, list) else rd(f"{out}/job{j}.jsonl")
+            job(2, lambda: run_job2(cv, up[1], out, "full", {"job3": {r["src"]: r for r in up.get(3) or []}}))
+        for j, fn in ((4, J.run_job4), (5, J.run_job5)):
+            if need(j):
+                r = job(j, lambda: fn(cv, U(), out, "full")); up[j] = r if isinstance(r, list) else rd(f"{out}/job{j}.jsonl")
         if need(6):
             from team5.job6 import run_job6
-            r = job(6, lambda: run_job6(cv, up, out, "full")); up[6] = r if isinstance(r, list) else rd(f"{out}/job6.jsonl")
+            r = job(6, lambda: run_job6(cv, U(), out, "full")); up[6] = r if isinstance(r, list) else rd(f"{out}/job6.jsonl")
         if need(7):
             from team5.job27 import run_job7
-            job(7, lambda: run_job7(cv, up, out, "full"))
+            job(7, lambda: run_job7(cv, U(), out, "full"))
         if 8 in jobs:
             from team5.job8 import run_job8
             job(8, lambda: run_job8(cv, {str(j): up.get(j, []) for j in (1, 3, 4, 5, 6)}, out, "full"))

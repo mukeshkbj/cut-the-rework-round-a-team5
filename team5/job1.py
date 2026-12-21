@@ -40,11 +40,11 @@ def run_job1(co):
         pk = (s["pid"], s["entity"])
         if pk in prev and dept.get(prev[pk]) != dept.get(own): tags.append("handoff")
         prev[pk] = own
-        j1.append({"src": s["src"], "process": s["pid"], "group": f"{c[0]}|{c[1]}" if None not in c else s["src"], "owner": own,
+        j1.append({"src": s["src"], "process": s["pid"], "group": f"{s['pid']}|{c[0]}|{c[1]}" if None not in c else s["src"], "owner": own,
                    "reviewer": top["appr"] if top else None, "system": top["sys"] if top else "PAPER", "tags": sorted(tags)})
     for n in notes:
         kind, _, step = reader.note(n["text"]).partition("|")
         pid = find_pid(n["text"]) if kind == "noteonly" else None
         if pid and "none" not in step.split("|"):
-            j1.append({"src": n["nid"], "process": pid, "group": step, "owner": role_in(n["text"]), "reviewer": None, "system": "PAPER", "tags": []})
+            j1.append({"src": n["nid"], "process": pid, "group": f"{pid}|{step}", "owner": role_in(n["text"]), "reviewer": None, "system": "PAPER", "tags": []})
     return j1

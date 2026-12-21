@@ -24,10 +24,11 @@ def answers(cv, up):
     A = {}
     with tempfile.TemporaryDirectory() as tmp:
         v = review_view(cv, tmp); o = f"{tmp}/out"; j1 = run_job1(v); A[1] = {r["src"]: r for r in j1}; U = {1: j1}
-        steps = [(2, lambda: __import__("team5.job27", fromlist=["x"]).run_job2(v, j1, o, "full", {"job3": {}}))]
+        steps = []
         for j in (3, 4, 5):
-            steps.append((j, (lambda j: lambda: getattr(__import__("team5.job345", fromlist=["x"]), f"run_job{j}")(v, j1 if j == 3 else U, o, "full"))(j)))
-        steps.append((6, lambda: __import__("team5.job6", fromlist=["x"]).run_job6(v, U, o, "full")))
+            steps.append((j, (lambda j: lambda: getattr(__import__("team5.job345", fromlist=["x"]), f"run_job{j}")(v, j1 if j == 3 else {**U, **{str(k): x for k, x in U.items()}}, o, "full"))(j)))
+        steps.insert(1, (2, lambda: __import__("team5.job27", fromlist=["x"]).run_job2(v, j1, o, "full", {"job3": {r["src"]: r for r in U.get(3) or []}})))
+        steps.append((6, lambda: __import__("team5.job6", fromlist=["x"]).run_job6(v, {**U, **{str(k): x for k, x in U.items()}}, o, "full")))
         for j, fn in steps:
             try: fn()
             except Exception as e: print(f"  planted: job {j} failed: {type(e).__name__}: {e}")
