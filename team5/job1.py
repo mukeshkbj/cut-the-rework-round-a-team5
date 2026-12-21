@@ -36,7 +36,7 @@ def repair(chk, logs):
             near = [o for o in orphans if None in c or o[0] == c[0] or o[1] == c[1]]
             if len(near) == 1 or (len(lost) == 1 and len(orphans) == 1 and not near and (near := orphans)):
                 o = near[0]; orphans.remove(o)
-                if len(used[pid].get(o, ())) >= len(used[pid].get(c, ())): votes.setdefault(("STEP", s["name"]), set()).add(o)
+                if None in c or len(used[pid].get(o, ())) >= len(used[pid].get(c, ())): votes.setdefault(("STEP", s["name"]), set()).add(o)
                 else:
                     for t in logs[(e, pid, o)]: votes.setdefault(("STEP", t["text"]), set()).add(c)
     for k, v in votes.items():
