@@ -17,11 +17,14 @@ from team5 import reader
 CRITERIA = ["volume", "rework", "complaints", "rekey", "variation", "approval", "amend", "signal"]
 PROFILES = [(0.1, 0.15, 0.35, 0.05, 0.05, 0.2, 0.05, 0.05), (0.05, 0.3, 0.15, 0.05, 0.1, 0.05, 0.25, 0.05),
             (0.3, 0.2, 0.05, 0.15, 0.1, 0.1, 0.05, 0.05), (0.1, 0.1, 0.05, 0.15, 0.1, 0.1, 0.05, 0.35)]
-PRIOR_W = (0.1375, 0.1875, 0.15, 0.1, 0.0875, 0.1125, 0.1, 0.125)  # best single guess when a department has no history
+PRIOR_W = (0.1375, 0.1875, 0.15, 0.1, 0.0875, 0.1125, 0.1, 0.125)  # mean of the four vectors: ranks best when a department has no history
+REPORT_W = (0.1, 0.2, 0.15, 0.15, 0.1, 0.1, 0.15, 0.05)  # what to state then: nearest in L1 to the four vectors (score 0.50, the mean 0.46)
 APPETITE_PRIOR = 1          # approved regulated starts per month when the sponsor history is not readable
 VOLUME_SCALE = 1.132        # log runs vs true process volume
+VOLUME_LEVELS = (40, 120, 300, 800, 2000)  # the only true step volumes in train and dev; each entity logs about 1/entities of them
 TOTAL_SCALE = 1.0975        # log runs vs true company volume
 BAG_MIN, BAG_MARGIN = 1.0, 1.2  # synonym-bag matcher: minimum score and lead over the runner-up
+RATE_PRIOR_RUNS = 15        # pseudo-runs at the company mean rate: sent-back and amended counts are small samples
 AUTO_SHARE_PRIOR = 0.287    # mean automatable share over the train and dev companies
 MODE_W = {"automate": 1.07, "augment": 0.343, "humanize": 0.045}
 APPROVER_ARMS = ("full", "untrained", "card_off")
@@ -190,21 +193,33 @@ class Co:
 
 
 # ======================= Job 2 =======================
+def volume_level(co, runs, rows):
+    """True volume of a step from its log rows: the level nearest to the mean runs per row scaled up to all entities."""
+    return min(VOLUME_LEVELS, key=lambda v: abs(math.log(v / max(1.0, VOLUME_SCALE * len(co.C["entities"]) * runs / max(1, rows)))))
+
+
 def group_features(co):
     """Eight criteria per group (canonical step). Raw values; ranking happens later."""
     F = {g: dict.fromkeys(CRITERIA, 0.0) for g in co.members}
-    agg = defaultdict(lambda: {"runs": 0, "back": 0, "amend": 0, "wait": 0, "sys": set()})
+    agg = defaultdict(lambda: {"runs": 0, "back": 0, "amend": 0, "wait": 0, "rows": 0})
     for x in co.logs:
-        a = agg[x["group"]]; a["runs"] += x["runs"]; a["back"] += x["back"]; a["amend"] += x["amend"]; a["wait"] = max(a["wait"], x["wait"]); a["sys"].add(x["sys"])
+        a = agg[x["group"]]; a["runs"] += x["runs"]; a["back"] += x["back"]; a["amend"] += x["amend"]; a["wait"] = max(a["wait"], x["wait"]); a["rows"] += 1
     cnt = {"complaint": Counter(), "checkin": Counter()}
     for n in co.notes:
         if n["kind"] in cnt:
             g = co.locate_note(n["text"])
             if g: cnt[n["kind"]][g] += 1
+    seen = {x["group"] for x in co.logs}; runs = sum(a["runs"] for a in agg.values()) or 1
+    mu = {k: sum(a[k] for a in agg.values()) / runs for k in ("back", "amend")}
     for g, f in F.items():
-        a = agg[g]; r = max(1, a["runs"]); systems = {co.rows1[s].get("system") for s in co.members[g]}
-        f.update(volume=a["runs"], rework=a["back"] / r, complaints=cnt["complaint"][g], rekey=mean("rekey" in co.rows1[x]["tags"] for x in co.members[g]), variation=len(systems) / len(co.members[g]),
-                 approval=a["wait"], amend=a["amend"] / r, signal=cnt["checkin"][g])
+        a = agg[g]; ways = sum(len({co.rows1[s].get(k) for s in co.members[g]}) for k in ("system", "owner"))
+        f.update(volume=a["runs"] / max(1, a["rows"]), rework=(a["back"] + RATE_PRIOR_RUNS * mu["back"]) / (a["runs"] + RATE_PRIOR_RUNS),
+                 complaints=cnt["complaint"][g], rekey=mean("rekey" in co.rows1[x]["tags"] for x in co.members[g]), variation=ways / len(co.members[g]),
+                 approval=a["wait"], amend=(a["amend"] + RATE_PRIOR_RUNS * mu["amend"]) / (a["runs"] + RATE_PRIOR_RUNS), signal=cnt["checkin"][g])
+    for c in ("volume", "rework", "amend", "approval"):  # a step with no log rows has unknown values, not zero ones
+        med = st.median(F[g][c] for g in seen) if seen else 0.0
+        for g in F:
+            if g not in seen: F[g][c] = med
     return F
 
 
@@ -262,12 +277,14 @@ def run_job2(company_dir, job1_rows, out_dir, arm="full", features=None):
     live = [g for g in co.members if co.kind[co.gpid[g]] == "live"]
     gscore = {g: sum(a * b for a, b in zip(prof.get(co.dept[co.gpid[g]]) or PRIOR_W, R[g])) for g in live}
     wr(f"{out_dir}/job2.jsonl", [{"src": s, "score": round(gscore[co.group_of[s]], 5)} for s in co.rows1 if co.group_of[s] in gscore])
-    pa = estimate_modes(co, features.get("job3") or {}); blind = reader_blind(co) and not features.get("job3"); tm = defaultdict(float); ta = defaultdict(float); tsrc = defaultdict(float)
-    for x in co.logs: tsrc[x["src"]] += x["runs"] * x["mins"]
-    for s, r in co.rows1.items():
-        t = tsrc[s] or mean(tsrc.values()); tm[r["process"]] += t; ta[r["process"]] += t * pa[s]
+    pa = estimate_modes(co, features.get("job3") or {}); blind = reader_blind(co) and not features.get("job3"); tm = defaultdict(float); ta = defaultdict(float); lg = defaultdict(list)
+    for x in co.logs: lg[x["group"]].append(x)
+    time = {g: volume_level(co, sum(x["runs"] for x in v), len(v)) * mean(x["mins"] for x in v) for g, v in lg.items()}  # one step, one weight: volume times minutes
+    fill = st.median(time.values()) if time else 1.0
+    for g, ss in co.members.items():
+        tm[co.gpid[g]] += time.get(g, fill); ta[co.gpid[g]] += time.get(g, fill) * mean(pa[s] for s in ss)
     pids = [p["pid"] for p in co.procs if p["kind"] == "live"]
-    weights = {d["id"]: [round(x, 4) for x in (prof.get(d["id"]) or PRIOR_W)] for d in co.C["depts"]}
+    weights = {d["id"]: [round(x, 4) for x in (prof.get(d["id"]) or REPORT_W)] for d in co.C["depts"]}
     wr(f"{out_dir}/job2_meta.json", {"weights": weights, "automatable": {p: round(ta[p] / tm[p], 4) if tm[p] and not blind else AUTO_SHARE_PRIOR for p in pids}})
     return gscore
 

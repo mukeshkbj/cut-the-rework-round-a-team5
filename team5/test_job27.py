@@ -3,7 +3,7 @@ import glob, json
 from types import SimpleNamespace
 from unittest.mock import patch
 from team5 import job27, job6
-from team5.job27 import PROFILES, read_dependency
+from team5.job27 import PROFILES, PRIOR_W, REPORT_W, read_dependency
 
 names = [("fee billing (bulk)", "PR1"), ("pension transfer", "PR2")]
 cases = {"Fee billing (bulk) depends on Pension transfer; change Pension transfer first.": ("PR2", "PR1"),
@@ -16,6 +16,27 @@ cases = {"Fee billing (bulk) depends on Pension transfer; change Pension transfe
 for text, want in cases.items(): assert read_dependency(text, names) == want, text
 seen = {tuple(w) for f in glob.glob("data/*/*/truth/job2.json") for w in json.load(open(f))["weights"].values()}
 assert seen <= set(PROFILES), seen - set(PROFILES)
+
+def test_hotspot_features():
+    owners = {"a": "r1", "b": "r2", "c": "r1", "d": "r1", "e": "r1"}
+    co = SimpleNamespace(C={"entities": list("12345")}, notes=[], locate_note=lambda text: None,
+                         members={"x": ["a", "b"], "small": ["c"], "big": ["d"], "none": ["e"]},
+                         rows1={s: {"tags": [], "system": "S", "owner": o} for s, o in owners.items()},
+                         logs=[{"group": "x", "runs": 400, "back": 40, "amend": 0, "wait": 4, "sys": "S"},
+                               {"group": "x", "runs": 400, "back": 40, "amend": 0, "wait": 4, "sys": "S"},
+                               {"group": "small", "runs": 1, "back": 1, "amend": 0, "wait": 0, "sys": "S"},
+                               {"group": "big", "runs": 1000, "back": 300, "amend": 0, "wait": 0, "sys": "S"}])
+    F = job27.group_features(co)
+    assert job27.volume_level(co, 800, 2) == 2000 and job27.volume_level(co, 8, 2) == 40
+    assert F["x"]["variation"] == 1.5 and F["small"]["variation"] == 2
+    mean_rate = 381 / 1801
+    assert abs(F["small"]["rework"] - mean_rate) < 0.06 and abs(F["big"]["rework"] - 0.3) < 0.01  # one sent-back run in one proves little
+    assert all(F["none"][c] == job27.st.median(F[g][c] for g in ("x", "small", "big")) for c in ("volume", "rework", "amend", "approval"))
+
+
+def test_reported_weights():
+    score = lambda w: sum(1 - sum(abs(a - b) for a, b in zip(w, p)) for p in PROFILES) / len(PROFILES)
+    assert abs(sum(REPORT_W) - 1) < 1e-9 and score(REPORT_W) > score(PRIOR_W)
 
 
 def test_staffing_risk():
@@ -85,6 +106,8 @@ def test_forecast_replay():
 
 
 if __name__ == "__main__":
+    test_hotspot_features()
+    test_reported_weights()
     test_staffing_risk()
     test_capacity_and_reservations()
     test_handoff_history()
