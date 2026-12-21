@@ -41,5 +41,9 @@ Design: docs/plans/2026-12-21-reader-training-design.md (v2). Training on HF Job
 - Break it posted in #help 12:22 Mon (first row vs majority, D01 repro 99.87 vs 100).
 
 ## Now
+- 21 Dec pm: reader v2 trained (mukeshkbj/ctr2-reader-1.5b-v2, val 99-100%); inference job 6b292f9a running -> out/labels/v2; compare with out/inval.py final v2 (final hidden invalid: NOTE 1266/28968, RULE 56/2538, CTX 25/1923). Keep v2 only if hidden invalid drops and dev chain >= 80.14.
+- Delegates running (shared checkout, disjoint files): Astra job8.py; Sonnet 5.5 job6.py+job345.py; Fable read-only suggestions.
+- Unseen log layout what/who/okayed_by: safe. All readers are positional; all 94,495 log rows across train/dev/hidden fit the 9-field order with valid types.
+- questions.jsonl: scorer fills asked rows with truth then multiplies the job score by (1-.5n/total); ask only rows with P(wrong) above ~0.45. Needs a confidence signal (J6 ranker margin, J4 field confidence). Build after the J4/J6 agent finishes.
 - Targeted paraphrases (para2, capacity/leaving/refusal/waiver/noteonly/dep/legal/habit/rumour) running locally -> retrain v2 -> infer -> keep v2 only if hidden invalid labels drop and dev holds.
 - Then: README (rerun steps), post in #submissions (needs user OK; repo must be visible to judges: user decides public vs invite).
