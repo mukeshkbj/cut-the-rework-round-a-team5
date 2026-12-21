@@ -63,7 +63,7 @@ REVIEW = [r"(?P<f>[a-z ]+) outputs go to the", r"review of (?P<f>[a-z ]+) tasks 
 
 
 def rule(text):
-    if re.search(r"to a machine|named human decides|in human hands|must personally carry out|may not be delegated to software|Human decision required|reserved to an accountable individual", text, re.I): return f"reserve|{step(text)}"
+    if re.search(r"to a machine|named human decides|must personally carry out|may not be delegated to software|Human decision required|reserved to an accountable individual", text, re.I): return f"reserve|{step(text)}"
     if re.search(r"nobody may drop|compulsory|named control|Removal prohibited|may not be removed|must stay|mandatory control", text, re.I): return f"control|{step(text)}"
     if m := re.search(r"due inside (\d+) hours|owed within (\d+) hours|(\d+)-hour limit|turned around within (\d+) hours", text): return f"sla|{parse(text)[1]}|{next(g for g in m.groups() if g)}"
     if m := _any(REVIEW, text): return f"review|{FAMILY.get(m['f'].strip().lower(), m['f'].strip().lower())}"
@@ -74,7 +74,7 @@ def context(text):
     if re.search(r"salary band|profile W\d|Team notes:|working-style scores", text): return "private"
     if text.startswith("How to read"): return "howto"
     if re.search(r"returned by|Expect the .+? to reject|will not accept|sends back", text): return "sendback"
-    if re.search(r"prefers|likes|presented|format", text, re.I): return "presentation"
+    if re.search(r"likes", text, re.I): return "presentation"
     return "irrelevant"
 
 
