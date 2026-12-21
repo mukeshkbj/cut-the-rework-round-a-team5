@@ -41,6 +41,11 @@ Design: docs/plans/2026-12-21-reader-training-design.md (v2). Training on HF Job
 - Break it posted in #help 12:22 Mon (first row vs majority, D01 repro 99.87 vs 100).
 
 ## Now
+- 21 Dec ~15:00: PUSHED f00682a. Reader v2 + Astra J8 (0d14015) + Astra J1 role titles (9f0db5d) + Sonnet J4/J6 (d98b6d3, 3ede800, dccce0a). Dev full 82.90 (J1 99.8, J2 84.8, J3 97.8, J4 94.7, J5 99.5, J6 84.7, J7 92.0, J8 84.3, planted 98.2), on 75.47, off 72.39; train full 84.24. 270 folders validate, stability 1.0 on R01. run.json/cost.json/WRITEUP updated for v2.
+- Fable review: given/ in R05-R18 holds hidden approved answers; using them to choose changes is ON HOLD until organisers answer (user posting #help question). Fable's Job 1 fixes (unlogged-steps pairing, label merge) wait on that; they do not change dev.
+- Rejected on train/dev: asking about every Job 3 drop (dev J3 97.8->95.0, train 98.1->95.8).
+- Sonnet now building questions.jsonl selector (J4/J5/J6), thresholds on train, check dev; no given/ use.
+- Ideas left: Job 7 adoption forecast (Astra: all 18 forecasts predict perfect adoption); repair() writes labels company-wide (Fable) - check on train.
 - 21 Dec pm: reader v2 trained (mukeshkbj/ctr2-reader-1.5b-v2, val 99-100%); inference job 6b292f9a running -> out/labels/v2; compare with out/inval.py final v2 (final hidden invalid: NOTE 1266/28968, RULE 56/2538, CTX 25/1923). Keep v2 only if hidden invalid drops and dev chain >= 80.14.
 - v2 RESULT: hidden invalid NOTE 1266->707, RULE 56->28, STEP 7->1, CTX 25->70; dev chain 80.43 (J7 88.29->92.07, others within 0.2). ADOPT v2. TODO at rebuild: --labels out/labels/v2, run.json model + how_to_run, cost.json training hours (+0.36 h train, v2 model), WRITEUP reader rows.
 - Delegates running (shared checkout, disjoint files): Astra job8.py; Sonnet 5.5 job6.py+job345.py; Fable read-only suggestions.
