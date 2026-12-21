@@ -32,7 +32,14 @@ def instr(text): return _get("INSTR", text, gold.instr)
 def context(text): return _get("CTX", text, gold.context)
 
 
+STEP_HEADS = {"legal", "habit", "stuck", "complaint", "noteonly", "control", "reserve"}
+
+
 def pair(text):
-    """(action, object) or (None, None)."""
-    a, _, o = step(text).partition("|")
+    """(action, object) or (None, None). For a note or rule the reader has labelled, the step comes from that label."""
+    lab = CACHE.get(("STEP", text))
+    if lab is None:
+        parts = (CACHE.get(("NOTE", text)) or CACHE.get(("RULE", text)) or "").split("|")
+        if parts[0] in STEP_HEADS and len(parts) == 3: lab = f"{parts[1]}|{parts[2]}"
+    a, _, o = (lab or gold.step(text)).partition("|")
     return (a, o) if a != "none" and o else (None, None)

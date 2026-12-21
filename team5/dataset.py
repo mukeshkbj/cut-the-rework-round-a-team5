@@ -58,8 +58,10 @@ def split_of(company, task, text, label, hold, held_fams):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default="out/reader_data"); ap.add_argument("--cap", type=int, default=60)
-    a = ap.parse_args(); rnd = random.Random(0); hold = held_surfaces()
-    held_fams = {(k, i) for k, pats in FAMILIES.items() for i in range(len(pats)) if len(pats) >= 3 and i % 3 == 2}
+    ap.add_argument("--all", action="store_true", help="final model: nothing held out")
+    a = ap.parse_args(); rnd = random.Random(0); hold = set() if a.all else held_surfaces()
+    held_fams = set() if a.all else {(k, i) for k, pats in FAMILIES.items() for i in range(len(pats)) if len(pats) >= 3 and i % 3 == 2}
+    if a.all: HOLD_COMPANIES.clear()
     rows, seen = defaultdict(list), set()
     for c in sorted(glob.glob("data/train/*")):
         for task, text, label in texts(c):

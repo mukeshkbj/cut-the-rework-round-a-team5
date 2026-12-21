@@ -69,7 +69,7 @@ def read_event(rec, co):
             return {"kind": "none"}
         if rec.get("source") == "regulation" and reader.rule(text).startswith("reserve|"):
             pid = next((p for n, p in co["procs"] if n in text), None)
-            return {"kind": "reserve", "pid": pid, "step": co["parse"](text.replace(next((n for n, p in co["procs"] if p == pid), ""), " ")) if pid else (None, None)}
+            return {"kind": "reserve", "pid": pid, "step": reader.pair(text) if pid else (None, None)}
         return {"kind": "none"}
     if rec.get("kind") == "checkin" and rec.get("author"):
         kind, _, val = reader.note(text).partition("|")
@@ -107,7 +107,7 @@ def load_company(cdir, arm):
         parse = lambda s: (None, None)
     C = {"dir": cdir, "co": co, "procs_rows": procs, "kind": {p["pid"]: p["kind"] for p in procs}, "chk": rd(f"{cdir}/checklists.jsonl", []),
          "people": {p["id"]: dict(p) for p in rd(f"{cdir}/people.jsonl", [])}, "agents": {a["aid"]: a for a in rd(f"{cdir}/agents.jsonl", [])},
-         "reqs": {r["rid"]: r for r in rd(f"{cdir}/requests.jsonl", [])}, "items": rd(f"{cdir}/context_items.jsonl", []), "parse": parse}
+         "reqs": {r["rid"]: r for r in rd(f"{cdir}/requests.jsonl", [])}, "items": rd(f"{cdir}/context_items.jsonl", []), "parse": reader.pair}
     C["alog"] = {(a["aid"], a["family"]): [a["runs"], a["errors"]] for a in rd(f"{cdir}/agent_logs.jsonl", [])}
     C["names"] = sorted(((p["name"], pid) for pid, p in C["people"].items()), key=lambda x: -len(x[0]))
     C["procs"] = sorted(((p["name"], p["pid"]) for p in procs), key=lambda x: -len(x[0]))

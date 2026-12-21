@@ -164,8 +164,9 @@ class Co:
         pid = self.process_in(text)
         if not pid: return None
         gids = [g for g, p in self.gpid.items() if p == pid]
-        for _, _, n in mentions(text, self.names): text = re.sub(re.escape(n), " ", text, flags=re.I)
         k = read_step_key(text)
+        for _, _, n in mentions(text, self.names): text = re.sub(re.escape(n), " ", text, flags=re.I)
+        if None in k: k = read_step_key(text)
         if None not in k:
             hit = [g for g in gids if any(read_step_key(self.chk[s]["name"]) == k for s in self.members[g] if s in self.chk)]
             return hit[0] if hit else self.best_group(pid, tokens(text), 2 * BAG_MIN, 1.1 * BAG_MARGIN)
