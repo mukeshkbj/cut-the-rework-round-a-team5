@@ -3,7 +3,7 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
-from team5 import job6, reader
+from team5 import job6, job8, reader
 from team5.job8 import Staffing, load_company, read_event, rd, run_job8, wr
 
 
@@ -24,17 +24,15 @@ def test_surge_and_approver():
 
 
 def test_approved_team_survives_reviewer_departure():
-    request = {"dept": "D", "kind": "live", "n": 1, "need_reviewer": True}
+    request = {"dept": "D", "rid": "RQ1", "kind": "live", "n": 1, "need_reviewer": True}
     company = {"dir": "", "reqs": {"RQ1": request}, "human": {}}
     prior = {"rid": "RQ1", "performers": ["P1"], "reviewer": "gone", "upskill": []}
     staff = {"P": {"P1": {}, "P2": {}, "P3": {}}, "evidence": [], "waive": set(), "post": {}}
-    ranked = {"performers": ["P2"], "reviewer": "P3", "upskill": []}
     with (patch.object(job6, "load", return_value=staff),
-          patch.object(job6, "posterior", return_value={"hr": 0.0}),
-          patch.object(job6, "row_for", side_effect=lambda *_: dict(ranked)),
-          patch.object(job6, "gate_failures", return_value=[]),
+          patch.object(job6, "pool", side_effect=lambda *_: ["P2", "P1"]),
+          patch.object(job6, "upskill", return_value=[]),
           patch.object(job6, "reviewers", return_value=["P3"]),
-          patch.object(job6, "reviewer_features", return_value=())):
+          patch.object(job8, "rank_features", side_effect=lambda _, pid, *args: (float(pid == "P2"),))):
         st = Staffing(company, [prior], "full", approved=True)
         assert staff["evidence"] == [prior]
         result = st.refill(prior, set(), reset=False)
@@ -44,6 +42,60 @@ def test_approved_team_survives_reviewer_departure():
         staff["evidence"].clear()
         Staffing(company, [prior], "full", approved=False)
         assert staff["evidence"] == []
+
+
+def test_style_inference_and_order():
+    request = {"dept": "D", "rid": "R"}
+    # A high task fit can outweigh a skill lead for a PM, but not for tech.
+    def features(staff, pid, r, team):
+        return (float(pid == "A"), float(pid == "A"), 0, 0, float(pid == "B"), 0, 0, 0, 0, 0, 0, 0)
+
+    chosen = {"rid": "R", "performers": ["B"], "reviewer": None}
+    staff = {"R": {"R": request}, "evidence": [chosen], "post": {}}
+    with (patch.object(job6, "pool", return_value=["A", "B", "C"]),
+          patch.object(job8, "rank_features", side_effect=features)):
+        job8.infer_styles(staff)
+        post = staff["post"]["D"]
+        assert post["pm"] > post["tech"] and abs(sum(post.values()) - 1.0) < 1e-9
+        pair = {**chosen, "performers": ["A", "B"]}
+        assert len(next(job8.choices(staff, request, pair))) == 2
+        pair["upskill"] = [{"person": "B"}, {"person": "A"}]
+        orders = next(job8.choices(staff, request, pair))
+        assert len(orders) == 1 and orders[0][0][0] == features(staff, "B", request, [])
+        # A mismatched historical pool cannot justify an inferred preference.
+        assert not list(job8.choices(staff, request, {**chosen, "performers": ["absent"]}))
+
+
+def test_rank_saturation():
+    request = {"dept": "D", "hours": 8}
+    staff = {"P": {"A": {"free_hours": 24, "years_in_dept": {"D": 8}}}, "hours": {}}
+    with patch.object(job6, "feats", return_value=(0,) * len(job6.FEATURES)):
+        assert job8.rank_features(staff, "A", request, [])[-3:] == (1, 1, 1)
+        staff["hours"]["A"] = 6
+        assert job8.rank_features(staff, "A", request, [])[-3:] == (1, 0.5, 0)
+
+
+def test_sequential_refill():
+    request = {"dept": "D", "rid": "R", "n": 2, "kind": "live", "need_reviewer": True}
+    company = {"dir": "", "reqs": {"R": request}, "human": {}}
+    prior = {"rid": "R", "performers": ["gone"], "reviewer": None, "upskill": []}
+    staff = {"evidence": [], "waive": set(), "post": {}}
+
+    def features(staff, pid, r, team):
+        # The first choice changes the team fit of the next candidate.
+        return (0, 0, {"A": 0.7, "B": 0.6, "C": 0.5}[pid], 0, 0, float(pid == "C" and "A" in team)) + (0,) * 6
+
+    with (patch.object(job6, "load", return_value=staff),
+          patch.object(job6, "pool", return_value=["A", "B", "C"]),
+          patch.object(job6, "reviewers", return_value=["B"]) as reviewers,
+          patch.object(job6, "upskill", return_value=[]),
+          patch.object(job8, "rank_features", side_effect=features)):
+        st = Staffing(company, [prior], "off", approved=False)
+        st.change_approver("D", "hr")
+        result = st.refill(prior, set(), reset=True)
+        assert result["performers"] == ["A", "C"] and result["reviewer"] == "B"
+        reviewers.assert_called_once_with(staff, request, ["A", "C"])
+        assert result["consult"] and not result["escalate"]
 
 
 def test_monthly_control_and_failure():
@@ -87,5 +139,8 @@ if __name__ == "__main__":
     test_rumour_and_leave()
     test_surge_and_approver()
     test_approved_team_survives_reviewer_departure()
+    test_style_inference_and_order()
+    test_rank_saturation()
+    test_sequential_refill()
     test_monthly_control_and_failure()
     print("ok")
