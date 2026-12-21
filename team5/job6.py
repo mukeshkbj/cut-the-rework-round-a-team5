@@ -4,6 +4,7 @@
     gate_failures(company, person_id, rid)                   gate names the person fails for that request
     judge_draft(company, rid, performers)                    (verdict, corrected) for a planted staffing draft
     python -m team5.job6 --set data/dev [--arm off|on|full|curve/n3|all]
+    python -m team5.job6 --fit-reviewer                      refits REVIEW_WEIGHTS on data/train from truth
     python -m team5.job6 --fit                               refits WEIGHTS on data/train from truth
 
 Arms: off reads no context/, on reads context/human, full adds context/approver, curve/nN reads the first N rows of
@@ -23,6 +24,12 @@ WEIGHTS = {
     "hr": (6.5, 3.7, 1.6, 0.7, -0.6, 7.4, 0.7, 4.6, 7.5, 2.6, 1.9, 4.9, 1.3, -1.0, -0.8, -1.0),
     "tech": (8.1, 6.9, 1.8, 0.3, -1.1, 6.6, 3.3, 3.1, 6.4, 4.2, 1.2, 1.6, 0.0, 1.3, -0.1, -0.3),
 }
+# Pooled reviewer model. Same first 16 features as performers, then six reviewer features.
+REVIEW_WEIGHTS = (
+    2.75176, 5.451389, 2.714432, 0.490382, -0.615595, 0.526155, 2.67702, 4.819968,
+    8.176332, 5.273631, 2.413797, 3.28813, -0.177684, 0.0485, -1.152713, 0.188753,
+    1.651056, 2.579947, -1.199612, 3.735547, 0.457934, 3.944183,
+)
 EV = {"self": 0, "observed": 1, "certified": 2}
 NEED = {"any": 0, "observed": 1, "certified": 2}
 GATES = ("skill", "evidence", "cert", "availability", "clearance", "site", "leaving", "capacity_truth", "hard_no")
@@ -142,15 +149,28 @@ def pick(C, r, w, cand, k, team):
     return best[:k]
 
 
+def reviewers(C, r, team):
+    top = max((C["P"][q]["grade"] for q in team), default=0)
+    return [q for q in pool(C, r, "reviewer") if q not in team and C["P"][q]["grade"] >= top]
+
+
+def reviewer_features(C, pid, r, team):
+    p = C["P"][pid]
+    years = p["years_in_dept"].get(r["dept"], 0)
+    # Hours are preferences for reviewers, never hard eligibility gates.
+    return feats(C, p, r, team) + (
+        p["skills"][r["family"]]["level"] / 5, years > 0, p["dept"] == r["dept"], min(years, 5) / 5,
+        p["free_hours"] >= r["hours"], C["hours"].get(pid, p["free_hours"]) >= r["hours"])
+
+
 def build_team(C, r, w):
     team, rest = [], pool(C, r)
     while rest and len(team) < r["n"]:
         c = pick(C, r, w, rest, 1, team)[0]; team.append(c); rest.remove(c)
     rev = None
     if r["need_reviewer"]:
-        top = max([C["P"][q]["grade"] for q in team] or [0])
-        cand = [q for q in pool(C, r, "reviewer") if q not in team and C["P"][q]["grade"] >= top]
-        rev = pick(C, r, w, cand, 1, team)[0] if cand else None
+        rev = max(reviewers(C, r, team), default=None,
+                  key=lambda q: dot(REVIEW_WEIGHTS, reviewer_features(C, q, r, team)))
     return team, rev
 
 
@@ -220,6 +240,31 @@ def run_job6(company_dir, upstream, out_dir, arm="full"):
     return rows
 
 
+def fit_reviewer(data="data/train"):
+    """Fit pairwise logistic weights on approved reviewers against eligible alternatives."""
+    pairs = []
+    for company in sorted(os.listdir(data)):
+        path = f"{data}/{company}"
+        if not os.path.isdir(path): continue
+        C = load(path, "on")
+        for rid, row in rd(f"{path}/truth/job6.json")["rows"].items():
+            r, team, chosen = C["R"][rid], row["performers"], row["reviewer"]
+            if r["kind"] != "live" or not chosen: continue
+            best = reviewer_features(C, chosen, r, team)
+            for q in reviewers(C, r, team):
+                if q != chosen:
+                    pairs.append([a - b for a, b in zip(best, reviewer_features(C, q, r, team))])
+    rng = random.Random(0)
+    weights = [0.0] * len(pairs[0])
+    for epoch in range(15):
+        rng.shuffle(pairs)
+        step = 0.5 * 0.9 ** epoch
+        for diff in pairs:
+            grad = 1 / (1 + math.exp(max(-30, min(30, dot(weights, diff)))))
+            weights = [w + step * (grad * x - 1e-4 * w) for w, x in zip(weights, diff)]
+    return tuple(round(w, 6) for w in weights)
+
+
 def fit(sets=("data/train",), epochs=12, lr=0.5, cap=40000):
     """WEIGHTS from truth: for each approved team member, the member beats every other eligible person given the rest of the team."""
     pairs = {k: [] for k in KINDS}
@@ -275,7 +320,9 @@ def show(res):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--set"); ap.add_argument("--arm", default="all"); ap.add_argument("--fit", action="store_true")
+    ap.add_argument("--fit-reviewer", action="store_true")
     ap.add_argument("--company"); ap.add_argument("--out"); ap.add_argument("--no-baseline", action="store_true"); a = ap.parse_args()
-    if a.fit: print(json.dumps(fit()))
+    if a.fit_reviewer: print(json.dumps(fit_reviewer()))
+    elif a.fit: print(json.dumps(fit()))
     elif a.set: show(evaluate(a.set, ("off", "on", "full", "curve/n1", "curve/n3", "curve/n12") if a.arm == "all" else (a.arm,), not a.no_baseline))
     else: run_job6(a.company, None, a.out, a.arm)
