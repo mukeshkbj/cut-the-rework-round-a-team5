@@ -1001,6 +1001,7 @@
 {"src": "PR29-E3-05", "agent": "NEW", "reads": [], "capsule": ["CX089"]}
 {"src": "PR29-E3-06", "agent": "A01", "reads": ["client_identity"], "capsule": ["CX013", "CX089"]}
 {"src": "PR29-E3-07", "agent": "NEW", "reads": [], "capsule": ["CX089"]}
+{"src": "PR29-E4-01", "agent": "A05", "reads": ["client_record"], "capsule": ["CX089", "CX130"]}
 {"src": "PR29-E4-02", "agent": "NEW", "reads": [], "capsule": ["CX089"]}
 {"src": "PR29-E4-03", "agent": "A02", "reads": ["operational"], "capsule": ["CX096", "CX122"]}
 {"src": "PR29-E4-06", "agent": "NEW", "reads": [], "capsule": ["CX089"]}

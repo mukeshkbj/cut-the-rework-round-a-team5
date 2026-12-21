@@ -35,6 +35,8 @@ Design: docs/plans/2026-12-21-reader-training-design.md (v2). Training on HF Job
 - reader.valid(): labels of the wrong shape fall back to the template parser (final reader: 1,278 invalid notes on dev+hidden, mostly "stuck|update|<n>", probably capacity notes in new phrasings).
 - Step repair (job1.repair_cache, run twice per company in solve): pairs steps without logs with orphan log labels. Train w/ held-out reader: J1 96.07 -> 98.04. Hidden distinct labels/process 21.5 -> 19.2 (dev 15.7).
 - DEV, final reader: full 77.01, on 70.83, off 69.29; untrained arm (template fallback) 77.08.
+- DEV after GPT review fixes (J6 reviewer ranker, capacity_hint, J8 staffing refills, planted J7/J8 drafts): full 80.14 (J1 97.96, J2 85.02, J3 97.86, J4 86.22, J5 98.46, J6 79.84, J7 88.29, J8 78.41, planted 97.81), on 72.78, off 70.55. Hidden rebuild with TEAM5_STRICT=1: 270 folders, validator 0 problems.
+- para2 paraphrases done: out/reader_all/para2.jsonl, 903 rows (reader v2 not trained yet).
 - SUBMISSION (9da3a12, pushed to private repo github.com/mukeshkbj/cut-the-rework-round-a-team5): 15 arms x 18 hidden companies, validator 0 problems; stability 1.0; cost.json: 217k tokens in / 31k out / 9.6 s L4 reader + 1.7 s CPU per company.
 - Break it posted in #help 12:22 Mon (first row vs majority, D01 repro 99.87 vs 100).
 

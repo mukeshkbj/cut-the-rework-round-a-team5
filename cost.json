@@ -1,4 +1,10 @@
 {
+ "training_gpu_hours": {
+  "total": 0.91,
+  "note": "Sum of LoRA training time: 1.5B bake-off 791 s (L4), 3B bake-off 1,254 s (A10G, not used), final 1.5B 1,238 s (L4). About 1.4 GPU hours including model loading and evaluation.",
+  "final_model_only": 0.34
+ },
+ "data_prep": "Paraphrases from a local Qwen2.5-7B-Instruct (Ollama, Apple M4 Pro): about 1.5 hours.",
  "gpu": "NVIDIA L4 (HF Jobs l4x1), vLLM 0.11.0, bf16, greedy",
  "model": "Qwen2.5-1.5B-Instruct + LoRA (merged)",
  "per_company": {
@@ -7,136 +13,130 @@
    "secs": 9.4,
    "tokens_in": 201311,
    "tokens_out": 28883,
-   "python_secs": 2.65
+   "python_secs": 2.64
   },
   "R02": {
    "texts": 4842,
    "secs": 7.5,
    "tokens_in": 169853,
    "tokens_out": 23713,
-   "python_secs": 2.23
+   "python_secs": 2.17
   },
   "R03": {
    "texts": 6337,
    "secs": 9.2,
    "tokens_in": 215245,
    "tokens_out": 30310,
-   "python_secs": 2.96
+   "python_secs": 2.88
   },
   "R04": {
    "texts": 5926,
    "secs": 8.9,
    "tokens_in": 202007,
    "tokens_out": 28727,
-   "python_secs": 2.55
+   "python_secs": 2.48
   },
   "R05": {
    "texts": 7441,
    "secs": 11.4,
    "tokens_in": 254926,
    "tokens_out": 36616,
-   "python_secs": 2.27
+   "python_secs": 2.29
   },
   "R06": {
    "texts": 5506,
    "secs": 8.4,
    "tokens_in": 191595,
    "tokens_out": 26818,
-   "python_secs": 1.41
+   "python_secs": 1.45
   },
   "R07": {
    "texts": 6648,
    "secs": 10.2,
    "tokens_in": 229796,
    "tokens_out": 32866,
-   "python_secs": 1.31
+   "python_secs": 0.66
   },
   "R08": {
    "texts": 6338,
    "secs": 9.2,
    "tokens_in": 213112,
    "tokens_out": 30501,
-   "python_secs": 1.23
+   "python_secs": 0.6
   },
   "R09": {
    "texts": 4883,
    "secs": 7.4,
    "tokens_in": 169566,
    "tokens_out": 23657,
-   "python_secs": 0.9
+   "python_secs": 0.38
   },
   "R10": {
    "texts": 5526,
    "secs": 8.3,
    "tokens_in": 188073,
    "tokens_out": 26694,
-   "python_secs": 0.87
+   "python_secs": 0.39
   },
   "R11": {
    "texts": 8143,
    "secs": 12.5,
    "tokens_in": 275034,
    "tokens_out": 40100,
-   "python_secs": 1.58
+   "python_secs": 0.63
   },
   "R12": {
    "texts": 6537,
    "secs": 9.8,
    "tokens_in": 220999,
    "tokens_out": 31514,
-   "python_secs": 1.26
+   "python_secs": 0.43
   },
   "R13": {
    "texts": 5171,
    "secs": 8.1,
    "tokens_in": 181818,
    "tokens_out": 25447,
-   "python_secs": 1.15
+   "python_secs": 0.41
   },
   "R14": {
    "texts": 9503,
    "secs": 14.4,
    "tokens_in": 318355,
    "tokens_out": 46261,
-   "python_secs": 2.12
+   "python_secs": 0.81
   },
   "R15": {
    "texts": 5981,
    "secs": 9.3,
    "tokens_in": 206568,
    "tokens_out": 29372,
-   "python_secs": 1.63
+   "python_secs": 0.98
   },
   "R16": {
    "texts": 6547,
    "secs": 9.7,
    "tokens_in": 218617,
    "tokens_out": 31316,
-   "python_secs": 1.52
+   "python_secs": 0.9
   },
   "R17": {
    "texts": 6959,
    "secs": 10.7,
    "tokens_in": 236990,
    "tokens_out": 34195,
-   "python_secs": 1.47
+   "python_secs": 0.6
   },
   "R18": {
    "texts": 6252,
    "secs": 9.3,
    "tokens_in": 210689,
    "tokens_out": 29586,
-   "python_secs": 1.65
+   "python_secs": 0.78
   }
  },
  "mean_tokens_in": 216920,
  "mean_tokens_out": 30921,
  "mean_reader_secs_on_l4": 9.6,
- "mean_python_secs_cpu": 1.71,
- "training_gpu_hours": {
-  "total": 0.91,
-  "note": "Sum of LoRA training time: 1.5B bake-off 791 s (L4), 3B bake-off 1,254 s (A10G, not used), final 1.5B 1,238 s (L4). About 1.4 GPU hours including model loading and evaluation.",
-  "final_model_only": 0.34
- },
- "data_prep": "Paraphrases from a local Qwen2.5-7B-Instruct (Ollama, Apple M4 Pro): about 1.5 hours."
+ "mean_python_secs_cpu": 1.19
 }

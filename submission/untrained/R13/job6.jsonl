@@ -9,12 +9,12 @@
 {"rid": "RQ23", "performers": [], "reviewer": "P0781", "escalate": true, "consult": false, "upskill": []}
 {"rid": "RQ24", "performers": ["P0105", "P1045"], "reviewer": "P0243", "escalate": false, "consult": false, "upskill": [{"person": "P0105", "skill": "scheduling", "weeks": 8}]}
 {"rid": "RQ25", "performers": ["P0391", "P0628", "P0911"], "reviewer": "P0384", "escalate": false, "consult": false, "upskill": [{"person": "P0391", "skill": "verification", "weeks": 8}, {"person": "P0911", "skill": "verification", "weeks": 8}, {"person": "P0628", "skill": "verification", "weeks": 8}]}
-{"rid": "RQ26", "performers": ["P1038"], "reviewer": "P0458", "escalate": false, "consult": false, "upskill": []}
+{"rid": "RQ26", "performers": ["P0458"], "reviewer": "P1034", "escalate": false, "consult": false, "upskill": []}
 {"rid": "RQ27", "performers": ["P0795"], "reviewer": null, "escalate": false, "consult": false, "upskill": []}
 {"rid": "RQ28", "performers": ["P0742"], "reviewer": "P0838", "escalate": false, "consult": true, "upskill": []}
 {"rid": "RQ29", "performers": ["P0841"], "reviewer": null, "escalate": true, "consult": false, "upskill": [{"person": "P0841", "skill": "reconciliation", "weeks": 8}]}
-{"rid": "RQ30", "performers": ["P0065"], "reviewer": "P0961", "escalate": false, "consult": false, "upskill": [{"person": "P0065", "skill": "communication", "weeks": 8}]}
-{"rid": "RQ31", "performers": ["P0459"], "reviewer": "P0566", "escalate": false, "consult": false, "upskill": []}
+{"rid": "RQ30", "performers": ["P0065"], "reviewer": "P1070", "escalate": false, "consult": false, "upskill": [{"person": "P0065", "skill": "communication", "weeks": 8}]}
+{"rid": "RQ31", "performers": ["P0353"], "reviewer": "P0724", "escalate": false, "consult": false, "upskill": []}
 {"rid": "RQ32", "performers": ["P0654"], "reviewer": null, "escalate": true, "consult": false, "upskill": [{"person": "P0654", "skill": "intake", "weeks": 8}]}
 {"rid": "RQ33", "performers": ["P0085", "P0162", "P0822"], "reviewer": null, "escalate": false, "consult": false, "upskill": [{"person": "P0822", "skill": "verification", "weeks": 8}]}
 {"rid": "RQ34", "performers": ["P0499"], "reviewer": null, "escalate": true, "consult": false, "upskill": [{"person": "P0499", "skill": "communication", "weeks": 8}]}

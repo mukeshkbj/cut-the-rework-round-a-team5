@@ -1013,7 +1013,7 @@
 {"src": "PR38-E3-06", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR38-E3-07", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR38-E3-09", "keep": true, "mode": "augment", "exception": false}
-{"src": "PR39-E1-01", "keep": true, "mode": "humanize", "exception": false}
+{"src": "PR39-E1-01", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR39-E1-02", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR39-E1-03", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR39-E1-04", "keep": true, "mode": "augment", "exception": false}

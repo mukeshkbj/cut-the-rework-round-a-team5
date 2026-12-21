@@ -948,6 +948,7 @@
 {"src": "PR38-E3-06", "agent": "NEW", "reads": [], "capsule": ["CX071"]}
 {"src": "PR38-E3-07", "agent": "A08", "reads": ["risk"], "capsule": ["CX071", "CX142"]}
 {"src": "PR38-E3-09", "agent": "NEW", "reads": [], "capsule": ["CX071"]}
+{"src": "PR39-E1-01", "agent": "A05", "reads": ["case_notes"], "capsule": ["CX031", "CX070"]}
 {"src": "PR39-E1-02", "agent": "NEW", "reads": [], "capsule": ["CX002"]}
 {"src": "PR39-E1-03", "agent": "NEW", "reads": [], "capsule": ["CX002"]}
 {"src": "PR39-E1-04", "agent": "NEW", "reads": [], "capsule": ["CX002"]}

@@ -170,11 +170,11 @@
 {"src": "PR09-E3-03", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR09-E4-03", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR09-E5-02", "keep": true, "mode": "augment", "exception": false}
-{"src": "PR09-E1-04", "keep": true, "mode": "humanize", "exception": false}
-{"src": "PR09-E2-04", "keep": true, "mode": "humanize", "exception": false}
-{"src": "PR09-E3-04", "keep": true, "mode": "humanize", "exception": false}
-{"src": "PR09-E4-04", "keep": true, "mode": "humanize", "exception": false}
-{"src": "PR09-E5-04", "keep": true, "mode": "humanize", "exception": false}
+{"src": "PR09-E1-04", "keep": true, "mode": "augment", "exception": false}
+{"src": "PR09-E2-04", "keep": true, "mode": "augment", "exception": false}
+{"src": "PR09-E3-04", "keep": true, "mode": "augment", "exception": false}
+{"src": "PR09-E4-04", "keep": true, "mode": "augment", "exception": false}
+{"src": "PR09-E5-04", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR09-E1-05", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR09-E2-05", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR09-E3-05", "keep": true, "mode": "augment", "exception": false}

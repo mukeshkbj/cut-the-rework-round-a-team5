@@ -36,9 +36,8 @@ Each arm runs the same code on a filtered view of the company folder.
 |---|---|
 | Reader, held out (synonyms / companies / phrasings) | 96.1% / 92.1% / 79.8% |
 | Phrasing errors that were complaint vs check-in | 1,082 of 1,198 (the note kind is in the file, so no job uses that part) |
-| Dev chain, full arm, trained reader | 77.0 of 90 (plain code 47.0) |
-| Dev chain, exact template reader | 77.2 of 90 |
-| Dev arms off / on / full | 69.3 / 70.8 / 77.0 |
+| Dev chain, full arm, trained reader | 80.1 of 90 (plain code 47.0; 77.0 before the review fixes) |
+| Dev arms off / on / full | 70.6 / 72.8 / 80.1 |
 | Cost per company | reader on an L4: 9.6 s, 217k tokens in, 31k out; Python: 1.7 s on CPU |
 | Training | 0.34 L4 GPU hours for the final model; 0.91 for all training runs |
 | Repeat runs | identical (greedy decoding) |

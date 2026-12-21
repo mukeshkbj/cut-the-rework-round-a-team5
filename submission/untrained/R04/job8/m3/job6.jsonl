@@ -1,8 +1,7 @@
-{"rid": "RQ18", "performers": ["PX027", "PX030"], "reviewer": null, "escalate": false, "consult": false, "upskill": [{"person": "PX030", "skill": "reconciliation", "weeks": 8}]}
+{"rid": "RQ18", "performers": ["P0321", "PX027"], "reviewer": null, "escalate": false, "consult": false, "upskill": []}
 {"rid": "RQ20", "performers": ["PX010"], "reviewer": "P0384", "escalate": false, "consult": false, "upskill": []}
 {"rid": "RQ30", "performers": ["P0192", "PX025"], "reviewer": null, "escalate": false, "consult": false, "upskill": [{"person": "PX025", "skill": "scheduling", "weeks": 8}]}
-{"rid": "RQ34", "performers": ["PX001"], "reviewer": "P0001", "escalate": false, "consult": false, "upskill": []}
-{"rid": "RQ36", "performers": ["PX002"], "reviewer": "P0161", "escalate": false, "consult": true, "upskill": []}
-{"rid": "RQ15", "performers": ["P0194", "P0227", "PX015"], "reviewer": null, "escalate": true, "consult": false, "upskill": [{"person": "P0227", "skill": "approval", "weeks": 4}, {"person": "PX015", "skill": "approval", "weeks": 8}]}
-{"rid": "RQ19", "performers": ["P0175", "P0321"], "reviewer": "P0293", "escalate": false, "consult": false, "upskill": [{"person": "P0321", "skill": "data_entry", "weeks": 8}]}
-{"rid": "RQ31", "performers": ["P0245", "P0269"], "reviewer": null, "escalate": false, "consult": false, "upskill": [{"person": "P0245", "skill": "intake", "weeks": 8}, {"person": "P0269", "skill": "intake", "weeks": 8}]}
+{"rid": "RQ34", "performers": ["PX001"], "reviewer": "P0025", "escalate": false, "consult": false, "upskill": []}
+{"rid": "RQ36", "performers": ["PX002"], "reviewer": "P0243", "escalate": false, "consult": true, "upskill": []}
+{"rid": "RQ15", "performers": ["P0227", "PX015"], "reviewer": "P0194", "escalate": true, "consult": false, "upskill": [{"person": "P0227", "skill": "approval", "weeks": 4}, {"person": "PX015", "skill": "approval", "weeks": 8}]}
+{"rid": "RQ31", "performers": ["P0245", "PX023"], "reviewer": null, "escalate": false, "consult": false, "upskill": [{"person": "P0245", "skill": "intake", "weeks": 8}, {"person": "PX023", "skill": "intake", "weeks": 8}]}

@@ -327,8 +327,8 @@
 {"src": "PR20-E1-24", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR20-E1-27", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR20-E1-28", "keep": true, "mode": "augment", "exception": false}
-{"src": "PR20-E1-29", "keep": true, "mode": "humanize", "exception": false}
-{"src": "PR20-E3-26", "keep": true, "mode": "humanize", "exception": false}
+{"src": "PR20-E1-29", "keep": true, "mode": "automate", "exception": false}
+{"src": "PR20-E3-26", "keep": true, "mode": "automate", "exception": false}
 {"src": "PR20-E1-30", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR20-E1-31", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR20-E1-33", "keep": true, "mode": "augment", "exception": false}
@@ -720,7 +720,7 @@
 {"src": "PR36-E1-03", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR36-E2-03", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR36-E3-03", "keep": true, "mode": "augment", "exception": false}
-{"src": "PR36-E1-04", "keep": true, "mode": "humanize", "exception": false}
+{"src": "PR36-E1-04", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR36-E1-05", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR36-E1-06", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR36-E2-08", "keep": true, "mode": "augment", "exception": false}

@@ -274,7 +274,7 @@
 {"src": "PR15-E4-08", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR15-E4-09", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR15-E4-12", "keep": true, "mode": "augment", "exception": false}
-{"src": "PR16-E1-01", "keep": true, "mode": "humanize", "exception": false}
+{"src": "PR16-E1-01", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR16-E1-02", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR16-E1-03", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR16-E1-04", "keep": true, "mode": "augment", "exception": false}

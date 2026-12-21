@@ -241,6 +241,7 @@
 {"src": "PR15-E4-08", "agent": "NEW", "reads": [], "capsule": ["CX005"]}
 {"src": "PR15-E4-09", "agent": "NEW", "reads": [], "capsule": ["CX075"]}
 {"src": "PR15-E4-12", "agent": "A05", "reads": ["risk"], "capsule": ["CX013", "CX075"]}
+{"src": "PR16-E1-01", "agent": "A01", "reads": ["operational"], "capsule": ["CX001", "CX027"]}
 {"src": "PR16-E1-02", "agent": "NEW", "reads": [], "capsule": ["CX048"]}
 {"src": "PR16-E1-03", "agent": "A10", "reads": ["operational"], "capsule": ["CX001", "CX048", "CX085"]}
 {"src": "PR16-E1-04", "agent": "NEW", "reads": [], "capsule": ["CX058"]}
