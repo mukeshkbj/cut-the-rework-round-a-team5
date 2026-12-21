@@ -36,12 +36,16 @@ Each arm runs the same code on a filtered view of the company folder.
 |---|---|
 | Reader, held out (synonyms / companies / phrasings) | 96.1% / 92.1% / 79.8% |
 | Phrasing errors that were complaint vs check-in | 1,082 of 1,198 (the note kind is in the file, so no job uses that part) |
-| Dev chain, full arm, trained reader | RESULT_DEV_FULL of 90 (plain code 47.0) |
+| Dev chain, full arm, trained reader | 77.0 of 90 (plain code 47.0) |
 | Dev chain, exact template reader | 77.2 of 90 |
-| Dev arms off / on / full | RESULT_ARMS |
-| Reader cost on an L4 | about 10 s and 210k input tokens per company |
+| Dev arms off / on / full | 69.3 / 70.8 / 77.0 |
+| Cost per company | reader on an L4: 9.6 s, 217k tokens in, 31k out; Python: 1.7 s on CPU |
+| Training | 0.34 L4 GPU hours for the final model; 0.91 for all training runs |
+| Repeat runs | identical (greedy decoding) |
 
 Dev uses the training wording, so dev scores overstate the hidden set. The held-out rows are the honest estimate of how the reader handles new wording.
+
+**Repairing misread steps from the company's own logs.** A misread step name no longer matches its log label, so the step looks dead. In the same entity and process, its logs then sit under a label no checklist step claims. We pair the two. On training companies, with the reader that never saw a third of the synonyms, this lifted Job 1 from 96.1 to 98.0. On the hidden companies it cut the distinct step labels per process from 21.5 to 19.2 (dev: 15.7).
 
 ## Lessons
 
@@ -54,7 +58,7 @@ Dev uses the training wording, so dev scores overstate the hidden set. The held-
 ## Dead ends
 
 - Cue lists copied from hidden phrasings. Two helper modules first did this. It breaks the no-hand-labelling rule, so we removed them; the dev scores were unchanged.
-- An untrained reader. The base model scores 0% on the label format, which is why the `untrained` arm is near the plain-code floor.
+- An untrained reader. The base model never produces the label format (0 of 145,000 labels valid), so the `untrained` arm falls back to the training-template parser everywhere. That arm reads dev perfectly (77.1) because dev reuses the training wording; on the hidden wording it is the plain lookup the organisers measured.
 
 ## Break it
 
