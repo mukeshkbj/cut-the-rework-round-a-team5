@@ -52,7 +52,7 @@ def general(label, text):
 def specific(kind, text, label, step, thing):
     """A text's own label for its pattern's kind; its old label when the text does not give the needed value."""
     head, _, at = kind.partition("|"); nums = NUMBER.findall(text)
-    if head in reader.STEP_HEADS and step: return "|".join((head, *step))
+    if head in reader.STEP_HEADS: return "|".join((head, *step)) if step else label
     if head in ("refusal", "waiver", "review"):
         fam = {f for f in reader.FAMS if re.search(rf"\b{f.replace('_', '[ _]')}\b", text, re.I)}
         return f"{head}|{fam.pop()}" if len(fam) == 1 else label

@@ -6,7 +6,7 @@ python -m team5.texts --sets data/train data/dev data/round_a --out out/texts
 import argparse, glob, json, os
 from team5 import gold, patterns
 from team5.dataset import PROMPT, rd
-from team5.lexicon import Lexicon
+from team5.lexicon import Lexicon, pattern
 
 PER_PATTERN = 5
 TEMPLATE = {"STEP": gold.step, "INSTR": gold.instr, "CTX": gold.context}
@@ -31,7 +31,7 @@ def all_texts(c):
 
 
 def company_texts(c):
-    """The texts the reader model must read. With a full company dictionary the step names need no model, and PER_PATTERN
+    """The texts the reader model must read. With a full company dictionary only step words of unnamed groups need the model, and PER_PATTERN
     texts are enough for each sentence pattern that can have more than one kind or that holds a value."""
     rows = sorted(o for o in all_texts(c) if not template_reads(*o)); lex = Lexicon(c)
     if not lex.ok: return rows
@@ -39,6 +39,7 @@ def company_texts(c):
     for (task, shape), texts in patterns.groups(c, lex):
         kinds = patterns.allowed(task, shape)
         if len(kinds) != 1 or kinds[0] in patterns.VALUED: asked |= {(task, t) for t in texts[:PER_PATTERN]}
+    for w in lex.unnamed: asked |= {("STEP", t) for t in [t for t in sorted(lex.step) if pattern([w]).search(t)][:PER_PATTERN]}
     return [r for r in rows if r[0] == "CTX" or r in asked]
 
 

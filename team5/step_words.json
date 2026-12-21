@@ -1,0 +1,919 @@
+{
+ "act": {
+  "collect": [
+   [
+    "accumulate",
+    "accumulating"
+   ],
+   [
+    "aggregate",
+    "aggregating"
+   ],
+   [
+    "amass",
+    "amassing"
+   ],
+   [
+    "dig up",
+    "digging up"
+   ],
+   [
+    "grab",
+    "grabbing"
+   ],
+   [
+    "pull",
+    "pulling"
+   ],
+   [
+    "round up",
+    "rounding up"
+   ]
+  ],
+  "request": [
+   [
+    "chase up",
+    "chasing up"
+   ],
+   [
+    "contact",
+    "contacting"
+   ],
+   [
+    "follow up",
+    "following up"
+   ],
+   [
+    "inquire about",
+    "inquiring about"
+   ]
+  ],
+  "verify": [
+   [
+    "authenticate",
+    "authenticating"
+   ],
+   [
+    "benchmark-check",
+    "benchmark-checking"
+   ],
+   [
+    "check-out",
+    "checking out"
+   ],
+   [
+    "ensure",
+    "ensuring"
+   ],
+   [
+    "scan-through",
+    "scanning through"
+   ]
+  ],
+  "assess": [
+   [
+    "monitor",
+    "monitoring"
+   ],
+   [
+    "rate",
+    "rating"
+   ],
+   [
+    "score",
+    "scoring"
+   ]
+  ],
+  "record": [
+   [
+    "input",
+    "inputting"
+   ],
+   [
+    "note",
+    "noting"
+   ]
+  ],
+  "update": [
+   [
+    "edit",
+    "editing"
+   ],
+   [
+    "fine-tune",
+    "fine-tuning"
+   ],
+   [
+    "modify",
+    "modifying"
+   ],
+   [
+    "standardize",
+    "standardizing"
+   ]
+  ],
+  "calculate": [
+   [
+    "count up",
+    "counting up"
+   ],
+   [
+    "figure out",
+    "figuring out"
+   ],
+   [
+    "sum up",
+    "summing up"
+   ]
+  ],
+  "approve": [
+   [
+    "accept",
+    "accepting"
+   ],
+   [
+    "endorse",
+    "endorsing"
+   ],
+   [
+    "ratify",
+    "ratifying"
+   ],
+   [
+    "sanction",
+    "sanctioning"
+   ],
+   [
+    "sign",
+    "signing"
+   ]
+  ],
+  "notify": [
+   [
+    "advise",
+    "advising"
+   ],
+   [
+    "advise staff about",
+    "advising staff about"
+   ],
+   [
+    "alert staff of",
+    "alerting staff of"
+   ],
+   [
+    "announce",
+    "announcing"
+   ],
+   [
+    "announce staff about",
+    "announcing staff about"
+   ],
+   [
+    "brief staff on",
+    "briefing staff on"
+   ],
+   [
+    "brief staff regarding",
+    "briefing staff regarding"
+   ],
+   [
+    "buzz",
+    "buzzing"
+   ],
+   [
+    "call out",
+    "calling out"
+   ],
+   [
+    "caution staff regarding",
+    "cautioning staff regarding"
+   ],
+   [
+    "inform",
+    "informing"
+   ],
+   [
+    "inform staff of",
+    "informing staff of"
+   ],
+   [
+    "inform staff on",
+    "informing staff on"
+   ],
+   [
+    "notify staff about",
+    "notifying staff about"
+   ],
+   [
+    "put on notice",
+    "putting on notice"
+   ],
+   [
+    "remind staff of",
+    "reminding staff of"
+   ],
+   [
+    "warn staff about",
+    "warning staff about"
+   ]
+  ],
+  "send": [
+   [
+    "convey",
+    "conveying"
+   ],
+   [
+    "give out",
+    "giving out"
+   ],
+   [
+    "mail",
+    "mailing"
+   ],
+   [
+    "mail out",
+    "mailing out"
+   ],
+   [
+    "post",
+    "posting"
+   ],
+   [
+    "push out",
+    "pushing out"
+   ],
+   [
+    "send along",
+    "sending along"
+   ],
+   [
+    "send out",
+    "sending out"
+   ],
+   [
+    "ship",
+    "shipping"
+   ],
+   [
+    "transmit",
+    "transmitting"
+   ],
+   [
+    "upload",
+    "uploading"
+   ]
+  ],
+  "reconcile": [],
+  "match": [
+   [
+    "associate",
+    "associating"
+   ],
+   [
+    "correlate",
+    "correlating"
+   ],
+   [
+    "correspond",
+    "corresponding"
+   ],
+   [
+    "couple",
+    "coupling"
+   ],
+   [
+    "cross-reference",
+    "cross-referencing"
+   ],
+   [
+    "hook up",
+    "hooking up"
+   ],
+   [
+    "link up",
+    "linking up"
+   ],
+   [
+    "match up",
+    "matching up"
+   ],
+   [
+    "match-make",
+    "matching"
+   ],
+   [
+    "pair",
+    "pairing"
+   ],
+   [
+    "pair off",
+    "pairing off"
+   ]
+  ],
+  "schedule": [
+   [
+    "book in",
+    "booking in"
+   ],
+   [
+    "earmark date",
+    "earmarking date"
+   ],
+   [
+    "earmark slot",
+    "earmarking slot"
+   ],
+   [
+    "earmark time",
+    "earmarking time"
+   ],
+   [
+    "lock in",
+    "locking in"
+   ],
+   [
+    "queue",
+    "queuing"
+   ],
+   [
+    "reserve",
+    "reserving"
+   ],
+   [
+    "slot",
+    "slotting"
+   ]
+  ],
+  "assign": [
+   [
+    "allocate to",
+    "allocating to"
+   ],
+   [
+    "assign to",
+    "assigning to"
+   ],
+   [
+    "delegate",
+    "delegating"
+   ],
+   [
+    "direct",
+    "directing"
+   ],
+   [
+    "give to",
+    "giving to"
+   ],
+   [
+    "hand to",
+    "handing to"
+   ],
+   [
+    "route to",
+    "routing to"
+   ],
+   [
+    "tag for",
+    "tagging for"
+   ]
+  ],
+  "escalate": [
+   [
+    "send up",
+    "sending up"
+   ]
+  ],
+  "resolve": [
+   [
+    "address",
+    "addressing"
+   ],
+   [
+    "clear up",
+    "clearing up"
+   ],
+   [
+    "patch up",
+    "patching up"
+   ],
+   [
+    "remedy",
+    "remedying"
+   ],
+   [
+    "repair",
+    "repairing"
+   ],
+   [
+    "settle down",
+    "settling down"
+   ],
+   [
+    "tackle",
+    "tackling"
+   ],
+   [
+    "wrap up",
+    "wrapping up"
+   ]
+  ],
+  "prepare": [
+   [
+    "compose",
+    "composing"
+   ],
+   [
+    "construct",
+    "constructing"
+   ],
+   [
+    "create",
+    "creating"
+   ],
+   [
+    "formulate",
+    "formulating"
+   ],
+   [
+    "generate",
+    "generating"
+   ],
+   [
+    "outline",
+    "outlining"
+   ],
+   [
+    "prep",
+    "prepping"
+   ],
+   [
+    "produce",
+    "producing"
+   ]
+  ],
+  "archive": [
+   [
+    "back up",
+    "backing up"
+   ],
+   [
+    "file up",
+    "filing up"
+   ],
+   [
+    "lock away",
+    "locking away"
+   ],
+   [
+    "put away",
+    "putting away"
+   ],
+   [
+    "save",
+    "saving"
+   ],
+   [
+    "stash away",
+    "stashing away"
+   ]
+  ]
+ },
+ "obj": {
+  "identity": [
+   "biometric card",
+   "birth certificate",
+   "check id",
+   "citizenship certificate",
+   "confirm id",
+   "cross-check id",
+   "driver licence",
+   "driver license",
+   "employee badge",
+   "health card",
+   "id card",
+   "identity badge",
+   "identity card",
+   "identity document",
+   "identity proof",
+   "look over id",
+   "marriage certificate",
+   "national id",
+   "passport",
+   "passport copy",
+   "residence permit",
+   "residency permit",
+   "resident permit",
+   "retirement card",
+   "scan id",
+   "scan papers",
+   "social security card",
+   "student id",
+   "verification card",
+   "verify id",
+   "verify papers"
+  ],
+  "payment": [
+   "bank transfer",
+   "banking transaction",
+   "cash out",
+   "cheque send",
+   "credit",
+   "credit push",
+   "debit",
+   "disbursement",
+   "fund drop",
+   "fund transfer",
+   "funds push",
+   "money movement",
+   "pay-off",
+   "payment run",
+   "reimbursement",
+   "remit",
+   "remit order",
+   "wire transfer"
+  ],
+  "application": [
+   "application packet",
+   "approval form",
+   "claim form",
+   "compliance form",
+   "enrollment form",
+   "enrolment form",
+   "entry request",
+   "fill-out",
+   "form-up",
+   "intake form",
+   "order request",
+   "registration form",
+   "registration packet",
+   "request packet",
+   "request sheet",
+   "sign-up form",
+   "submission form",
+   "submission packet",
+   "submission sheet"
+  ],
+  "record": [
+   "account audit",
+   "account card",
+   "account file",
+   "account record",
+   "account snapshot",
+   "benefit file",
+   "case file",
+   "claim dossier",
+   "client card",
+   "client log",
+   "client record",
+   "client rundown",
+   "credit file",
+   "customer dossier",
+   "customer ledger",
+   "customer profile",
+   "debit ledger",
+   "debt register",
+   "member sheet",
+   "patient chart",
+   "patient file",
+   "patron file",
+   "policy file",
+   "public file",
+   "service log",
+   "settlement record",
+   "subscriber log",
+   "user archive"
+  ],
+  "fee": [
+   "billing cost",
+   "consultation fee",
+   "cost",
+   "cost levy",
+   "cost slip",
+   "delivery cost",
+   "duty",
+   "expense",
+   "expense charge",
+   "fee blot",
+   "fee line",
+   "handling charge",
+   "maintenance cost",
+   "payment cost",
+   "price",
+   "processing fee",
+   "rate",
+   "rate charge",
+   "service charge",
+   "tariff",
+   "transaction fee",
+   "usage fee"
+  ],
+  "risk": [
+   "consequence score",
+   "danger rating",
+   "exposure score",
+   "hazard index",
+   "hazard level",
+   "impact rating",
+   "loss index",
+   "peril level",
+   "risk factor",
+   "risk metric",
+   "risk profile",
+   "risk tier",
+   "threat assessment",
+   "threat index",
+   "threat level",
+   "threat rating",
+   "uncertainty score",
+   "vulnerability level",
+   "vulnerability score"
+  ],
+  "contract": [
+   "agreement look-over",
+   "agreement peek",
+   "agreement sheet",
+   "agreement template",
+   "binding",
+   "binding document",
+   "charter",
+   "contract check-out",
+   "contract glance",
+   "contract scan",
+   "contractual",
+   "covenant",
+   "deal",
+   "deal document",
+   "deal rundown",
+   "document",
+   "pact",
+   "policy",
+   "protocol",
+   "service charter",
+   "terms audit",
+   "terms check",
+   "terms memorandum",
+   "terms review",
+   "terms sheet",
+   "termsheet"
+  ],
+  "invoice": [
+   "billing note",
+   "billing statement",
+   "invoice document",
+   "statement"
+  ],
+  "appointment": [
+   "appointment-slot",
+   "booking-slot",
+   "booking-time",
+   "calendar entry",
+   "call-in",
+   "consult",
+   "consultation",
+   "face-to-face",
+   "meet-up",
+   "meeting",
+   "meeting assignment",
+   "period assignment",
+   "reserved-time",
+   "schedule",
+   "schedule entry",
+   "session",
+   "session allotment",
+   "slot",
+   "slot allocation",
+   "slot assignment",
+   "slot-time",
+   "time-block",
+   "time-entry",
+   "time-out",
+   "time-slot",
+   "touch-base",
+   "visit"
+  ],
+  "stock": [
+   "inventory assessment",
+   "inventory audit",
+   "inventory balance",
+   "inventory position",
+   "inventory review",
+   "inventory status",
+   "inventory survey",
+   "inventory verification",
+   "stock analysis",
+   "stock assessment",
+   "stock audit",
+   "stock balance",
+   "stock check",
+   "stock check-up",
+   "stock count",
+   "stock inventory",
+   "stock poke",
+   "stock poke-through",
+   "stock position",
+   "stock probe",
+   "stock refresh",
+   "stock run",
+   "stock scan",
+   "stock snap",
+   "stock tally",
+   "supply assessment",
+   "supply audit",
+   "supply balance",
+   "supply count",
+   "supply level",
+   "supply review",
+   "supply snapshot",
+   "supply status",
+   "supply verification"
+  ],
+  "eligibility": [
+   "admissibility",
+   "admissibility screening",
+   "benefit eligibility",
+   "certification status",
+   "condition",
+   "coverage eligibility",
+   "eligibility check",
+   "eligibility determination",
+   "eligibility validation",
+   "entitlement verification",
+   "qualification",
+   "qualification assessment",
+   "qualification status",
+   "rights eligibility",
+   "service eligibility",
+   "status confirmation"
+  ],
+  "complaint": [
+   "billing grievance",
+   "bitch",
+   "concern",
+   "customer concern",
+   "dissatisfaction",
+   "feedback item",
+   "fuss",
+   "grumble",
+   "invoice complaint",
+   "moan",
+   "problem",
+   "rant",
+   "service defect",
+   "whine"
+  ],
+  "report": [
+   "annual overview",
+   "audit report",
+   "budget forecast",
+   "budget rundown",
+   "cash-flow digest",
+   "finance snapshot",
+   "financial brief",
+   "financial snapshot",
+   "financial summary",
+   "kpi snapshot",
+   "kpis snapshot",
+   "management brief",
+   "operational brief",
+   "operations digest",
+   "performance dashboard",
+   "performance review",
+   "performance snapshot",
+   "period recap",
+   "project status",
+   "quarterly review",
+   "quarterly rundown",
+   "sales snapshot",
+   "strategic briefing",
+   "strategic overview"
+  ],
+  "access": [
+   "access controls",
+   "access level",
+   "authorization level",
+   "authorization levels",
+   "authorization token",
+   "credential clearance",
+   "credential set",
+   "login rights",
+   "look up permissions",
+   "permission matrices",
+   "permission set",
+   "privilege profiles",
+   "privilege tier",
+   "security clearance",
+   "security clearances",
+   "user authorisation",
+   "user authorizations",
+   "user clearance",
+   "user permissions"
+  ],
+  "tax": [
+   "fiscal form",
+   "tax assessment",
+   "tax audit",
+   "tax certificate",
+   "tax declaration",
+   "tax filing",
+   "tax record",
+   "tax statement",
+   "tax submission"
+  ],
+  "valuation": [
+   "appraisal",
+   "cost appraisal",
+   "cost estimate",
+   "cost valuation",
+   "fair-market value",
+   "price appraisal",
+   "price calculation",
+   "price evaluation",
+   "price forecast",
+   "price it",
+   "price quote",
+   "pricing review",
+   "rate appraisal",
+   "rate calculation",
+   "rate estimate",
+   "rate it",
+   "rate up",
+   "valuation figure",
+   "value appraisal",
+   "value assessment",
+   "value calculation",
+   "value estimate",
+   "value it",
+   "value projection",
+   "value up"
+  ],
+  "consent": [
+   "acceptance",
+   "blanket-approval",
+   "endorsement",
+   "ratification",
+   "sanction",
+   "sign-off",
+   "thumb-up"
+  ],
+  "handover": [
+   "briefing note",
+   "hand-off sheet",
+   "hand-over memo",
+   "handoff log",
+   "handoff record",
+   "handover briefing",
+   "handover log",
+   "handover record",
+   "handover summary",
+   "pass-on brief",
+   "shift briefing",
+   "shift hand-off",
+   "shift handoff",
+   "shift handover",
+   "shift log",
+   "shift memo",
+   "shift report",
+   "task transfer",
+   "transfer briefing",
+   "transfer record",
+   "transition brief",
+   "transition note",
+   "turnover brief"
+  ],
+  "sample": [
+   "batch skim",
+   "billing inspection",
+   "grab audit",
+   "quick review",
+   "quick scan",
+   "rapid audit",
+   "sample audit",
+   "sample check",
+   "spot check",
+   "spot-check",
+   "spot-scan"
+  ],
+  "exception": [
+   "anomaly case",
+   "breach",
+   "deviation",
+   "discrepancy",
+   "inconsistency",
+   "irregularity",
+   "misalignment",
+   "nonconformity",
+   "nonstandard",
+   "off-norm",
+   "out-of-policy",
+   "outlier",
+   "oversight",
+   "policy breach",
+   "price glitch",
+   "rule violation",
+   "variance",
+   "violation"
+  ]
+ }
+}

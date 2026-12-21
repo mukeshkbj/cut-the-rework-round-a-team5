@@ -3,8 +3,8 @@
 Objects: a step's instruction names the same thing as its name, often in another word, so the two words mean one object.
 Actions: with the object known, two verbs that stand for the only step on that object in one entity and process, in the
 checklist and in the log or in the checklists of two entities, usually mean one action. The verbs are merged by the
-strength of these links until one group per action of the closed set is left. Each group takes the class most of its
-known words have; the reader's labels decide between classes only for words the training vocabulary does not hold.
+strength of these links until one group per action of the closed set is left. Objects are merged the same way. Each group
+takes the class most of its known words have; the reader names a group the training vocabulary does not know.
 
     adapt(view)    write the dictionary's labels to the reader cache; False when the records do not give a full dictionary
     python -m team5.lexicon --sets data/train data/dev    compare the dictionary with the training-template parser
@@ -20,19 +20,15 @@ either = lambda words: "|".join(sorted(map(re.escape, words), key=len, reverse=T
 pattern = lambda words: re.compile(rf"(?<!\w)({either(words)})(?!\w)", re.I)
 
 
-def thing_groups(chk):
-    """[{word}]: words that share a step, one as its name's object and one as its instruction's."""
+def thing_links(chk):
+    """How often two words name the object of one step, one in its name and one in its instruction."""
     slots = {s["src"]: m[1].lower() for s in chk for p in SLOT if (m := p.fullmatch(s["instruction"]))}
-    if not slots: return []
-    find, group = pattern(set(slots.values())), {w: {w} for w in slots.values()}
+    if not slots: return set(), {}
+    find, link = pattern(set(slots.values())), collections.Counter()
     for s in chk:
-        m = find.search(s["name"])
-        if s["src"] not in slots or not m: continue
-        a, b = group[m[1].lower()], group[slots[s["src"]]]
-        if a is not b:
-            a |= b
-            for w in b: group[w] = a
-    return list({id(g): g for g in group.values()}.values())
+        for w in (found := {m[1].lower() for m in find.finditer(s["name"])}) if s["src"] in slots else ():
+            if w != slots[s["src"]]: link[frozenset((w, slots[s["src"]]))] += 1 / len(found)
+    return set(slots.values()), link
 
 
 def verb_links(names, logs):
@@ -51,13 +47,13 @@ def verb_links(names, logs):
     return link
 
 
-def verb_groups(verbs, link, k):
+def merge(words, link, k):
     """Average-link merging down to k groups."""
     degree = collections.Counter()
     for pair, w in link.items():
         for v in pair: degree[v] += w
     sim = {pair: w / math.sqrt(math.prod(degree[v] for v in pair)) for pair, w in link.items()}
-    groups = [{v} for v in sorted(verbs)]
+    groups = [{w} for w in sorted(words)]
     near = lambda ij: sum(sim.get(frozenset((u, v)), 0) for u in groups[ij[0]] for v in groups[ij[1]]) / (len(groups[ij[0]]) * len(groups[ij[1]]))
     while len(groups) > k:
         i, j = max(itertools.combinations(range(len(groups)), 2), key=near)
@@ -65,8 +61,9 @@ def verb_groups(verbs, link, k):
     return groups
 
 
-def name_groups(groups, known, votes):
-    """{word: class}, one class per group: the strongest claim first, by known words and then by the reader's votes."""
+def name_groups(groups, known, votes, classes):
+    """{word: class}, one class per group: the strongest claim first, by known words and then by the reader's votes. A
+    group nobody claims takes a class that is left, so its words still stand for one thing."""
     claim = {}
     for i, g in enumerate(groups):
         for w in g:
@@ -76,7 +73,8 @@ def name_groups(groups, known, votes):
     for (i, c), _ in sorted(claim.items(), key=lambda x: (-x[1][0], -x[1][1], x[0])):
         if i in out or c in used: continue
         out[i] = c; used.add(c)
-    return {w: out[i] for i, g in enumerate(groups) for w in g} if len(out) == len(groups) else {}
+    left = iter(sorted(classes - used))
+    return {w: out[i] for i, g in enumerate(groups) if i in out or out.setdefault(i, next(left)) for w in g}
 
 
 def ing(verb):
@@ -91,32 +89,38 @@ class Lexicon:
         chk, C = rd(f"{view}/checklists.jsonl"), rd(f"{view}/company.json")
         logs = [(e, p, str(r["activity"])) for _, e, p, r in log_rows(view, C)]
         self.names, self.labels, self.ok = {s["name"] for s in chk}, {t for *_, t in logs}, False
-        things = thing_groups(chk)
-        if not things: return
+        words, link = thing_links(chk)
+        if not words: return
+        things = merge(words, link, len(reader.OBJS))
         self.thing = {w: i for i, g in enumerate(things) for w in g}; self.find_thing = pattern(self.thing)
         verb_of = {t: self.rest(t) for t in self.labels}
         verbs = {v for v in verb_of.values() if v}
         if not verbs: return
         self.find_verb = pattern(verbs)
-        place = lambda t: ((m := self.find_verb.search(self.rest(t) or "")) and m[1], (m := self.find_thing.search(t)) and self.thing[m[1].lower()])
+        place = lambda t: ((m := self.find_verb.search(self.rest(t) or "")) and m[1], (m := self.object_in(t)) and self.thing[m[1].lower()])
         at = {t: place(t) for t in self.names | self.labels}
         rows = lambda it: [(e, p, *at[t]) for e, p, t in it if None not in at[t]]
-        groups = verb_groups(verbs, verb_links(rows((s["entity"], s["pid"], s["name"]) for s in chk), rows(logs)), len(reader.ACTS))
+        groups = merge(verbs, verb_links(rows((s["entity"], s["pid"], s["name"]) for s in chk), rows(logs)), len(reader.ACTS))
         va, vo = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
         for t in at:
-            a, o = reader.pair(t); m = self.find_thing.search(t)
+            a, o = reader.pair(t); m = self.object_in(t)
             if a and at[t][0] and m: va[at[t][0]][a] += 1; vo[m[1].lower()][o] += 1
-        self.act, self.obj = name_groups(groups, reader.V["act"], va), name_groups(things, reader.V["obj"], vo)
-        if not self.act or not self.obj: return
-        self.step = {t: (self.act[v], self.obj[self.find_thing.search(t)[1].lower()]) for t, (v, o) in at.items() if v and o is not None}
+        self.act, self.obj = name_groups(groups, reader.V["act"], va, reader.ACTS), name_groups(things, reader.V["obj"], vo, reader.OBJS)
+        self.unnamed = {w for g, known in [(g, reader.V["act"]) for g in groups] + [(g, reader.V["obj"]) for g in things] if not g & set(known) for w in g}
+        self.step = {t: (self.act[v], self.obj[self.object_in(t)[1].lower()]) for t, (v, o) in at.items() if v and o is not None}
         self.ok = len(self.step) >= MIN_READ * len(at)
         forms = {f: a for v, a in self.act.items() for f in {v} | ing(v)}; self.form = forms
         V, T = either(forms), either(self.obj)
         self.near = re.compile(rf"(?<!\w)(?:(?P<v>{V}) (?:(?:the|each|an?) )?(?P<t>{T})|(?P<t2>{T}): (?P<v2>{V}))(?!\w)", re.I)
 
+    def object_in(self, text):
+        """The match for the object of a step text: first when punctuation follows it, as in 'invoice: check', else last."""
+        found = list(self.find_thing.finditer(text))
+        return found and (found[0] if found[0].start() == 0 and re.match(r"\s?[^\w\s]", text[found[0].end():]) else found[-1]) or None
+
     def rest(self, text):
         """The text without its object, punctuation and trailing article: the verb of a log label."""
-        m = self.find_thing.search(text)
+        m = self.object_in(text)
         if not m: return None
         left = re.sub(r"[^a-z\-' ]", " ", (text[:m.start()] + " " + text[m.end():]).lower())
         return re.sub(r"\s+", " ", re.sub(r"\b(the|each|an?)\s*$", "", left.strip())).strip() or None
