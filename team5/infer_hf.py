@@ -1,5 +1,5 @@
 # /// script
-# dependencies = ["vllm==0.11.0", "huggingface_hub"]
+# dependencies = ["vllm==0.11.0", "transformers==4.57.1", "huggingface_hub"]
 # ///
 """Read every company's texts with the trained reader on an L4 (vLLM, greedy). Writes labels plus token and time counts.
 
