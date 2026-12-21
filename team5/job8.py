@@ -7,7 +7,7 @@
 Without them, groups come from the checklist names and system swaps are skipped.
 All event wording lives in read_event(). Everything else works on its closed labels, ids and numbers.
 """
-from team5 import reader
+from team5 import job6, reader
 import argparse, collections, datetime as dt, json, os, re, shutil, statistics, sys
 
 KINDS = ("wfm", "pm", "hr", "tech")
@@ -134,15 +134,6 @@ def load_company(cdir, arm):
     return C
 
 
-def real_hours_and_refusals(C):
-    hours, refuse = {}, set()
-    for n in rd(f"{C['dir']}/notes.jsonl", []):
-        e = read_event({"type": "hr" if n["kind"] == "hr" else "note", **n}, C)
-        if e["kind"] == "capacity": hours[e["person"]] = e["real"]
-        if e["kind"] == "refusal": refuse.add((e["person"], e["family"]))
-    return hours, refuse
-
-
 # ---------------------------------------------------------------- staffing (Job 6) helpers
 
 def feats(C, p, r, hours):
@@ -170,9 +161,13 @@ def upskill(p, r, weeks_by_level=(8, 4)):
 
 
 class Staffing:
-    def __init__(self, C, base6):
+    def __init__(self, C, base6, arm):
         self.C, self.rows = C, {r["rid"]: dict(r) for r in base6}
-        self.hours, self.gone, self.refuse = {}, set(), set()
+        self.staff = job6.load(C["dir"], arm)
+        self.staff["hum"] = C["human"]
+        self.staff["R"] = C["reqs"]
+        self.hours, self.refuse = self.staff["hours"], self.staff["refuse"]
+        self.gone = set()
         self.kind = {}
 
     def pool(self, r):
@@ -202,22 +197,17 @@ class Staffing:
         cand = [p for p in self.pool(r) if p["id"] not in exclude and gate(p, r, self.hours, level)]
         return sorted(cand, key=lambda p: (-score(self.C, k, p, r, self.hours), p["id"]))
 
-    def refill(self, rid, drop=()):
-        """Re-solve one request: remove `drop`, fill up to n performers and the reviewer. Returns the new row."""
-        r, row = self.C["reqs"][rid], self.rows[rid]; k = self.kind_of(r["dept"]); n = r["n"]
-        team = [p for p in row["performers"] if p not in drop and p in self.C["people"]]
-        rev = row["reviewer"] if row["reviewer"] not in drop else None
-        for p in self.best(r, k, set(team) | {rev}):
-            if len(team) >= n: break
-            team.append(p["id"])
-        if r["need_reviewer"] and not rev:
-            c = self.best(r, k, set(team), r["level"] + 1)
-            rev = c[0]["id"] if c else None
-        added = [self.C["people"][p] for p in team if p not in row["performers"]]
-        up = [u for u in row["upskill"] if u["person"] in team] + [u for u in (upskill(p, r) for p in added) if u]
-        was_short = len(row["performers"]) < n or (r["need_reviewer"] and not row["reviewer"])
-        short = len(team) < n or (r["need_reviewer"] and not rev)
-        return {"performers": sorted(team), "reviewer": rev, "escalate": short or (row["escalate"] and not was_short), "consult": row["consult"], "upskill": up}
+    def refill(self, rid):
+        """Rebuild a touched request with Job 6 gates, current people and current demand."""
+        r = self.C["reqs"][rid]
+        self.staff["P"] = {pid: p for pid, p in self.C["people"].items() if pid not in self.gone}
+        post = job6.posterior(self.staff, r["dept"])
+        return job6.row_for(self.staff, r, post)
+
+    def change_approver(self, dept, style):
+        if style in KINDS:
+            self.kind[dept] = style
+            self.staff["post"][dept] = {k: float(k == style) for k in KINDS}
 
     def improve(self, rid, margin, only=None):
         """Swap sitting members for candidates that lead them by more than `margin` under the dept's current approver kind."""
@@ -269,9 +259,7 @@ def run_job8(company_dir, base, out_dir, arm="full"):
         if n["nid"] in grp:
             a, o = C["parse"](n["text"])
             if a and o: gcanon[grp[n["nid"]]][(a, o)] += 1
-    hours, refuse = real_hours_and_refusals(C)
-    st = Staffing(C, base.get("6") or []); st.hours = hours; st.refuse = refuse
-    st.gone = set()
+    st = Staffing(C, base.get("6") or [], arm)
     alog = dict(C["alog"]); cur = {j: {k: dict(v) for k, v in S[j].items()} for j in "345"}; cur["6"] = {r["rid"]: dict(r) for r in base.get("6") or []}
     skill_of = lambda g: next((cur["4"][s]["skill"] for s in members[g] if s in cur["4"]), None)
     g_rows = lambda g, j: [s for s in members[g] if s in cur[j]]
@@ -372,15 +360,15 @@ def run_job8(company_dir, base, out_dir, arm="full"):
                     pick = good_agents(skill_of(g), g)
                     set_agent(m, g, pick[0] if pick else "NEW")
         # staffing events
-        touched, cleared = set(), set()
+        touched = set()
         for e in evs:
             k = e["kind"]
             if k == "leave" and e["person"]:
                 st.gone.add(e["person"]); touched |= {rid for rid, r in cur["6"].items() if e["person"] in r["performers"] or e["person"] == r["reviewer"]}
             elif k == "clear" and e["person"] in C["people"]:
-                C["people"][e["person"]]["clearance"] = 0; cleared.add(e["person"])
+                C["people"][e["person"]]["clearance"] = 0
                 touched |= {rid for rid, r in cur["6"].items() if (e["person"] in r["performers"] or e["person"] == r["reviewer"]) and C["reqs"][rid]["clearance_min"] > 0}
-            elif k == "approver": st.kind[e["dept"]] = e["style"] or st.kind.get(e["dept"])
+            elif k == "approver": st.change_approver(e["dept"], e["style"])
         st.rows = cur["6"]
         for e in evs:
             if e["kind"] == "surge" and e["rid"] in cur["6"]:
@@ -400,8 +388,7 @@ def run_job8(company_dir, base, out_dir, arm="full"):
                     if new: changed(m, "6", rid, {"rid": rid, **{k: v for k, v in new.items() if k != "rid"}}); st.rows = cur["6"]
         for rid in sorted(touched):
             if C["reqs"][rid]["kind"] != "live": continue
-            new = st.refill(rid, drop=st.gone | cleared)
-            changed(m, "6", rid, {"rid": rid, **new})
+            changed(m, "6", rid, st.refill(rid))
         for j in "345":
             wr(f"{out}/m{m}/job{j}.jsonl", list(emitted[j].values()))
         wr(f"{out}/m{m}/job6.jsonl", list(emitted["6"].values()))
