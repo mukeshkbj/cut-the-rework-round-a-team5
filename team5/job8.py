@@ -7,6 +7,7 @@
 Without them, groups come from the checklist names and system swaps are skipped.
 All event wording lives in read_event(). Everything else works on its closed labels, ids and numbers.
 """
+from team5 import reader
 import argparse, collections, datetime as dt, json, os, re, shutil, statistics, sys
 
 KINDS = ("wfm", "pm", "hr", "tech")
@@ -66,16 +67,14 @@ def read_event(rec, co):
             role = next((r for n, r in co["roles"] if n in text), None)
             if fam and role and not re.search(r"\d+[- ]hour|hours", low): return {"kind": "policy", "family": fam, "role": role}
             return {"kind": "none"}
-        if rec.get("source") == "regulation" and re.search(r"human|person|machine|software|signature|individual|delegat|accountable|agent|system may", low):  # WORDING
+        if rec.get("source") == "regulation" and reader.rule(text).startswith("reserve|"):
             pid = next((p for n, p in co["procs"] if n in text), None)
             return {"kind": "reserve", "pid": pid, "step": co["parse"](text.replace(next((n for n, p in co["procs"] if p == pid), ""), " ")) if pid else (None, None)}
         return {"kind": "none"}
     if rec.get("kind") == "checkin" and rec.get("author"):
-        if re.search(r"hour|\dh\b|capacity", low) and len(nums) >= 2:  # WORDING: recorded vs real hours; the smaller is real
-            return {"kind": "capacity", "person": rec["author"], "real": min(nums[:2])}
-        fam = next((f for f in co["families"] if f.replace("_", " ") in low), None)
-        if fam and re.search(r"not willing|rather not|no more|keep me off|firm no|don't put me|won't|refuse", low):  # WORDING: a stated refusal
-            return {"kind": "refusal", "person": rec["author"], "family": fam}
+        kind, _, val = reader.note(text).partition("|")
+        if kind == "capacity" and val.isdigit(): return {"kind": "capacity", "person": rec["author"], "real": int(val)}
+        if kind == "refusal" and val in co["families"]: return {"kind": "refusal", "person": rec["author"], "family": val}
     if t == "note":
         sids = re.findall(r"\bS\d+\b", text)
         if rid and rec.get("kind") == "manager" and len(nums) >= 2 and re.search(r"people|jump|demand|needs", low):  # WORDING: demand surge

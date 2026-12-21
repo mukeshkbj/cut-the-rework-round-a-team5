@@ -14,8 +14,16 @@ Design: docs/plans/2026-12-21-reader-training-design.md (v2). Training on HF Job
 - Jobs 2 and 7 (Sonnet agent, 815cf4e): dev J2 86.8 (base 62.3), J7 97.1 (base 60.0). 4 sponsor weight profiles; appetite = max approved count in sponsor_history.
 - HF: private dataset mukeshkbj/ctr2-reader-data. Bake-off jobs (L4, 1 epoch, r16, lr 1e-4): 1.5B 6b2906f0b24e6835cb5d6511, 3B 6b2906f1b24e6835cb5d6513. Models -> mukeshkbj/ctr2-reader-{1.5b,3b}; results -> dataset results/.
 
+- Job 1 (team5/job1.py): baseline rules on the shared reader + any log layout + drop steps with no log runs: dev ~98 (base 90.2).
+- Job 6 (Sonnet agent, 7a02eee): dev full 77.1 / on 76.8 / off 67.4 (base 54.8); gate_failures matches truth on all 384,450 pairs.
+- RULE: no wording from data/round_a. Removed hidden-only cues from job27 (instruction/dependency cue lists) and job8 (signature, system may, refuse); both now call team5.reader; dev unchanged (J2 86.83, J7 97.11, J8 79.93). Agents told.
+- 1.5B reader (L4, 13 min train): held-out val_synonym 96.1%, val_company 92.1%, val_phrasing 79.8% (weak: complaint 53%, noteonly 55% in unseen phrasings; STEP resolve 58%). Untrained base: 0% (no label format).
+- 3B moved to a10g-large (job 6b290976b24e6835cb5d6978) after 25 min waiting for an L4.
+- Inference job (L4, vLLM, all 36 companies + VAL sets): 6b290bfdb24e6835cb5d6d93 -> dataset labels/q1.5b/.
+- team5/solve.py (arm views via symlinks; one code path per module) and team5/planted.py (answers review items on a review->live view) written, untested until job345 lands.
+
 ## Now
-- Waiting on the bake-off. Next: team5/solve.py, a full pipeline (jobs 1-8 + planted, all arms) with the reader swapped in.
+- Waiting on job345 agent, the 3B run and inference. Next: team5/solve.py, a full pipeline (jobs 1-8 + planted, all arms) with the reader swapped in.
 
 ## Next
 2 alias tool; 3 HF bake-off 1.5B vs 3B + train; 4 plug reader in; 5 Job 8; 6 planted; 7 J7 search, arms, write-up.
