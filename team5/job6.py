@@ -5,7 +5,7 @@
     judge_draft(company, rid, performers)                    (verdict, corrected) for a planted staffing draft
     python -m team5.job6 --set data/dev [--arm off|on|full|curve/n3|all]
     python -m team5.job6 --fit-reviewer                      refits REVIEW_WEIGHTS on data/train from truth
-    python -m team5.job6 --fit                               refits WEIGHTS on data/train from truth
+    python -m team5.job6 --fit [--labels DIR]                refits WEIGHTS on data/train from truth, reading notes through the labels in DIR
 
 Arms: off reads no context/, on reads context/human, full adds context/approver, curve/nN reads the first N rows of
 corrections.jsonl and no approved_job files. `upstream` is unused: Job 6 depends on nothing earlier.
@@ -19,10 +19,10 @@ KINDS = ("wfm", "pm", "hr", "tech")
 FEATURES = ("lvl", "ev", "cap", "free", "yrs", "ydept", "track", "pref", "task", "team", "dev_pref", "dev_fam", "ready", "grade", "clr", "certm", "head", "indept")
 # Fit on data/train live requests by `--fit`: one weight per feature, pairwise logistic on "chosen beats not chosen".
 WEIGHTS = {
-    "wfm": (3.4, 5.2, 2.3, -0.1, 2.6, 3.8, 1.8, 4.7, 7.3, 3.1, 1.6, 2.4, -0.7, -1.5, -0.3, -1.2, 6.6, 2.8),
-    "pm": (3.3, 4.5, 1.5, 1.0, 0.4, 4.4, 1.6, 4.4, 11.3, 2.4, 0.5, 1.7, -0.5, -0.1, -0.3, 0.4, 4.7, 1.4),
-    "hr": (3.9, 4.4, 2.2, 1.5, 1.2, 4.0, 1.2, 4.9, 8.1, 3.0, 2.3, 6.2, 0.9, -0.3, -1.0, -0.7, 5.9, 2.3),
-    "tech": (5.8, 7.9, 2.4, 0.7, 0.4, 3.5, 3.3, 4.0, 7.4, 4.2, 1.4, 2.0, -0.3, 0.9, 0.2, -0.3, 5.8, 2.2),
+    "wfm": (3.9, 5.1, 2.6, -0.1, 2.8, 4.0, 1.9, 4.7, 7.6, 3.8, 1.7, 2.3, -0.8, -1.5, -0.2, -1.2, 6.2, 2.7),
+    "pm": (3.4, 4.9, 2.1, 1.1, 0.2, 4.6, 1.6, 4.6, 11.5, 3.3, 0.4, 1.9, -0.4, -0.5, -0.2, 0.3, 4.8, 1.5),
+    "hr": (4.5, 3.8, 2.2, 1.6, 1.1, 4.3, 1.6, 5.0, 8.3, 3.7, 2.6, 6.1, 1.1, -0.1, -1.3, -1.7, 5.8, 2.3),
+    "tech": (6.2, 8.2, 2.2, 0.6, 0.6, 3.8, 3.5, 4.3, 7.4, 4.8, 1.2, 2.0, 0.1, 0.9, 0.1, 0.6, 6.1, 2.2),
 }
 # Pooled reviewer model. Same features as performers, then six reviewer features.
 REVIEW_WEIGHTS = (
@@ -293,18 +293,32 @@ def fit_reviewer(data="data/train"):
     return tuple(round(w, 6) for w in weights)
 
 
-def fit(sets=("data/train",), epochs=12, lr=0.5, cap=40000):
-    """WEIGHTS from truth: for each approved team member, the member beats every other eligible person given the rest of the team."""
+def selection_order(C, r, team, known, w):
+    """Replay the greedy pick of an approved team under weights w. The upskilling plan lists its people in the order they were picked, so those people keep that order."""
+    chosen, left, later = [], list(team), list(known)
+    while left:
+        allowed = [q for q in left if q not in later or q == later[0]]
+        best = max(allowed, key=lambda q: (dot(w, feats(C, C["P"][q], r, chosen)), q))
+        chosen.append(best); left.remove(best)
+        if later and best == later[0]: later.pop(0)
+    return chosen
+
+
+def fit(sets=("data/train",), epochs=12, lr=0.5, cap=40000, labels=None):
+    """WEIGHTS from truth: each approved pick beats every person still eligible, given the people picked before it."""
     pairs = {k: [] for k in KINDS}
     for s in sets:
         for c in sorted(os.listdir(s)):
-            d = f"{s}/{c}"; C = load(d, "on"); T = rd(f"{d}/truth/job6.json")["rows"]; kind = rd(f"{d}/truth/prefs.json")["staffing"]
+            d = f"{s}/{c}"; T = rd(f"{d}/truth/job6.json")["rows"]; kind = rd(f"{d}/truth/prefs.json")["staffing"]
+            if labels: reader.load(f"{labels}/{c}.jsonl")
+            C = load(d, "on")
             for r in C["R"].values():
-                team = T[r["rid"]]["performers"]; pl = pool(C, r)
+                team, pl, t = T[r["rid"]]["performers"], pool(C, r), T[r["rid"]]
                 if r["kind"] != "live" or not team or len(pl) <= len(team) or any(q not in pl for q in team): continue
-                for q in team:
-                    rest = [x for x in team if x != q]; f0 = feats(C, C["P"][q], r, rest)
-                    pairs[kind[r["dept"]]] += [[a - b for a, b in zip(f0, feats(C, C["P"][u], r, rest))] for u in pl if u not in team]
+                order = selection_order(C, r, team, [u["person"] for u in t["upskill"]], WEIGHTS[kind[r["dept"]]])
+                for i, q in enumerate(order):
+                    f0 = feats(C, C["P"][q], r, order[:i])
+                    pairs[kind[r["dept"]]] += [[a - b for a, b in zip(f0, feats(C, C["P"][u], r, order[:i]))] for u in pl if u not in order[:i + 1]]
     out, rng = {}, random.Random(0)
     for k, P in pairs.items():
         rng.shuffle(P); P = P[:cap]; w = [0.0] * len(FEATURES); step = lr
@@ -348,9 +362,9 @@ def show(res):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--set"); ap.add_argument("--arm", default="all"); ap.add_argument("--fit", action="store_true")
-    ap.add_argument("--fit-reviewer", action="store_true")
+    ap.add_argument("--fit-reviewer", action="store_true"); ap.add_argument("--labels")
     ap.add_argument("--company"); ap.add_argument("--out"); ap.add_argument("--no-baseline", action="store_true"); a = ap.parse_args()
     if a.fit_reviewer: print(json.dumps(fit_reviewer()))
-    elif a.fit: print(json.dumps(fit()))
+    elif a.fit: print(json.dumps(fit(labels=a.labels)))
     elif a.set: show(evaluate(a.set, ("off", "on", "full", "curve/n1", "curve/n3", "curve/n12") if a.arm == "all" else (a.arm,), not a.no_baseline))
     else: run_job6(a.company, None, a.out, a.arm)
