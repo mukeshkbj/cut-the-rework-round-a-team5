@@ -1,5 +1,14 @@
 import datetime as dt
-from team5.job6 import FEATURES, GATES, REVIEW_WEIGHTS, WEIGHTS, feats, gate_failures, load, pdate, pool, reviewer_features
+import tempfile
+from team5 import questions
+from team5.job6 import AGREE, FEATURES, run_job6, GATES, REVIEW_WEIGHTS, WEIGHTS, feats, gate_failures, load, pdate, pool, reviewer_features
+
+
+def test_agreement_and_questions():
+    with tempfile.TemporaryDirectory() as out: rows = run_job6("data/dev/D01", None, out, "off")
+    assert len(AGREE) == len(rows) and all(0 <= a <= 1 for a in AGREE.values())
+    assert {q["key"] for q in questions.questions({6})} == {k for k, a in AGREE.items() if a < questions.AGREE_MAX}
+    questions.reset(); assert questions.questions({4, 6}) == []
 
 
 def test_dates_and_gates():
@@ -14,5 +23,5 @@ def test_dates_and_gates():
 
 
 if __name__ == "__main__":
-    test_dates_and_gates()
+    test_dates_and_gates(); test_agreement_and_questions()
     print("ok")

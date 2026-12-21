@@ -250,9 +250,20 @@ def judge_draft(company, rid, performers):
 
 # ---------------------------------------------------------------- run
 
+AGREE = {}   # rid -> chance, under the approver posterior, that the approver would pick the team I chose; from the last run
+
+
+def agreement(C, r, post, row):
+    """Posterior mass of the approver kinds whose own best team (and reviewer) equals mine."""
+    same = lambda team, rev: sorted(team) == sorted(row["performers"]) and rev == row["reviewer"]
+    return sum(post[k] for k in KINDS if same(*build_team(C, r, WEIGHTS[k])))
+
+
 def run_job6(company_dir, upstream, out_dir, arm="full"):
-    C = load(company_dir, arm)
-    rows = [row_for(C, r, posterior(C, r["dept"])) for r in C["R"].values() if r["kind"] == "live"]
+    C = load(company_dir, arm); rows = []; AGREE.clear()
+    for r in C["R"].values():
+        if r["kind"] != "live": continue
+        post = posterior(C, r["dept"]); rows.append(row_for(C, r, post)); AGREE[r["rid"]] = agreement(C, r, post, rows[-1])
     wr(f"{out_dir}/job6.jsonl", rows)
     return rows
 

@@ -49,6 +49,8 @@ def solve(co, out, arm="full", labels=None):
     reader.CACHE.clear(); reader.load(f"{labels}/{os.path.basename(co)}.jsonl" if labels else None)
     from team5.job1 import repair_cache
     repair_cache(co); repair_cache(co)
+    from team5 import questions
+    questions.reset()
     C = rd(f"{co}/company.json"); jobs = set(C["score_jobs"]); given = {int(f[3]) for f in os.listdir(f"{co}/given") if f.startswith("job")} if os.path.isdir(f"{co}/given") else set()
     up = {j: rd(f"{co}/given/job{j}.jsonl") for j in given if j != 7}
     os.makedirs(out, exist_ok=True); shutil.rmtree(f"{out}/job8", ignore_errors=True)
@@ -76,6 +78,7 @@ def solve(co, out, arm="full", labels=None):
             job(8, lambda: run_job8(cv, {str(j): up.get(j, []) for j in (1, 3, 4, 5, 6)}, out, "off" if arm == "off" else "full"))
         from team5.planted import run_planted
         job("planted", lambda: run_planted(cv, out, up, arm))
+    wr(f"{out}/questions.jsonl", questions.questions(jobs))
     for j in range(1, 8):
         if j not in jobs:
             for f in (f"{out}/job{j}.jsonl", f"{out}/job{j}.json", f"{out}/job2_meta.json" if j == 2 else ""):

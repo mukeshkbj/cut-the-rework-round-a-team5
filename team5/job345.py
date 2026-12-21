@@ -26,6 +26,7 @@ FIELD = {"lean": (3, "keep", (True, False)), "strict": (3, "mode", (True, False)
 RATE_OK, VOLUME_HIGH, DEFAULT_LIMIT, ERR_HIGH, WAIT_HIGH = 0.10, 420, 24, 0.16, 24  # agent error rate ceiling; log runs that separate volume 300 from 800; step error rate that raises the level; logged wait hours that put a deadline at risk
 TRIGGER_ORDER = ("amount_over_limit", "missing_evidence", "clearance_required", "deadline_risk", "sensitive_case")
 ANS = {3: {}, 4: {}, 5: {}}
+UNSURE = {3: {}, 4: {}, 5: {}}  # src -> unsettled preferences that change the row, from the last run
 
 
 def has_approver(arm): return arm in ("full", "untrained", "card_off") or arm.startswith(("runs", "curve"))
@@ -187,8 +188,16 @@ def examples(co, arm):
     return ex
 
 
+def answer(co, u, P, job, mode=None):
+    """The unit's answer fields for job 3, 4 or 5 under preferences P."""
+    d3 = decide3(co, u, P); m = mode or d3["mode"]
+    if job == 3: return d3
+    d4 = decide4(co, u, P, d3, m)
+    return d4 if job == 4 else {**d4, **decide5(co, u, P, d4, m)}
+
+
 def learn(co, arm):
-    P, ex = dict(PRIOR), examples(co, arm)
+    P, ex = {**PRIOR, "voted": set()}, examples(co, arm)
     if not ex: return P
     hist = rd(f"{co.path}/context/approver/approved_job1.jsonl") if curve_n(arm) is None else []
     units = make_units(co, hist or light_rows(co, {"history"})); at = {s: u for u in units for s in u["srcs"]}
@@ -199,13 +208,16 @@ def learn(co, arm):
             for (j, src, f), val in ex.items():
                 u = at.get(src)
                 if j != job or f != field or not u or not u["a"]: continue
-                out = []
-                for v in (va, vb):
-                    Q = {**P, p: v}; d3 = decide3(co, u, Q); m = ex.get((3, src, "mode")) or d3["mode"]
-                    d4 = decide4(co, u, Q, d3, m) if job >= 4 else d3; out.append((d4 if job == 4 else {**d4, **decide5(co, u, Q, d4, m)} if job == 5 else d3)[field])
+                out = [answer(co, u, {**P, p: v}, job, ex.get((3, src, "mode")))[field] for v in (va, vb)]
                 if not same(out[0], out[1]): vote += 1 if same(out[0], val) else -1 if same(out[1], val) else 0
-            if vote: P[p] = va if vote > 0 else vb
+            if vote: P[p] = va if vote > 0 else vb; P["voted"].add(p)
     return P
+
+
+def unsure(co, u, P, job):
+    """How many preferences the history never settled would change this unit's answer in `job`: each is a coin flip."""
+    return sum(answer(co, u, {**P, p: va}, job)[field] != answer(co, u, {**P, p: vb}, job)[field]
+               for p, (j, field, (va, vb)) in FIELD.items() if j == job and p not in P["voted"])
 
 
 # ======================= the three jobs =======================
@@ -225,23 +237,26 @@ def majority3(rows3):
 
 
 def run_job3(company_dir, job1_rows, out_dir, arm="full"):
-    co = Co(company_dir); rows = []
+    co = Co(company_dir); rows = []; UNSURE[3] = {}
     for u, P, d3, d4, d5 in solve(co, job1_rows, arm):
+        UNSURE[3][u["srcs"][0]] = unsure(co, u, P, 3)
         rows += [{"src": s, "keep": d3["keep"], "mode": d3["mode"], "exception": s in u["legal"]} for s in u["srcs"]]
     ANS[3] = {r["src"]: {k: r[k] for k in ("keep", "mode", "exception")} for r in rows}; wr(f"{out_dir}/job3.jsonl", rows); return rows
 
 
 def run_job4(company_dir, upstream, out_dir, arm="full"):
-    co = Co(company_dir); up3 = majority3(upstream.get("3") or []); rows = []
+    co = Co(company_dir); up3 = majority3(upstream.get("3") or []); rows = []; UNSURE[4] = {}
     for u, P, d3, d4, d5 in solve(co, upstream["1"], arm, up3):
+        if d3["keep"]: UNSURE[4][u["srcs"][0]] = unsure(co, u, P, 4)
         if d3["keep"]: rows.append({"src": u["srcs"][0], **{k: d4[k] for k in ("performer", "reviewer", "escalation", "autonomy", "triggers", "limit", "skill", "level", "evidence")}})
     ANS[4] = {r["src"]: {k: v for k, v in r.items() if k != "src"} for r in rows}; wr(f"{out_dir}/job4.jsonl", rows); return rows
 
 
 def run_job5(company_dir, upstream, out_dir, arm="full"):
-    co = Co(company_dir); up3 = majority3(upstream.get("3") or []); up4 = {r["src"]: r for r in upstream.get("4") or []}; pres = presentation(co, arm); rows = []
+    co = Co(company_dir); up3 = majority3(upstream.get("3") or []); up4 = {r["src"]: r for r in upstream.get("4") or []}; pres = presentation(co, arm); rows = []; UNSURE[5] = {}
     for u, P, d3, d4, d5 in solve(co, upstream["1"], arm, up3):
         if not d3["keep"] or d3["mode"] == "humanize": continue
+        UNSURE[5][u["srcs"][0]] = unsure(co, u, P, 5)
         c4 = next((up4[s] for s in u["srcs"] if s in up4), d4)
         rows.append({"src": u["srcs"][0], "agent": d5["agent"], "reads": d5["reads"], "capsule": capsule(co, DOMAIN.get(u["o"]), c4["reviewer"], c4["escalation"], c4["skill"], pres)})
     ANS[5] = {r["src"]: {k: v for k, v in r.items() if k != "src"} for r in rows}; wr(f"{out_dir}/job5.jsonl", rows); return rows
