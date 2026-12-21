@@ -66,13 +66,27 @@ def pdate(s):
 
 # ---------------------------------------------------------------- company
 
+def capacity_hint(note, person):
+    """Recover a missing capacity when the two hours can be matched without wording."""
+    if not person or note["kind"] != "checkin": return None
+    recorded = person["free_hours"]
+    values = [int(v) for v in re.findall(r"\b\d+", note["text"])]
+    if len(values) != 2 or recorded not in values: return None
+    actual = sum(values) - recorded
+    return actual if 0 <= actual <= recorded else None
+
+
 def load(company_dir, arm="full"):
     n_corr = int(re.search(r"\d+", arm.split("n")[-1]).group()) if arm.startswith("curve") else None
     co = rd(f"{company_dir}/company.json"); people = {p["id"]: p for p in rd(f"{company_dir}/people.jsonl", [])}
     C = {"dir": company_dir, "arm": arm, "co": co, "P": people, "R": {r["rid"]: r for r in rd(f"{company_dir}/requests.jsonl", [])},
          "hours": {}, "leave": {}, "refuse": set(), "waive": set(), "hum": {}, "fit": None, "evidence": []}
     names = sorted(((p["name"], pid) for pid, p in people.items()), key=lambda x: -len(x[0]))
+    hints = {}
     for n in rd(f"{company_dir}/notes.jsonl", []):
+        author = n.get("author")
+        hint = capacity_hint(n, people.get(author))
+        if hint is not None: hints.setdefault(author, set()).add(hint)
         lab, _, val = reader.note(n["text"]).partition("|")
         if lab not in ("capacity", "leaving", "refusal", "waiver"): continue   # rumours and everything else do not count
         pid = n.get("author") or next((i for nm, i in names if nm in n["text"]), None)
@@ -83,6 +97,9 @@ def load(company_dir, arm="full"):
             if lab == "capacity": C["hours"][pid] = int(float(val))
             elif lab == "leaving": C["leave"][pid] = int(val)
             else: C["refuse"].add((pid, val))
+    # An explicit capacity label outranks a structural hint. Abstain on conflicts.
+    for pid, values in hints.items():
+        if len(values) == 1: C["hours"].setdefault(pid, next(iter(values)))
     if arm != "off":
         C["hum"] = {r["id"]: r for r in rd(f"{company_dir}/context/human/people_context.jsonl", [])}
         C["fit"] = rd(f"{company_dir}/context/human/style_fit.json")
