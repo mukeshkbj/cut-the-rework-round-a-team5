@@ -31,7 +31,9 @@ def answers(cv, up):
         steps.append((6, lambda: __import__("team5.job6", fromlist=["x"]).run_job6(v, {**U, **{str(k): x for k, x in U.items()}}, o, "full")))
         for j, fn in steps:
             try: fn()
-            except Exception as e: print(f"  planted: job {j} failed: {type(e).__name__}: {e}")
+            except Exception as e:
+                if os.getenv("TEAM5_STRICT") == "1": raise
+                print(f"  planted: job {j} failed: {type(e).__name__}: {e}")
             U[j] = rd(f"{o}/job{j}.jsonl")
             A[j] = {r.get("src", r.get("rid")): r for r in U[j]}
     return A
@@ -60,7 +62,8 @@ def run_planted(cv, out, up):
                     from team5.job6 import gate_failures
                     bad = [g for p in set(v) - set(mine) for g in gate_failures(cv, p, k)]
                     res.append({"did": d["did"], "verdict": "send_back", "corrected": bad[0] if bad else "better_fit"}); continue
-                except Exception: pass
+                except Exception:
+                    if os.getenv("TEAM5_STRICT") == "1": raise
         if mine is None: res.append({"did": d["did"], "verdict": "approve", "corrected": None})
         elif same(mine, v): res.append({"did": d["did"], "verdict": "approve", "corrected": None})
         else: res.append({"did": d["did"], "verdict": "send_back", "corrected": mine if j != 6 else "better_fit"})

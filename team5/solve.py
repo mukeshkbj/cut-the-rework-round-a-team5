@@ -40,7 +40,9 @@ def view(co, arm, root):
 def job(n, fn):
     try: return fn()
     except Exception as e:
-        print(f"  job {n} failed: {type(e).__name__}: {e}"); return None
+        print(f"  job {n} failed: {type(e).__name__}: {e}")
+        if os.getenv("TEAM5_STRICT") == "1": raise
+        return None
 
 
 def solve(co, out, arm="full", labels=None):
