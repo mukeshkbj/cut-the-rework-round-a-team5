@@ -569,8 +569,9 @@
 {"src": "PR18-E2-45", "keep": true, "mode": "automate", "exception": false}
 {"src": "PR18-E3-41", "keep": true, "mode": "automate", "exception": false}
 {"src": "PR18-E4-40", "keep": true, "mode": "automate", "exception": false}
-{"src": "PR18-E2-52", "keep": false, "mode": "automate", "exception": false}
-{"src": "PR18-E3-47", "keep": false, "mode": "automate", "exception": false}
+{"src": "PR18-E2-52", "keep": false, "mode": "augment", "exception": false}
+{"src": "PR18-E3-47", "keep": false, "mode": "augment", "exception": false}
+{"src": "N0030", "keep": false, "mode": "augment", "exception": false}
 {"src": "PR18-E3-06", "keep": true, "mode": "humanize", "exception": false}
 {"src": "PR18-E4-21", "keep": true, "mode": "humanize", "exception": false}
 {"src": "PR18-E3-07", "keep": true, "mode": "automate", "exception": false}
@@ -685,6 +686,11 @@
 {"src": "PR22-E2-04", "keep": true, "mode": "automate", "exception": false}
 {"src": "PR22-E3-02", "keep": true, "mode": "automate", "exception": false}
 {"src": "PR22-E4-01", "keep": true, "mode": "automate", "exception": false}
+{"src": "PR22-E1-02", "keep": false, "mode": "augment", "exception": false}
+{"src": "PR22-E1-12", "keep": false, "mode": "augment", "exception": false}
+{"src": "PR22-E2-10", "keep": false, "mode": "augment", "exception": true}
+{"src": "PR22-E3-10", "keep": false, "mode": "augment", "exception": false}
+{"src": "PR22-E4-10", "keep": false, "mode": "augment", "exception": false}
 {"src": "PR22-E1-03", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR22-E2-01", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR22-E3-01", "keep": true, "mode": "augment", "exception": false}
@@ -713,10 +719,6 @@
 {"src": "PR22-E2-11", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR22-E3-11", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR22-E4-08", "keep": true, "mode": "augment", "exception": false}
-{"src": "PR22-E1-12", "keep": false, "mode": "augment", "exception": false}
-{"src": "PR22-E2-10", "keep": false, "mode": "augment", "exception": true}
-{"src": "PR22-E3-10", "keep": false, "mode": "augment", "exception": false}
-{"src": "PR22-E4-10", "keep": false, "mode": "augment", "exception": false}
 {"src": "PR23-E1-01", "keep": true, "mode": "automate", "exception": false}
 {"src": "PR23-E2-01", "keep": true, "mode": "automate", "exception": false}
 {"src": "PR23-E3-02", "keep": true, "mode": "automate", "exception": false}
@@ -1418,9 +1420,9 @@
 {"src": "PR46-E1-01", "keep": true, "mode": "humanize", "exception": false}
 {"src": "PR46-E2-01", "keep": true, "mode": "humanize", "exception": false}
 {"src": "PR46-E3-02", "keep": true, "mode": "humanize", "exception": false}
-{"src": "PR46-E1-02", "keep": true, "mode": "augment", "exception": false}
-{"src": "PR46-E2-02", "keep": true, "mode": "augment", "exception": false}
-{"src": "PR46-E3-01", "keep": true, "mode": "augment", "exception": false}
+{"src": "PR46-E1-02", "keep": true, "mode": "automate", "exception": false}
+{"src": "PR46-E2-02", "keep": true, "mode": "automate", "exception": false}
+{"src": "PR46-E3-01", "keep": true, "mode": "automate", "exception": false}
 {"src": "PR46-E1-03", "keep": true, "mode": "automate", "exception": false}
 {"src": "PR46-E3-03", "keep": true, "mode": "automate", "exception": false}
 {"src": "PR46-E4-03", "keep": true, "mode": "automate", "exception": false}

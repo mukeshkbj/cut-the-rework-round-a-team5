@@ -13,84 +13,84 @@
    "secs": 7.9,
    "tokens_in": 68897,
    "tokens_out": 22844,
-   "python_secs": 2.87
+   "python_secs": 2.89
   },
   "R02": {
    "texts": 3648,
    "secs": 6.5,
    "tokens_in": 58341,
    "tokens_out": 18911,
-   "python_secs": 2.35
+   "python_secs": 2.62
   },
   "R03": {
    "texts": 4667,
    "secs": 7.8,
    "tokens_in": 68706,
    "tokens_out": 23345,
-   "python_secs": 3.4
+   "python_secs": 3.49
   },
   "R04": {
    "texts": 4383,
    "secs": 7.5,
    "tokens_in": 65069,
    "tokens_out": 22401,
-   "python_secs": 2.8
+   "python_secs": 3.15
   },
   "R05": {
    "texts": 5556,
    "secs": 9.5,
    "tokens_in": 84235,
    "tokens_out": 28668,
-   "python_secs": 2.74
+   "python_secs": 2.93
   },
   "R06": {
    "texts": 4130,
    "secs": 7.0,
    "tokens_in": 64769,
    "tokens_out": 21174,
-   "python_secs": 1.76
+   "python_secs": 1.83
   },
   "R07": {
    "texts": 4994,
    "secs": 8.8,
    "tokens_in": 77183,
    "tokens_out": 25900,
-   "python_secs": 0.93
+   "python_secs": 0.99
   },
   "R08": {
    "texts": 4668,
    "secs": 7.8,
    "tokens_in": 66369,
    "tokens_out": 23503,
-   "python_secs": 0.87
+   "python_secs": 0.96
   },
   "R09": {
    "texts": 3670,
    "secs": 6.2,
    "tokens_in": 56962,
    "tokens_out": 18708,
-   "python_secs": 0.57
+   "python_secs": 0.6
   },
   "R10": {
    "texts": 4077,
    "secs": 6.9,
    "tokens_in": 60148,
    "tokens_out": 20628,
-   "python_secs": 0.59
+   "python_secs": 0.64
   },
   "R11": {
    "texts": 5987,
    "secs": 10.2,
    "tokens_in": 87221,
    "tokens_out": 30786,
-   "python_secs": 1.01
+   "python_secs": 1.03
   },
   "R12": {
    "texts": 4784,
    "secs": 8.0,
    "tokens_in": 69584,
    "tokens_out": 24060,
-   "python_secs": 0.71
+   "python_secs": 0.72
   },
   "R13": {
    "texts": 3944,
@@ -104,39 +104,39 @@
    "secs": 11.7,
    "tokens_in": 99220,
    "tokens_out": 35258,
-   "python_secs": 1.68
+   "python_secs": 1.73
   },
   "R15": {
    "texts": 4438,
    "secs": 7.7,
    "tokens_in": 68526,
    "tokens_out": 22916,
-   "python_secs": 1.14
+   "python_secs": 1.21
   },
   "R16": {
    "texts": 4760,
    "secs": 7.8,
    "tokens_in": 66497,
    "tokens_out": 23823,
-   "python_secs": 1.1
+   "python_secs": 1.19
   },
   "R17": {
    "texts": 5157,
    "secs": 8.8,
    "tokens_in": 76604,
    "tokens_out": 26629,
-   "python_secs": 0.74
+   "python_secs": 0.77
   },
   "R18": {
    "texts": 4609,
    "secs": 7.6,
    "tokens_in": 65984,
    "tokens_out": 22711,
-   "python_secs": 0.81
+   "python_secs": 0.85
   }
  },
  "mean_tokens_in": 70419,
  "mean_tokens_out": 24036,
- "mean_python_secs_cpu": 1.51,
- "mean_reader_secs_on_l4": 8.0
+ "mean_reader_secs_on_l4": 8.0,
+ "mean_python_secs_cpu": 1.59
 }

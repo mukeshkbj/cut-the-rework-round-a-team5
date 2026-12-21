@@ -364,9 +364,10 @@
 {"src": "PR20-E3-02", "keep": true, "mode": "automate", "exception": false}
 {"src": "PR20-E1-04", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR20-E2-05", "keep": true, "mode": "augment", "exception": false}
-{"src": "PR20-E1-05", "keep": true, "mode": "augment", "exception": false}
-{"src": "PR20-E2-04", "keep": true, "mode": "augment", "exception": false}
-{"src": "PR20-E3-04", "keep": true, "mode": "augment", "exception": false}
+{"src": "PR20-E1-05", "keep": false, "mode": "automate", "exception": true}
+{"src": "PR20-E1-11", "keep": false, "mode": "automate", "exception": true}
+{"src": "PR20-E2-11", "keep": false, "mode": "automate", "exception": false}
+{"src": "PR20-E3-09", "keep": false, "mode": "automate", "exception": false}
 {"src": "PR20-E1-06", "keep": true, "mode": "humanize", "exception": false}
 {"src": "PR20-E2-06", "keep": true, "mode": "humanize", "exception": false}
 {"src": "PR20-E3-05", "keep": true, "mode": "humanize", "exception": false}
@@ -375,9 +376,6 @@
 {"src": "PR20-E1-10", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR20-E2-10", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR20-E3-10", "keep": true, "mode": "augment", "exception": false}
-{"src": "PR20-E1-11", "keep": false, "mode": "automate", "exception": true}
-{"src": "PR20-E2-11", "keep": false, "mode": "automate", "exception": false}
-{"src": "PR20-E3-09", "keep": false, "mode": "automate", "exception": false}
 {"src": "PR20-E1-12", "keep": true, "mode": "automate", "exception": false}
 {"src": "PR20-E2-12", "keep": true, "mode": "automate", "exception": false}
 {"src": "PR20-E3-11", "keep": true, "mode": "automate", "exception": false}
@@ -468,6 +466,8 @@
 {"src": "PR20-E1-52", "keep": false, "mode": "augment", "exception": false}
 {"src": "PR20-E2-49", "keep": false, "mode": "augment", "exception": false}
 {"src": "PR20-E3-49", "keep": false, "mode": "augment", "exception": false}
+{"src": "PR20-E2-04", "keep": true, "mode": "augment", "exception": false}
+{"src": "PR20-E3-04", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR20-E2-07", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR20-E3-06", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR20-E2-08", "keep": false, "mode": "automate", "exception": false}
@@ -621,6 +621,7 @@
 {"src": "PR26-E3-05", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR26-E1-05", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR26-E2-07", "keep": true, "mode": "augment", "exception": false}
+{"src": "PR26-E3-06", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR26-E1-06", "keep": true, "mode": "automate", "exception": false}
 {"src": "PR26-E2-08", "keep": true, "mode": "automate", "exception": false}
 {"src": "PR26-E3-08", "keep": true, "mode": "automate", "exception": false}
@@ -634,7 +635,6 @@
 {"src": "PR26-E2-06", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR26-E3-07", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR26-E3-03", "keep": true, "mode": "augment", "exception": false}
-{"src": "PR26-E3-06", "keep": true, "mode": "augment", "exception": false}
 {"src": "PR27-E1-01", "keep": true, "mode": "automate", "exception": false}
 {"src": "PR27-E2-01", "keep": true, "mode": "automate", "exception": false}
 {"src": "PR27-E3-01", "keep": true, "mode": "automate", "exception": false}
@@ -869,6 +869,7 @@
 {"src": "PR38-E2-03", "keep": true, "mode": "automate", "exception": true}
 {"src": "PR38-E3-02", "keep": true, "mode": "automate", "exception": false}
 {"src": "PR38-E1-05", "keep": true, "mode": "automate", "exception": false}
+{"src": "PR38-E3-04", "keep": true, "mode": "automate", "exception": false}
 {"src": "PR38-E1-06", "keep": true, "mode": "automate", "exception": false}
 {"src": "PR38-E2-07", "keep": true, "mode": "automate", "exception": false}
 {"src": "PR38-E3-07", "keep": true, "mode": "automate", "exception": false}

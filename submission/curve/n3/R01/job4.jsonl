@@ -130,7 +130,6 @@
 {"src": "PR20-E1-02", "performer": "D1-R3", "reviewer": "D1-R5", "escalation": "D1-R5", "autonomy": 1, "triggers": ["amount_over_limit", "missing_evidence"], "limit": 0, "skill": "communication", "level": 4, "evidence": "certified"}
 {"src": "PR20-E1-03", "performer": "AGENT", "reviewer": "NONE", "escalation": "D1-R5", "autonomy": 3, "triggers": [], "limit": 0, "skill": "verification", "level": 3, "evidence": "any"}
 {"src": "PR20-E1-04", "performer": "D1-R2", "reviewer": "D1-R4", "escalation": "D1-R5", "autonomy": 1, "triggers": ["deadline_risk", "sensitive_case"], "limit": 0, "skill": "exception_handling", "level": 3, "evidence": "any"}
-{"src": "PR20-E1-05", "performer": "D1-R1", "reviewer": "NONE", "escalation": "D1-R5", "autonomy": 1, "triggers": ["amount_over_limit"], "limit": 0, "skill": "data_entry", "level": 3, "evidence": "observed"}
 {"src": "PR20-E1-06", "performer": "D1-R3", "reviewer": "D1-R5", "escalation": "D1-R5", "autonomy": 0, "triggers": ["amount_over_limit", "deadline_risk"], "limit": 24, "skill": "approval", "level": 2, "evidence": "any"}
 {"src": "PR20-E1-08", "performer": "D1-R2", "reviewer": "NONE", "escalation": "D1-R5", "autonomy": 1, "triggers": [], "limit": 0, "skill": "calculation", "level": 4, "evidence": "observed"}
 {"src": "PR20-E1-10", "performer": "D1-R1", "reviewer": "D1-R3", "escalation": "D1-R5", "autonomy": 1, "triggers": ["deadline_risk", "sensitive_case"], "limit": 0, "skill": "intake", "level": 2, "evidence": "any"}
@@ -164,6 +163,7 @@
 {"src": "PR20-E1-47", "performer": "D1-R2", "reviewer": "NONE", "escalation": "D1-R5", "autonomy": 1, "triggers": [], "limit": 0, "skill": "reconciliation", "level": 2, "evidence": "any"}
 {"src": "PR20-E1-48", "performer": "D1-R3", "reviewer": "NONE", "escalation": "D1-R5", "autonomy": 1, "triggers": [], "limit": 0, "skill": "verification", "level": 2, "evidence": "any"}
 {"src": "PR20-E1-50", "performer": "D1-R1", "reviewer": "NONE", "escalation": "D1-R5", "autonomy": 1, "triggers": ["sensitive_case"], "limit": 0, "skill": "verification", "level": 2, "evidence": "any"}
+{"src": "PR20-E2-04", "performer": "D1-R1", "reviewer": "NONE", "escalation": "D1-R5", "autonomy": 1, "triggers": ["amount_over_limit"], "limit": 0, "skill": "data_entry", "level": 3, "evidence": "observed"}
 {"src": "PR20-E2-07", "performer": "D1-R2", "reviewer": "NONE", "escalation": "D1-R5", "autonomy": 1, "triggers": ["sensitive_case"], "limit": 0, "skill": "data_entry", "level": 3, "evidence": "any"}
 {"src": "PR20-E2-09", "performer": "D1-R1", "reviewer": "NONE", "escalation": "D1-R5", "autonomy": 1, "triggers": ["deadline_risk"], "limit": 0, "skill": "calculation", "level": 4, "evidence": "observed"}
 {"src": "PR20-E2-18", "performer": "AGENT", "reviewer": "NONE", "escalation": "D1-R5", "autonomy": 3, "triggers": [], "limit": 0, "skill": "data_entry", "level": 2, "evidence": "any"}
@@ -220,12 +220,11 @@
 {"src": "PR26-E1-02", "performer": "D7-R2", "reviewer": "D7-R3", "escalation": "D7-R5", "autonomy": 0, "triggers": ["missing_evidence", "deadline_risk"], "limit": 24, "skill": "communication", "level": 3, "evidence": "certified"}
 {"src": "PR26-E1-03", "performer": "AGENT", "reviewer": "NONE", "escalation": "D7-R5", "autonomy": 3, "triggers": [], "limit": 0, "skill": "data_entry", "level": 3, "evidence": "any"}
 {"src": "PR26-E1-04", "performer": "D7-R2", "reviewer": "D7-R5", "escalation": "D7-R5", "autonomy": 1, "triggers": [], "limit": 24, "skill": "approval", "level": 4, "evidence": "observed"}
-{"src": "PR26-E1-05", "performer": "D7-R2", "reviewer": "NONE", "escalation": "D7-R5", "autonomy": 1, "triggers": ["sensitive_case"], "limit": 0, "skill": "intake", "level": 2, "evidence": "any"}
+{"src": "PR26-E1-05", "performer": "D7-R2", "reviewer": "NONE", "escalation": "D7-R5", "autonomy": 1, "triggers": [], "limit": 0, "skill": "intake", "level": 2, "evidence": "any"}
 {"src": "PR26-E1-06", "performer": "AGENT", "reviewer": "D7-R1", "escalation": "D7-R5", "autonomy": 2, "triggers": ["amount_over_limit", "missing_evidence"], "limit": 0, "skill": "scheduling", "level": 2, "evidence": "certified"}
 {"src": "PR26-E1-07", "performer": "D7-R1", "reviewer": "NONE", "escalation": "D7-R5", "autonomy": 1, "triggers": [], "limit": 0, "skill": "verification", "level": 3, "evidence": "observed"}
 {"src": "PR26-E2-06", "performer": "D7-R2", "reviewer": "NONE", "escalation": "D7-R5", "autonomy": 1, "triggers": [], "limit": 0, "skill": "verification", "level": 4, "evidence": "observed"}
 {"src": "PR26-E3-03", "performer": "D7-R3", "reviewer": "D7-R4", "escalation": "D7-R5", "autonomy": 1, "triggers": ["deadline_risk"], "limit": 24, "skill": "communication", "level": 2, "evidence": "any"}
-{"src": "PR26-E3-06", "performer": "D7-R2", "reviewer": "NONE", "escalation": "D7-R5", "autonomy": 1, "triggers": [], "limit": 0, "skill": "intake", "level": 2, "evidence": "any"}
 {"src": "PR27-E1-01", "performer": "AGENT", "reviewer": "NONE", "escalation": "D3-R5", "autonomy": 3, "triggers": ["sensitive_case"], "limit": 0, "skill": "exception_handling", "level": 3, "evidence": "any"}
 {"src": "PR27-E1-02", "performer": "AGENT", "reviewer": "D3-R2", "escalation": "D3-R5", "autonomy": 2, "triggers": ["missing_evidence"], "limit": 0, "skill": "communication", "level": 2, "evidence": "certified"}
 {"src": "PR27-E1-03", "performer": "D3-R2", "reviewer": "NONE", "escalation": "D3-R5", "autonomy": 1, "triggers": ["deadline_risk"], "limit": 0, "skill": "verification", "level": 4, "evidence": "observed"}

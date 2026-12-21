@@ -37,5 +37,4 @@
 {"src": "PR38-E2-01", "agent": "A09", "reads": ["financial"], "capsule": ["CX019", "CX071"]}
 {"src": "PR39-E1-06", "agent": "A09", "reads": ["operational"], "capsule": ["CX002", "CX011", "CX078", "CX121"]}
 {"src": "N0514", "agent": "A09", "reads": ["financial"], "capsule": ["CX019", "CX132"]}
-{"src": "N0756", "agent": "A09", "reads": ["operational"], "capsule": ["CX078"]}
 {"src": "PR26-E1-08", "agent": "NONE", "reads": [], "capsule": []}

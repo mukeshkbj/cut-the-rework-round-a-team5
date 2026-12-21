@@ -1145,8 +1145,8 @@
 {"src": "N1312", "keep": true, "mode": "humanize", "exception": false}
 {"src": "N0052", "keep": true, "mode": "augment", "exception": false}
 {"src": "N1386", "keep": true, "mode": "augment", "exception": false}
-{"src": "N0062", "keep": true, "mode": "augment", "exception": false}
-{"src": "N0537", "keep": true, "mode": "augment", "exception": false}
+{"src": "N0062", "keep": true, "mode": "humanize", "exception": false}
+{"src": "N0537", "keep": true, "mode": "humanize", "exception": false}
 {"src": "N0068", "keep": true, "mode": "augment", "exception": false}
 {"src": "N1024", "keep": true, "mode": "augment", "exception": false}
 {"src": "N0159", "keep": true, "mode": "augment", "exception": false}
@@ -1160,7 +1160,6 @@
 {"src": "N0580", "keep": true, "mode": "augment", "exception": false}
 {"src": "N0514", "keep": true, "mode": "augment", "exception": false}
 {"src": "N0572", "keep": true, "mode": "augment", "exception": false}
-{"src": "N0756", "keep": true, "mode": "augment", "exception": false}
 {"src": "N0806", "keep": true, "mode": "augment", "exception": false}
 {"src": "N0844", "keep": true, "mode": "augment", "exception": false}
 {"src": "N0894", "keep": true, "mode": "augment", "exception": false}

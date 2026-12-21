@@ -221,7 +221,7 @@
 {"src": "PR32-E1-14", "agent": "A02", "reads": ["operational"], "capsule": ["CX038"]}
 {"src": "PR32-E1-15", "agent": "A11", "reads": ["financial"], "capsule": ["CX128"]}
 {"src": "PR32-E1-16", "agent": "A12", "reads": ["client_record"], "capsule": ["CX125"]}
-{"src": "PR32-E1-19", "agent": "A07", "reads": ["operational"], "capsule": ["CX038"]}
+{"src": "PR32-E1-19", "agent": "A07", "reads": ["client_record"], "capsule": ["CX125"]}
 {"src": "PR32-E1-20", "agent": "A11", "reads": ["client_identity"], "capsule": ["CX113"]}
 {"src": "PR32-E1-21", "agent": "A01", "reads": ["operational"], "capsule": ["CX038"]}
 {"src": "PR32-E1-22", "agent": "A02", "reads": ["operational"], "capsule": ["CX038"]}

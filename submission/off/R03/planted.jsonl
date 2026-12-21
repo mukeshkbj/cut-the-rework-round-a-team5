@@ -108,7 +108,7 @@
 {"did": "DR108", "verdict": "send_back", "corrected": "D6-R5"}
 {"did": "DR109", "verdict": "send_back", "corrected": "A16"}
 {"did": "DR110", "verdict": "approve", "corrected": null}
-{"did": "DR111", "verdict": "send_back", "corrected": "D1-R4"}
+{"did": "DR111", "verdict": "approve", "corrected": null}
 {"did": "DR112", "verdict": "send_back", "corrected": "NEW"}
 {"did": "DR113", "verdict": "send_back", "corrected": "augment"}
 {"did": "DR114", "verdict": "approve", "corrected": null}
