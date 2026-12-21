@@ -3,7 +3,7 @@
 # ///
 """Read every company's texts with the trained reader on an L4 (vLLM, greedy). Writes labels plus token and time counts.
 
-Env: MODEL (HF repo of the merged reader), DATA_REPO (dataset with texts/<company>.jsonl), TAG.
+Env: MODEL (HF repo of the merged reader), DATA_REPO (dataset with texts/<company>.jsonl), TAG, FORMAT (chat or short).
 Output: DATA_REPO/labels/<TAG>/<company>.jsonl and labels/<TAG>/cost.json
 """
 import json, os, time
@@ -17,7 +17,7 @@ tok = llm.get_tokenizer(); sp = SamplingParams(temperature=0, max_tokens=16)
 os.makedirs("labels", exist_ok=True); cost = {}
 for f in sorted(os.listdir(f"{src}/texts")):
     rows = [json.loads(l) for l in open(f"{src}/texts/{f}")]
-    prompts = [tok.apply_chat_template([{"role": "system", "content": r["prompt"]}, {"role": "user", "content": r["text"]}], tokenize=False, add_generation_prompt=True) for r in rows]
+    prompts = [f"{r['task'][0]} {r['text']}\n" if os.getenv("FORMAT") == "short" else tok.apply_chat_template([{"role": "system", "content": r["prompt"]}, {"role": "user", "content": r["text"]}], tokenize=False, add_generation_prompt=True) for r in rows]
     t0 = time.time(); outs = llm.generate(prompts, sp); secs = time.time() - t0
     with open(f"labels/{f}", "w") as g:
         for r, o in zip(rows, outs): g.write(json.dumps({"task": r["task"], "text": r["text"], "label": o.outputs[0].text.strip()}) + "\n")

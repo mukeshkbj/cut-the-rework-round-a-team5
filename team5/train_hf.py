@@ -4,7 +4,7 @@
 """LoRA-train the reader on an HF Jobs L4, then score it and the untrained base on the held-out sets.
 
 Env: BASE (e.g. Qwen/Qwen2.5-1.5B-Instruct), DATA_REPO (private dataset with train/val jsonl), OUT_REPO (private model repo),
-EPOCHS, RANK, LR, EVAL_N. Results go to DATA_REPO/results/<tag>.json.
+EPOCHS, RANK, LR, EVAL_N, FORMAT (chat or short: '<task letter> <text>\n' with no chat template). Results go to DATA_REPO/results/<tag>.json.
 """
 import json, os, random, time, torch
 from collections import defaultdict
@@ -16,7 +16,7 @@ from trl import SFTConfig, SFTTrainer
 
 BASE, DATA, OUT = os.environ["BASE"], os.environ["DATA_REPO"], os.environ["OUT_REPO"]
 EPOCHS, RANK, LR, EVAL_N = float(os.getenv("EPOCHS", 1)), int(os.getenv("RANK", 16)), float(os.getenv("LR", 1e-4)), int(os.getenv("EVAL_N", 1500))
-TAG = os.getenv("TAG", OUT.split("/")[-1]); api = HfApi()
+TAG = os.getenv("TAG", OUT.split("/")[-1]); api = HfApi(); SHORT = os.getenv("FORMAT") == "short"
 
 
 def load(name):
@@ -26,11 +26,13 @@ def load(name):
 
 
 def msgs(r): return [{"role": "system", "content": r["prompt"]}, {"role": "user", "content": r["text"]}]
+def short(r): return f"{r['task'][0]} {r['text']}\n"
+def prompt_text(r): return short(r) if SHORT else tok.apply_chat_template(msgs(r), tokenize=False, add_generation_prompt=True)
 
 
 tok = AutoTokenizer.from_pretrained(BASE); tok.padding_side = "left"
 rows = load(os.getenv("TRAIN_FILE", "train.jsonl")) + [r for f in os.getenv("EXTRA", "para.jsonl").split(",") for r in load(f)]; random.Random(0).shuffle(rows)
-ds = Dataset.from_list([{"prompt": msgs(r), "completion": [{"role": "assistant", "content": r["label"]}]} for r in rows])
+ds = Dataset.from_list([{"prompt": short(r), "completion": r["label"] + tok.eos_token} if SHORT else {"prompt": msgs(r), "completion": [{"role": "assistant", "content": r["label"]}]} for r in rows])
 val = {s: random.Random(1).sample(v, min(EVAL_N, len(v))) for s in ("val_synonym", "val_phrasing", "val_company") if (v := load(f"{s}.jsonl"))}
 
 
@@ -41,7 +43,7 @@ def evaluate(model, tag):
         hits, by = 0, defaultdict(lambda: [0, 0]); t0 = time.time()
         for i in range(0, len(rs), 64):
             b = rs[i:i + 64]
-            enc = tok([tok.apply_chat_template(msgs(r), tokenize=False, add_generation_prompt=True) for r in b], return_tensors="pt", padding=True).to(model.device)
+            enc = tok([prompt_text(r) for r in b], return_tensors="pt", padding=True).to(model.device)
             gen = model.generate(**enc, max_new_tokens=16, do_sample=False, pad_token_id=tok.eos_token_id)
             for r, g in zip(b, tok.batch_decode(gen[:, enc["input_ids"].shape[1]:], skip_special_tokens=True)):
                 ok = g.strip() == r["label"]; hits += ok; k = f"{r['task']}:{r['label'].split('|')[0]}"; by[k][0] += ok; by[k][1] += 1
@@ -50,7 +52,7 @@ def evaluate(model, tag):
     return out
 
 
-res = {"base": BASE, "epochs": EPOCHS, "rank": RANK, "lr": LR, "n_train": len(rows)}
+res = {"format": "short" if SHORT else "chat", "base": BASE, "epochs": EPOCHS, "rank": RANK, "lr": LR, "n_train": len(rows)}
 base = AutoModelForCausalLM.from_pretrained(BASE, torch_dtype=torch.bfloat16, device_map="cuda")
 res["untrained"] = evaluate(base, "untrained")
 t0 = time.time()
