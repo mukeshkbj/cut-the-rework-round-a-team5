@@ -11,6 +11,7 @@ import argparse, json, math, os, random, re, statistics as st, tempfile
 from collections import Counter, defaultdict
 from baselines.plain_code import rd, wr, parse as vocab_parse
 from ctr2.simulate import simulate, outcome
+from team5 import reader
 
 # ---------- constants learned from data/train + data/dev (113 departments, 4 distinct sponsor vectors) ----------
 CRITERIA = ["volume", "rework", "complaints", "rekey", "variation", "approval", "amend", "signal"]
@@ -36,7 +37,7 @@ LAYOUT_SKIP = ("entity", "process")
 
 def read_step_key(text):
     """(action, object) of a step name, log label or note phrase. Either part may be None when the wording is unseen."""
-    return (None, None) if os.environ.get("J27_NOVOCAB") else vocab_parse(str(text))
+    return reader.pair(str(text))
 
 
 def read_log_row(row):
@@ -50,38 +51,25 @@ def read_log_row(row):
 
 def read_dependency(text, names):
     """(prerequisite_pid, dependent_pid) from a memo, or None. `names` = [(lowercase process name, pid)] longest first."""
+    label = reader.note(text)
+    if not label.startswith("dep|"): return None
     first = {}
     for pos, pid, n in mentions(text, names): first.setdefault(pid, (pos, pid, n))
     spots = sorted(first.values())
     if len(spots) != 2: return None
-    t = text.lower(); (i, a, na), (j, b, _) = spots
-    first_depends = ("depends on", "relies on", "cannot be redesigned until", "until", "wait for", "waits for", "waiting on", "comes second", "built on", "needs",
-                     "requires", "consumes", "follows", "after", "second", "downstream of", "builds on", "hinges on", "contingent on", "blocked by", "behind", "waits on", "wait on", "only after", "gated", "comes after", "come after", "must follow", "should follow")
-    first_goes_first = ("feeds", "before", "goes first", "upstream of", "precedes", "comes first", "ahead of", "underpins", "supplies", "must come first",
-                        "prerequisite for", "prerequisite of", "is the input to", "unblocks", "enables", "precede", "go first", "leads into", "lead into")
-    mid = t[i + len(na): j]
-    for cue in first_goes_first:
-        if cue in mid or cue in t[j:]: return (a, b)
-    for cue in first_depends:
-        if cue in mid or cue in t[j:]: return (b, a)
-    return None
+    (_, a, _), (_, b, _) = spots
+    return (a, b) if label == "dep|a_first" else (b, a)
 
 
 def read_rule_reserved(text):
     """True when a regulation reserves a step to a person (not a mere 'keep this control' rule)."""
-    t = re.sub(r"[a-z]+ rule \d+\.\d+", "", text.lower())
-    return any(k in t for k in ("human", "person", "individual", "machine", "software", "delegat", "agent", "no system"))
+    return reader.rule(text).startswith("reserve|")
 
 
-def read_instruction_clear(text):
-    """True when a checklist instruction describes a clear rule (automatable) rather than a judgement."""
-    t = text.lower()
-    return any(k in t for k in ("otherwise return it", "pass when every field", "standard rule", "fixed checklist", "proceed; otherwise", "fail otherwise", "all boxes ticked", "mechanical test", "no discretion", "meets the stated threshold"))
+def read_instruction_clear(text): return reader.instr(text) == "clear"
 
 
-def read_instruction_judgement(text):
-    t = text.lower()
-    return any(k in t for k in ("judgement", "weigh the context", "case by case", "needs experience", "judgment", "no fixed", "whole picture", "make a call", "consider the client"))
+def read_instruction_judgement(text): return reader.instr(text) == "judgement"
 
 
 # ======================= generic helpers =======================
