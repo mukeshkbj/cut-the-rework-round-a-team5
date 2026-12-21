@@ -23,7 +23,7 @@ PRIOR = {"lean": True, "strict": True, "rights": "P", "conservative": False, "de
 FIELD = {"lean": (3, "keep", (True, False)), "strict": (3, "mode", (True, False)), "rights": (4, "reviewer", ("P", "H")),
          "conservative": (4, "autonomy", (True, False)), "deadline": (4, "triggers", (True, False)),
          "evidence_strict": (4, "evidence", (True, False)), "data_strict": (5, "agent", (True, False))}
-RATE_OK, VOLUME_HIGH, DEFAULT_LIMIT, ERR_HIGH = 0.10, 420, 24, 0.15  # agent error rate ceiling; log runs that separate volume 300 from 800; step error rate that raises the level
+RATE_OK, VOLUME_HIGH, DEFAULT_LIMIT, ERR_HIGH, WAIT_HIGH = 0.10, 420, 24, 0.16, 24  # agent error rate ceiling; log runs that separate volume 300 from 800; step error rate that raises the level; logged wait hours that put a deadline at risk
 TRIGGER_ORDER = ("amount_over_limit", "missing_evidence", "clearance_required", "deadline_risk", "sensitive_case")
 ANS = {3: {}, 4: {}, 5: {}}
 
@@ -42,7 +42,7 @@ class Co:
         procs = g("processes.jsonl"); self.pkind = {p["pid"]: p["kind"] for p in procs}; self.pdept = {p["pid"]: p["dept"] for p in procs}
         self.pnames = sorted(((p["name"].lower(), p["pid"]) for p in procs), key=lambda x: -len(x[0]))
         roles = [r for r in self.C["roles"] if r["dept"]]; self.dept = {r["id"]: r["dept"] for r in roles}; self.grade = {r["id"]: r["grade"] for r in roles}
-        self.rnames = sorted(((r["title"], r["id"]) for r in roles), key=lambda x: -len(x[0]))
+        self.rnames = sorted(((r["title"], r["id"]) for r in roles), key=lambda x: -len(x[0])); self.title = {r["id"]: r["title"] for r in self.C["roles"]}
         self.secure = {d["id"]: d["secure"] for d in self.C["depts"]}; self.families = self.C["families"]
         self.agents = g("agents.jsonl"); self.alog = {(a["aid"], a["family"]): a["errors"] / max(1, a["runs"]) for a in g("agent_logs.jsonl")}
         self.sendback, self.howto = collections.defaultdict(list), collections.defaultdict(list)
@@ -78,6 +78,11 @@ class Co:
     def role_in(self, text): return next((i for n, i in self.rnames if n in text), None)
     def family_in(self, text):
         t = text.replace("_", " ").lower(); return next((f for f in sorted(self.families, key=len, reverse=True) if f.replace("_", " ") in t), None)
+    def own_role(self, role, pid):
+        """A title can belong to a company-wide role and to a department role. Steps are done by the department role, preferably the process's own."""
+        if role in self.dept or role not in self.title: return role
+        same = [r for t, r in self.rnames if t == self.title[role]]
+        return next((r for r in same if self.dept[r] == self.pdept.get(pid)), same[0] if same else role)
     def ladder(self, dept): return sorted((r for r in self.dept if self.dept[r] == dept), key=lambda r: -self.grade[r])
     def head(self, dept): return self.ladder(dept)[0] if dept else None
     def escalation(self, dept): l = self.ladder(dept); return (l[1] if dept in self.head_gone and len(l) > 1 else l[0]) if l else "NONE"
@@ -87,6 +92,13 @@ class Co:
 
 
 # ======================= units: one per canonical step =======================
+def error_rate(stats):
+    """Rows send back floor(runs * rate) with a whole-percent rate, so the rate is a percent that every row with a send-back allows. Rows with none are no evidence."""
+    rows = [r for x in stats for r in x["rows"] if r["back"]]; runs, back = sum(x["runs"] for x in stats), sum(x["back"] for x in stats)
+    ks = [k for k in range(1, 101) if all(r["back"] * 100 <= r["runs"] * k < (r["back"] + 1) * 100 for r in rows)] if rows else []
+    return statistics.mean(ks) / 100 if ks else back / runs if runs else None
+
+
 def light_rows(co, kinds):
     """Job 1 stand-in for steps without an approved job 1 row: owner, approver and system straight from the logs."""
     title = {t.lower(): i for t, i in co.rnames}; out = []
@@ -114,11 +126,11 @@ def make_units(co, rows1):
     for (pid, gid), rs in groups.items():
         srcs = [r["src"] for r in rs]; pairs = [co.key[s] for s in srcs if co.key[s][0]]; a, o = mode_of(pairs) or (None, None)
         ins = [co.ins[s] for s in srcs if s in co.ins]; stats = [co.stat[(co.chk[s]["entity"], pid, a, o)] for s in srcs if s in co.chk and (co.chk[s]["entity"], pid, a, o) in co.stat]
-        runs, back = sum(x["runs"] for x in stats), sum(x["back"] for x in stats)
-        owner = mode_of([r["owner"] for r in rs if r.get("owner")]); revs = [r["reviewer"] for r in rs if r.get("reviewer")]
+        runs = sum(x["runs"] for x in stats)
+        owner = co.own_role(mode_of([r["owner"] for r in rs if r.get("owner")]), pid); revs = [r["reviewer"] for r in rs if r.get("reviewer")]
         units.append({"pid": pid, "gid": gid, "srcs": srcs, "a": a, "o": o, "owner": owner, "hab": mode_of(revs), "tags": {t for r in rs for t in r.get("tags") or []},
                       "systems": {r.get("system") for r in rs}, "ins": next((i for i in ("judgement", "clear", "ordinary") if i in ins and i == mode_of(ins)), mode_of(ins) or "ordinary"),
-                      "dup": any(s in dup for s in srcs), "err": back / runs if runs else None, "volume": runs, "legal": [s for s in srcs if s in co.legal]})
+                      "dup": any(s in dup for s in srcs), "err": error_rate(stats), "volume": runs, "wait": max((r["wait"] for x in stats for r in x["rows"]), default=0), "legal": [s for s in srcs if s in co.legal]})
     return units
 
 
@@ -141,7 +153,7 @@ def decide4(co, u, P, d3, mode=None):
         if pick == perf and perf in co.dept: pick = hab if (P["rights"] == "H" and hab and hab != perf) else co.step_up(perf)
         rev = pick or "NONE"
     trig = {"amount_over_limit": o in AMOUNT, "missing_evidence": ctl or reg, "clearance_required": bool(co.secure.get(dept)), "sensitive_case": o in SENSITIVE,
-            "deadline_risk": bool(P["deadline"] and u["volume"] >= VOLUME_HIGH)}
+            "deadline_risk": u["wait"] >= WAIT_HIGH or bool(P["deadline"] and u["volume"] >= VOLUME_HIGH)}
     judge = u["ins"] == "judgement"
     return {"performer": perf, "reviewer": rev, "escalation": co.escalation(dept), "triggers": [t for t in TRIGGER_ORDER if trig[t]],
             "autonomy": 0 if mode == "humanize" else 1 if mode == "augment" else 3 if rev == "NONE" and not P["conservative"] else 2,
