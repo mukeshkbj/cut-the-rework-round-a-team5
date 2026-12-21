@@ -14,7 +14,7 @@ cases = {"Fee billing (bulk) depends on Pension transfer; change Pension transfe
          "Any redesign of Fee billing (bulk) has to wait for Pension transfer.": ("PR2", "PR1"),
          "E3 must keep its own way of storing the fee in Pension transfer; Wealth Rule 1.1 requires it.": None}
 for text, want in cases.items(): assert read_dependency(text, names) == want, text
-seen = {tuple(w) for f in glob.glob("data/*/*/truth/job2.json") for w in json.load(open(f))["weights"].values()}
+seen = {tuple(w) for split in ("train", "dev") for f in glob.glob(f"data/{split}/*/truth/job2.json") for w in json.load(open(f))["weights"].values()}
 assert seen <= set(PROFILES), seen - set(PROFILES)
 
 def test_hotspot_features():
@@ -29,9 +29,29 @@ def test_hotspot_features():
     F = job27.group_features(co)
     assert job27.volume_level(co, 800, 2) == 2000 and job27.volume_level(co, 8, 2) == 40
     assert F["x"]["variation"] == 1.5 and F["small"]["variation"] == 2
-    mean_rate = 381 / 1801
-    assert abs(F["small"]["rework"] - mean_rate) < 0.06 and abs(F["big"]["rework"] - 0.3) < 0.01  # one sent-back run in one proves little
-    assert all(F["none"][c] == job27.st.median(F[g][c] for g in ("x", "small", "big")) for c in ("volume", "rework", "amend", "approval"))
+    assert F["x"]["volume"] == 2000 and F["x"]["rework"] == 10
+    assert F["big"]["rework"] == 30 and F["big"]["amend"] == 0
+    assert job27.scaled_features(F["none"]) == [0.5, 14/29, 0, 0, 2, 0, 19/39, 0]
+    assert job27.scaled_features(F["small"])[1] == 1  # cap an extreme rate at the scale maximum
+    co.logs = [{"group": "none", "runs": 0, "back": 0, "amend": 0, "wait": 30}]
+    assert job27.group_features(co)["none"] == F["none"]
+
+
+def test_rate_percent():
+    # 1 of 12 gives 9..16%, 2 of 17 gives 12..17%, together 12..16%.
+    rows = [{"runs": 12, "back": 1}, {"runs": 17, "back": 2}]
+    assert job27.rate_percent(rows, "back") == 14
+    assert job27.rate_percent(rows + [{"runs": 8, "back": 0}], "back") == 12
+    # Incompatible intervals fall back to the pooled rate.
+    assert job27.rate_percent([{"runs": 100, "back": 10}, {"runs": 300, "back": 90}], "back") == 25
+
+
+def test_fixed_scales():
+    f = dict(volume=800, rework=1, complaints=9, rekey=0.5, variation=1.5, approval=12, amend=40, signal=2)
+    scaled = dict(zip(job27.CRITERIA, job27.scaled_features(f), strict=True))
+    assert scaled == dict(volume=0.75, rework=0, complaints=1, rekey=0.5, variation=1.5, approval=0.6, amend=1, signal=2/3)
+    assert job27.scaled_features(dict(f, approval=28, signal=10))[5:] == [0.8, 1, 1]
+    assert job27.scaled_features(dict(f, approval=120))[5] == 1
 
 
 def test_reported_weights():
@@ -107,6 +127,8 @@ def test_forecast_replay():
 
 if __name__ == "__main__":
     test_hotspot_features()
+    test_rate_percent()
+    test_fixed_scales()
     test_reported_weights()
     test_staffing_risk()
     test_capacity_and_reservations()

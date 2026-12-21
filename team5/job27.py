@@ -24,7 +24,7 @@ VOLUME_SCALE = 1.132        # log runs vs true process volume
 VOLUME_LEVELS = (40, 120, 300, 800, 2000)  # the only true step volumes in train and dev; each entity logs about 1/entities of them
 TOTAL_SCALE = 1.0975        # log runs vs true company volume
 BAG_MIN, BAG_MARGIN = 1.0, 1.2  # synonym-bag matcher: minimum score and lead over the runner-up
-RATE_PRIOR_RUNS = 15        # pseudo-runs at the company mean rate: sent-back and amended counts are small samples
+WAIT_LEVELS = (0, 1, 4, 12, 30, 60)  # observed approval wait hours
 AUTO_SHARE_PRIOR = 0.287    # mean automatable share over the train and dev companies
 MODE_W = {"automate": 1.07, "augment": 0.343, "humanize": 0.045}
 APPROVER_ARMS = ("full", "untrained", "card_off")
@@ -98,10 +98,6 @@ def tokens(text, skip=()):
 
 
 def jaccard(a, b): return len(a & b) / len(a | b) if a | b else 0.0
-
-
-def dense_rank(v):
-    s = sorted(set(v)); p = {x: i / max(1, len(s) - 1) for i, x in enumerate(s)}; return [p[x] for x in v]
 
 
 def maj(vals):
@@ -198,34 +194,46 @@ def volume_level(co, runs, rows):
     return min(VOLUME_LEVELS, key=lambda v: abs(math.log(v / max(1.0, VOLUME_SCALE * len(co.C["entities"]) * runs / max(1, rows)))))
 
 
+def rate_percent(rows, field):
+    """Estimate a whole percentage from counts truncated separately in each log row."""
+    # count <= runs * percent / 100 < count + 1. Intersect integer bounds,
+    # including zero counts, which constrain small rates on high-volume rows.
+    lo = max((100 * r[field] + r["runs"] - 1) // r["runs"] for r in rows)
+    hi = min((100 * (r[field] + 1) - 1) // r["runs"] for r in rows)
+    if lo <= hi: return round((lo + hi) / 2)
+    # A noisy group can mix steps with different rates.
+    return round(100 * sum(r[field] for r in rows) / sum(r["runs"] for r in rows))
+
+
 def group_features(co):
-    """Eight criteria per group (canonical step). Raw values; ranking happens later."""
-    F = {g: dict.fromkeys(CRITERIA, 0.0) for g in co.members}
-    agg = defaultdict(lambda: {"runs": 0, "back": 0, "amend": 0, "wait": 0, "rows": 0})
+    """Eight raw criteria per step. Volume and rates use central estimates when logs are absent."""
+    logs = defaultdict(list)
     for x in co.logs:
-        a = agg[x["group"]]; a["runs"] += x["runs"]; a["back"] += x["back"]; a["amend"] += x["amend"]; a["wait"] = max(a["wait"], x["wait"]); a["rows"] += 1
+        if x["runs"] > 0: logs[x["group"]].append(x)
     cnt = {"complaint": Counter(), "checkin": Counter()}
     for n in co.notes:
         if n["kind"] in cnt:
             g = co.locate_note(n["text"])
             if g: cnt[n["kind"]][g] += 1
-    seen = {x["group"] for x in co.logs}; runs = sum(a["runs"] for a in agg.values()) or 1
-    mu = {k: sum(a[k] for a in agg.values()) / runs for k in ("back", "amend")}
-    for g, f in F.items():
-        a = agg[g]; ways = sum(len({co.rows1[s].get(k) for s in co.members[g]}) for k in ("system", "owner"))
-        f.update(volume=a["runs"] / max(1, a["rows"]), rework=(a["back"] + RATE_PRIOR_RUNS * mu["back"]) / (a["runs"] + RATE_PRIOR_RUNS),
-                 complaints=cnt["complaint"][g], rekey=mean("rekey" in co.rows1[x]["tags"] for x in co.members[g]), variation=ways / len(co.members[g]),
-                 approval=a["wait"], amend=(a["amend"] + RATE_PRIOR_RUNS * mu["amend"]) / (a["runs"] + RATE_PRIOR_RUNS), signal=cnt["checkin"][g])
-    for c in ("volume", "rework", "amend", "approval"):  # a step with no log rows has unknown values, not zero ones
-        med = st.median(F[g][c] for g in seen) if seen else 0.0
-        for g in F:
-            if g not in seen: F[g][c] = med
+    F = {}
+    for g, members in co.members.items():
+        rows = logs[g]
+        ways = sum(len({co.rows1[s].get(k) for s in members}) for k in ("system", "owner"))
+        F[g] = dict(volume=volume_level(co, sum(r["runs"] for r in rows), len(rows)) if rows else 300,
+                    rework=rate_percent(rows, "back") if rows else 15, complaints=cnt["complaint"][g],
+                    rekey=mean("rekey" in co.rows1[s]["tags"] for s in members), variation=ways / len(members),
+                    approval=max((r["wait"] for r in rows), default=0),
+                    amend=rate_percent(rows, "amend") if rows else 20, signal=cnt["checkin"][g])
     return F
 
 
-def ranked(F, gids):
-    cols = {c: dense_rank([F[g][c] for g in gids]) for c in CRITERIA}
-    return {g: [cols[c][i] for c in CRITERIA] for i, g in enumerate(gids)}
+def scaled_features(f):
+    """Fixed scales keep the eight sponsor weights comparable across history and live work."""
+    wait = min(WAIT_LEVELS, key=lambda h: abs(h - f["approval"]))
+    return [VOLUME_LEVELS.index(f["volume"]) / (len(VOLUME_LEVELS) - 1),
+            (min(30, max(1, f["rework"])) - 1) / 29, min(3, f["complaints"]) / 3,
+            f["rekey"], f["variation"], WAIT_LEVELS.index(wait) / (len(WAIT_LEVELS) - 1),
+            (min(40, max(1, f["amend"])) - 1) / 39, min(3, f["signal"]) / 3]
 
 
 def hist_rows(path, f):
@@ -272,7 +280,7 @@ def run_job2(company_dir, job1_rows, out_dir, arm="full", features=None):
     live_rows = [r for r in job1_rows if r.get("process") in {p["pid"] for p in rd(f"{company_dir}/processes.jsonl") if p["kind"] == "live"}]
     approver = has_approver(arm) and os.path.exists(f"{company_dir}/context/approver/approved_job1.jsonl")
     allrows = live_rows + (hist_rows(company_dir, 1) if approver else [])
-    co = Co(company_dir, allrows); F = group_features(co); R = ranked(F, list(F))
+    co = Co(company_dir, allrows); R = {g: scaled_features(f) for g, f in group_features(co).items()}
     prof = learn_profiles(company_dir, co, R) if approver else {}
     live = [g for g in co.members if co.kind[co.gpid[g]] == "live"]
     gscore = {g: sum(a * b for a, b in zip(prof.get(co.dept[co.gpid[g]]) or PRIOR_W, R[g])) for g in live}
