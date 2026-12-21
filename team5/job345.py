@@ -42,7 +42,7 @@ class Co:
         procs = g("processes.jsonl"); self.pkind = {p["pid"]: p["kind"] for p in procs}; self.pdept = {p["pid"]: p["dept"] for p in procs}
         self.pnames = sorted(((p["name"].lower(), p["pid"]) for p in procs), key=lambda x: -len(x[0]))
         roles = [r for r in self.C["roles"] if r["dept"]]; self.dept = {r["id"]: r["dept"] for r in roles}; self.grade = {r["id"]: r["grade"] for r in roles}
-        self.rnames = sorted(((r["title"], r["id"]) for r in roles), key=lambda x: -len(x[0])); self.title = {r["id"]: r["title"] for r in self.C["roles"]}
+        self.rnames = sorted(((r["title"], r["id"]) for r in roles), key=lambda x: -len(x[0]))
         self.secure = {d["id"]: d["secure"] for d in self.C["depts"]}; self.families = self.C["families"]
         self.agents = g("agents.jsonl"); self.alog = {(a["aid"], a["family"]): a["errors"] / max(1, a["runs"]) for a in g("agent_logs.jsonl")}
         self.sendback, self.howto = collections.defaultdict(list), collections.defaultdict(list)
@@ -78,11 +78,6 @@ class Co:
     def role_in(self, text): return next((i for n, i in self.rnames if n in text), None)
     def family_in(self, text):
         t = text.replace("_", " ").lower(); return next((f for f in sorted(self.families, key=len, reverse=True) if f.replace("_", " ") in t), None)
-    def own_role(self, role, pid):
-        """A title can belong to a company-wide role and to a department role. Steps are done by the department role, preferably the process's own."""
-        if role in self.dept or role not in self.title: return role
-        same = [r for t, r in self.rnames if t == self.title[role]]
-        return next((r for r in same if self.dept[r] == self.pdept.get(pid)), same[0] if same else role)
     def ladder(self, dept): return sorted((r for r in self.dept if self.dept[r] == dept), key=lambda r: -self.grade[r])
     def head(self, dept): return self.ladder(dept)[0] if dept else None
     def escalation(self, dept): l = self.ladder(dept); return (l[1] if dept in self.head_gone and len(l) > 1 else l[0]) if l else "NONE"
@@ -127,7 +122,7 @@ def make_units(co, rows1):
         srcs = [r["src"] for r in rs]; pairs = [co.key[s] for s in srcs if co.key[s][0]]; a, o = mode_of(pairs) or (None, None)
         ins = [co.ins[s] for s in srcs if s in co.ins]; stats = [co.stat[(co.chk[s]["entity"], pid, a, o)] for s in srcs if s in co.chk and (co.chk[s]["entity"], pid, a, o) in co.stat]
         runs = sum(x["runs"] for x in stats)
-        owner = co.own_role(mode_of([r["owner"] for r in rs if r.get("owner")]), pid); revs = [r["reviewer"] for r in rs if r.get("reviewer")]
+        owner = mode_of([r["owner"] for r in rs if r.get("owner")]); revs = [r["reviewer"] for r in rs if r.get("reviewer")]
         units.append({"pid": pid, "gid": gid, "srcs": srcs, "a": a, "o": o, "owner": owner, "hab": mode_of(revs), "tags": {t for r in rs for t in r.get("tags") or []},
                       "systems": {r.get("system") for r in rs}, "ins": next((i for i in ("judgement", "clear", "ordinary") if i in ins and i == mode_of(ins)), mode_of(ins) or "ordinary"),
                       "dup": any(s in dup for s in srcs), "err": error_rate(stats), "volume": runs, "wait": max((r["wait"] for x in stats for r in x["rows"]), default=0), "legal": [s for s in srcs if s in co.legal]})
