@@ -75,7 +75,7 @@ def solve(co, out, arm="full", labels=None):
             from team5.job8 import run_job8
             job(8, lambda: run_job8(cv, {str(j): up.get(j, []) for j in (1, 3, 4, 5, 6)}, out, "off" if arm == "off" else "full"))
         from team5.planted import run_planted
-        job("planted", lambda: run_planted(cv, out, up))
+        job("planted", lambda: run_planted(cv, out, up, arm))
     for j in range(1, 8):
         if j not in jobs:
             for f in (f"{out}/job{j}.jsonl", f"{out}/job{j}.json", f"{out}/job2_meta.json" if j == 2 else ""):

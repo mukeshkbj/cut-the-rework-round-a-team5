@@ -1,6 +1,7 @@
 """Predicting the approver: answer each draft's question ourselves, approve when the draft agrees, else send it back with our answer.
 Drafts are about `review` items, so the jobs are rerun on a view where review processes and requests count as live."""
-import json, os, tempfile
+import json, os, statistics, tempfile
+from team5 import job27, job8
 from team5.job1 import rd
 
 
@@ -42,10 +43,39 @@ def answers(cv, up):
 def same(a, b): return sorted(map(str, a)) == sorted(map(str, b)) if isinstance(a, list) and isinstance(b, list) else a == b
 
 
-def run_planted(cv, out, up):
+def plan_answers(cv, rows, arm):
+    """Pilot eligibility depends on the original live population, not the review view."""
+    co = job27.Co(cv, list(rows[1].values()))
+    plan = job27.build_P(co, {"job3": rows[3].values(), "job6": rows[6].values()})
+    median = statistics.median(p["effort"] for p in plan.values()) if plan else 0
+    eligible = {pid: not p["deps"] and not p["regulated"] and p["effort"] <= median
+                for pid, p in plan.items()}
+    return eligible, job27.sponsor_appetite(cv, arm)
+
+
+def event_answers(cv, drafts, arm):
+    """Map month#line draft keys to whether that record changes the work."""
+    co = job8.load_company(cv, arm)
+    months, changes = {}, {}
+    for d in drafts:
+        if d["job"] != 8: continue
+        key = d["key"]
+        month, line = key.split("#")
+        if month not in months:
+            months[month] = job8.event_rows(cv, int(month.removeprefix("m")), arm)
+        record = months[month].get(int(line))
+        if record is not None:
+            event = job8.read_event(record, co)
+            changes[key] = event["kind"] not in ("none", "agent_stat")
+    return changes
+
+
+def run_planted(cv, out, up, arm="full"):
     drafts = rd(f"{cv}/planted/drafts.jsonl")
     if not drafts: return
     A = answers(cv, up); res = []
+    pilots, appetite = plan_answers(cv, A, arm)
+    changes = event_answers(cv, drafts, arm)
     for d in drafts:
         j, k, f, v = d["job"], d["key"], d["field"], d["value"]; mine = None
         if j == 1:
@@ -64,6 +94,11 @@ def run_planted(cv, out, up):
                     res.append({"did": d["did"], "verdict": "send_back", "corrected": bad[0] if bad else "better_fit"}); continue
                 except Exception:
                     if os.getenv("TEAM5_STRICT") == "1": raise
+        elif j == 7:
+            if f == "can_be_pilot": mine = pilots.get(k)
+            elif f == "regulated_starts_in_one_month": mine = min(v, appetite)
+        elif j == 8 and f == "changes_what_is_correct":
+            mine = changes.get(k)
         if mine is None: res.append({"did": d["did"], "verdict": "approve", "corrected": None})
         elif same(mine, v): res.append({"did": d["did"], "verdict": "approve", "corrected": None})
         else: res.append({"did": d["did"], "verdict": "send_back", "corrected": mine if j != 6 else "better_fit"})
