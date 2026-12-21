@@ -29,7 +29,7 @@ def msgs(r): return [{"role": "system", "content": r["prompt"]}, {"role": "user"
 
 
 tok = AutoTokenizer.from_pretrained(BASE); tok.padding_side = "left"
-rows = load(os.getenv("TRAIN_FILE", "train.jsonl")) + load("para.jsonl"); random.Random(0).shuffle(rows)
+rows = load(os.getenv("TRAIN_FILE", "train.jsonl")) + [r for f in os.getenv("EXTRA", "para.jsonl").split(",") for r in load(f)]; random.Random(0).shuffle(rows)
 ds = Dataset.from_list([{"prompt": msgs(r), "completion": [{"role": "assistant", "content": r["label"]}]} for r in rows])
 val = {s: random.Random(1).sample(v, min(EVAL_N, len(v))) for s in ("val_synonym", "val_phrasing", "val_company") if (v := load(f"{s}.jsonl"))}
 
