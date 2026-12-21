@@ -4,3 +4,4 @@
 {"src": "PR23-E2-01", "agent": "A02", "reads": ["client_identity"], "capsule": ["CX021", "CX133"]}
 {"src": "PR30-E1-05", "agent": "A02", "reads": ["operational"], "capsule": ["CX027", "CX096"]}
 {"src": "PR35-E1-10", "agent": "NEW", "reads": ["operational"], "capsule": ["CX085", "CX096"]}
+{"src": "PR15-E1-10", "agent": "NONE", "reads": [], "capsule": []}

@@ -1,1 +1,1 @@
-{"src": "PR37-E1-01", "performer": "D5-R3", "reviewer": "D5-R5", "escalation": "D5-R5", "autonomy": 0, "triggers": ["missing_evidence", "sensitive_case"], "limit": 24, "skill": "intake", "level": 4, "evidence": "certified"}
+{"src": "PR37-E1-08", "performer": "D5-R1", "reviewer": "NONE", "escalation": "D5-R5", "autonomy": 0, "triggers": ["missing_evidence"], "limit": 0, "skill": "communication", "level": 4, "evidence": "certified"}

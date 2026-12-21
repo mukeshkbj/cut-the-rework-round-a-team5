@@ -30,7 +30,7 @@
 {"did": "DR030", "verdict": "send_back", "corrected": "D2-R1"}
 {"did": "DR031", "verdict": "approve", "corrected": null}
 {"did": "DR032", "verdict": "approve", "corrected": null}
-{"did": "DR033", "verdict": "send_back", "corrected": "PR07-E1-09"}
+{"did": "DR033", "verdict": "approve", "corrected": null}
 {"did": "DR034", "verdict": "approve", "corrected": null}
 {"did": "DR035", "verdict": "approve", "corrected": null}
 {"did": "DR036", "verdict": "send_back", "corrected": "PR31-E1-03"}
@@ -104,7 +104,7 @@
 {"did": "DR104", "verdict": "send_back", "corrected": "A03"}
 {"did": "DR105", "verdict": "send_back", "corrected": "augment"}
 {"did": "DR106", "verdict": "send_back", "corrected": "certified"}
-{"did": "DR107", "verdict": "send_back", "corrected": "A10"}
+{"did": "DR107", "verdict": "send_back", "corrected": "A05"}
 {"did": "DR108", "verdict": "approve", "corrected": null}
 {"did": "DR109", "verdict": "send_back", "corrected": "D1-R2"}
 {"did": "DR110", "verdict": "send_back", "corrected": "A11"}
@@ -113,8 +113,8 @@
 {"did": "DR113", "verdict": "approve", "corrected": null}
 {"did": "DR114", "verdict": "approve", "corrected": null}
 {"did": "DR115", "verdict": "approve", "corrected": null}
-{"did": "DR116", "verdict": "send_back", "corrected": "automate"}
-{"did": "DR117", "verdict": "approve", "corrected": null}
+{"did": "DR116", "verdict": "send_back", "corrected": "humanize"}
+{"did": "DR117", "verdict": "send_back", "corrected": "certified"}
 {"did": "DR118", "verdict": "send_back", "corrected": "augment"}
 {"did": "DR119", "verdict": "send_back", "corrected": "D1-R5"}
 {"did": "DR120", "verdict": "approve", "corrected": null}
@@ -162,7 +162,7 @@
 {"did": "DR162", "verdict": "approve", "corrected": null}
 {"did": "DR163", "verdict": "approve", "corrected": null}
 {"did": "DR164", "verdict": "approve", "corrected": null}
-{"did": "DR165", "verdict": "approve", "corrected": null}
+{"did": "DR165", "verdict": "send_back", "corrected": "automate"}
 {"did": "DR166", "verdict": "send_back", "corrected": "any"}
 {"did": "DR167", "verdict": "approve", "corrected": null}
 {"did": "DR168", "verdict": "approve", "corrected": null}

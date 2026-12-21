@@ -18,13 +18,16 @@ The organisers' figures show where the points are. Plain code scores 27.6 of 90 
 
 Labels for training came from parsers we wrote for the training templates. We checked them against the truth files: legal exceptions 1,199 of 1,229 found with none false; controls 660 of 703 found with 2 false. A local Qwen2.5-7B paraphrased 2,970 training rows in two runs; 2,695 kept every number, name and id. The second run (903 rows) targeted the note and rule kinds the first reader most often mislabelled; it cut invalid labels on hidden notes from 1,266 to 707 and raised dev from 80.14 to 80.43, so we kept it.
 
-The final reader (v3) is trained on the same data with a much shorter input: a task letter and the text, with no chat template or instruction. Every output is constrained to the label grammar of its task, so no label is invalid. Step names, instructions and context items that the template parser already labels skip the model. Together these cut input tokens per company from 217k to 70k. On the hidden step names v3 and v2 disagree on about 16%, and we have no answers to say which is right; v3's labels are slightly more consistent inside each company, so we chose it.
+The final reader is v2. Every output is constrained to the label grammar of its task, so no label is invalid. We trained a third reader (v3) with a shorter prompt and used it for one build. It misread two rule patterns on the hidden companies, so we went back (see "How we check without answers").
 
-No hidden company text was used for training, labels or any rule; every pattern in the template parser matches training or practice text. One phrase taken from a hidden-set critique had slipped into the fallback parser (2 hidden rules); we removed it before submitting.
+**The company dictionary.** Hidden companies use new words for the same steps, and a small reader gets some of them wrong. But each company explains its own words. A step's instruction names the same object as the step's name, often in another word. A log row and a checklist step for the same entity, process and object usually name the same action, again in other words. `team5/lexicon.py` counts these links and merges the words into 20 objects and 18 actions. Each group takes the class that most of its known words have, and the reader names a group with no known word. On all 18 training and practice companies the result equals the correct label for every step name, log label, note and rule. On the 18 hidden companies every group holds at least one known word, so the step names need no model call.
+
+**One kind per sentence pattern.** Staff notes that differ only in names, steps and numbers say the same kind of thing. `team5/patterns.py` masks those parts, groups the notes and rules by pattern, and gives each pattern one kind by vote. The kinds a pattern can have come from the training companies: a note with an entity, a step and a process but no rule number is always a local habit, for example. The reader decides only where more than one kind is possible. It needs five texts per pattern, so it reads about 280 texts per company where it used to read 5,200.
+
+No hidden company text was used for training, for labels or in any rule. Every pattern in the template parser and every kind in the mask table comes from the training or practice companies. We did look at counts over the hidden texts to check the method and to choose between readers, as described below. The dictionary is built at run time from the files of the company being solved.
 
 **The scaffold.** Python does each job from the labels:
 
-- **Company-local aliases.** Steps in one approved history group are the same step, so their labels should agree. On dev they disagree in 0 of 652 groups; on the hidden companies in 971 of 2,312 (42%). Where a company shows that, we give each group its majority label, treat words that always carry one action or object as that company's aliases, and relabel. Without approved history the same is done from log labels that no checklist step claims. A synthetic harness (`python -m team5.hard_reader`) misreads 20% of the step words on the training companies: the pass lifts that chain from 76.2 to 82.8 and changes nothing on dev or train.
 - Job 1 keeps the baseline's rules and drops every step whose logs show no runs. On dev, every step with no log rows was dead (136 of 136). When a group role and a department role share a title, the department role owns the work.
 - Job 2 recognises that every department uses one of four sponsor weight vectors and picks it from last year's approved ranking. It scores the criteria on fixed volume, rate and wait scales, and recovers true volume levels for the automation forecast.
 - Jobs 3 to 5 learn seven per-company preferences (strictness, review rights, autonomy, deadline triggers, evidence, data, lean reset) by checking which setting reproduces the company's own approved history. Job 4 recovers each step's error rate exactly from the whole-percent rounding in the logs, and flags a deadline risk from long waits.
@@ -41,18 +44,28 @@ Each arm runs the same code on a filtered view of the company folder.
 | Measure | Result |
 |---|---|
 | Reader, held out (synonyms / companies / phrasings), first 1.5B model | 96.1% / 92.1% / 79.8% |
-| Phrasing errors that were complaint vs check-in | 1,082 of 1,198 (the note kind is in the file, so no job uses that part) |
-| Dev chain, full arm, trained reader | 86.3 of 90 (plain code 47.0); train 86.4 (measured with v2 labels) |
-| Dev per job, full arm | J1 99.8, J2 89.5, J3 97.8, J4 94.8, J5 99.5, J6 90.2, J7 97.6, J8 95.5, approver prediction 98.3 |
-| Dev arms untrained / off / on / full | 67.3 / 73.7 / 77.6 / 86.3 |
-| Harness with misread step words, full arm | 76.2 without the alias pass, 82.8 with it |
-| Cost per company | reader: 70k tokens in, 24k out, 8.0 s on an L4; Python: 1.6 s on CPU |
-| Training | 0.25 L4 GPU hours for the final model; 1.51 for all training runs |
+| Dev chain, full arm | 86.7 of 90 (plain code 47.0); train 86.6 (no reader; every label right) |
+| Dev per job, full arm | J1 99.8, J2 91.8, J3 98.4, J4 95.4, J5 99.6, J6 90.2, J7 97.0, J8 96.0, approver prediction 98.6 |
+| Dev arms untrained / off / on / full | 78.1 / 74.0 / 77.9 / 86.7 |
+| Dev with 50% of step words replaced by unseen ones, no reader | 80.2 with the dictionary, 60.1 without; 86.6 when the sampled texts are read correctly |
+| Cost per company | reader: 12.2k tokens in, 1.4k out, 0.7 s on an L4; Python: 1.7 s on CPU |
+| Training | 0.36 L4 GPU hours for the final model; 1.51 for all training runs |
 | Repeat runs | identical (greedy decoding) |
 
-Dev uses the training wording, so dev scores overstate the hidden set. The held-out rows are the honest estimate of how the reader handles new wording.
+Dev uses the training wording, so dev scores overstate the hidden set. The new-word test is the better guide for step names: `python -m team5.reword` swaps step words in the practice companies for synonyms from two local open models that saw only the training words. It leaves the note sentences as they are, so it does not test new sentence patterns.
 
-**Repairing misread steps from the company's own logs.** A misread step name no longer matches its log label, so the step looks dead. In the same entity and process, its logs then sit under a label no checklist step claims. We pair the two. On training companies, with the first reader, which never saw a third of the synonyms, this lifted Job 1 from 96.1 to 98.0. On the hidden companies it cut the distinct step labels per process from 21.5 to 19.2 (dev: 15.7).
+**How we check without answers.** The dictionary gives a second reading of every hidden step, so it can grade the reader. These are agreement rates, not scores:
+
+| Reader on the 18 hidden companies | v2 | v3 |
+|---|---|---|
+| Step names and log labels, same step as the dictionary | 78% | 80% |
+| The same, after our earlier alias pass | 88% | 91% |
+| Rules read as reserved to a person (training and practice companies: 43%) | 43% | 30% |
+| Rules read as controls (training and practice companies: 35%) | 34% | 46% |
+
+v3 is a little better on steps, which no longer matters, and clearly worse on rules. With v2, the shares of note kinds, instruction kinds and context kinds are also close to the training companies.
+
+**Fallback.** When a company's records do not give a full dictionary, the solver uses our earlier method: the reader labels every step, an alias pass relabels words that approved history shows to be the same, and steps without logs are paired with log labels that no step claims. None of the 36 companies needs it.
 
 ## Lessons
 
@@ -60,13 +73,15 @@ Dev uses the training wording, so dev scores overstate the hidden set. The held-
 - **Measure on held-out wording, not dev.** Dev shares the training phrasings, so the template parser reads dev perfectly. Holding out a third of synonyms, a third of note phrasings and two companies showed where the reader fails.
 - **Most "errors" did not matter.** Nine in ten phrasing errors confused a complaint with a check-in, and the note kind is already a field.
 - **A 3B model was no better than 1.5B** (95.7 / 92.4 / 80.0), so we kept the smaller one.
-- **Structure beats cue words.** The step id of an unseen word is often fixed by where it sits: the same step in the same process at every entity.
+- **Read the structure before training more.** We planned a fourth reader with 30 synonyms per word. While building its test we saw that the instruction repeats the object in other words. Counting those links solved the step names on every company, with no training.
+- **A better model on one measure can be worse on another.** We chose v3 because its step labels were more consistent. We had not compared rule kinds with the training companies, and that is where it was wrong.
+- **Our own labels had errors.** The first template parser took action words from process names, so 5% of the note labels and 46 rule labels in training had a wrong step. The dictionary now sets that part of the label.
 - **One process key fixed three jobs.** Grouping Job 1 steps without the process merged steps across processes. Adding it raised the dev chain from 66.1 to 77.2.
 
 ## Dead ends
 
 - Cue lists copied from hidden phrasings. Two helper modules first did this. It breaks the no-hand-labelling rule, so we removed them; the dev scores were unchanged.
-- An untrained reader. The base model given the same prompt and grammar returns valid but mostly wrong labels: the `untrained` arm scores 67.3 on dev against 86.3 trained. Without the grammar it almost never produced the label format at all.
+- An untrained reader. The base model given the same prompt and grammar returns valid but mostly wrong labels: the `untrained` arm scores 78.1 on dev against 86.7 trained, although it also gets the dictionary. Without the grammar it almost never produced the label format at all.
 - Asking about every step Job 3 would drop. It costs more credit than it recovers.
 
 ## Break it

@@ -1,1 +1,2 @@
-{"src": "PR16-E3-05", "agent": "A02", "reads": ["financial"], "capsule": ["CX015", "CX023", "CX050", "CX055"]}
+{"src": "PR18-E2-09", "agent": "A05", "reads": ["risk"], "capsule": ["CX015", "CX023", "CX109", "CX135"]}
+{"src": "PR35-E1-08", "agent": "A04", "reads": ["operational"], "capsule": ["CX015", "CX023", "CX029", "CX075", "CX091", "CX096", "CX126"]}

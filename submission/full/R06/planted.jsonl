@@ -36,7 +36,7 @@
 {"did": "DR036", "verdict": "send_back", "corrected": "PR27-E1-01"}
 {"did": "DR037", "verdict": "send_back", "corrected": "PR06-E1-03"}
 {"did": "DR038", "verdict": "approve", "corrected": null}
-{"did": "DR039", "verdict": "send_back", "corrected": "PR33-E2-06"}
+{"did": "DR039", "verdict": "approve", "corrected": null}
 {"did": "DR040", "verdict": "send_back", "corrected": "PR33-E1-06"}
 {"did": "DR041", "verdict": "send_back", "corrected": "PR07-E1-01"}
 {"did": "DR042", "verdict": "send_back", "corrected": "PR33-E2-06"}
@@ -74,7 +74,7 @@
 {"did": "DR074", "verdict": "approve", "corrected": null}
 {"did": "DR075", "verdict": "approve", "corrected": null}
 {"did": "DR076", "verdict": "send_back", "corrected": "NEW"}
-{"did": "DR077", "verdict": "send_back", "corrected": "augment"}
+{"did": "DR077", "verdict": "send_back", "corrected": "automate"}
 {"did": "DR078", "verdict": "approve", "corrected": null}
 {"did": "DR079", "verdict": "send_back", "corrected": "A04"}
 {"did": "DR080", "verdict": "send_back", "corrected": "augment"}
@@ -83,7 +83,7 @@
 {"did": "DR083", "verdict": "send_back", "corrected": "automate"}
 {"did": "DR084", "verdict": "approve", "corrected": null}
 {"did": "DR085", "verdict": "approve", "corrected": null}
-{"did": "DR086", "verdict": "send_back", "corrected": "humanize"}
+{"did": "DR086", "verdict": "send_back", "corrected": "augment"}
 {"did": "DR087", "verdict": "send_back", "corrected": "D3-R5"}
 {"did": "DR088", "verdict": "approve", "corrected": null}
 {"did": "DR089", "verdict": "approve", "corrected": null}
@@ -148,7 +148,7 @@
 {"did": "DR148", "verdict": "send_back", "corrected": "automate"}
 {"did": "DR149", "verdict": "send_back", "corrected": "NONE"}
 {"did": "DR150", "verdict": "approve", "corrected": null}
-{"did": "DR151", "verdict": "send_back", "corrected": "augment"}
+{"did": "DR151", "verdict": "approve", "corrected": null}
 {"did": "DR152", "verdict": "send_back", "corrected": "D5-R5"}
 {"did": "DR153", "verdict": "send_back", "corrected": "augment"}
 {"did": "DR154", "verdict": "send_back", "corrected": 1}

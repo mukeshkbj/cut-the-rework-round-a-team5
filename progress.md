@@ -41,6 +41,13 @@ Design: docs/plans/2026-12-21-reader-training-design.md (v2). Training on HF Job
 - Break it posted in #help 12:22 Mon (first row vs majority, D01 repro 99.87 vs 100).
 
 ## Now
+- 21 Dec ~23:00 UTC, SUBMISSION OF RECORD: company dictionary + pattern vote + reader v2 (labels out/labels/v2s, untrained_s, both L4). 270 validate, repeat runs identical. Dev full 86.66, on 77.91, off 73.96, untrained 78.11; train 86.55 (no reader). Cost per company 12.2k tokens in / 1.4k out / 0.7 s L4 + 1.7 s CPU.
+  - team5/lexicon.py: step words per company from instructions + logs. Equals the gold label on all 18 train/dev companies; full on 18/18 hidden, every group has a known word. Replaces the alias pass (kept as fallback, not used by any company).
+  - team5/patterns.py: one kind per sentence pattern; KINDS (mask set -> kinds) comes from train/dev. 0 wrong of 112,573 train/dev labels from ~232 sampled texts per company.
+  - v3 REJECTED: misreads two hidden rule patterns (reserve read as control: 30% reserve against 43% in practice; v2 43%).
+  - Planned synonym retrain SKIPPED: the dictionary makes it pointless. step_words.json is used only by the new-word test: python -m team5.reword --share 0.5 -> 80.17 with dictionary, 60.10 alias only, 86.63 with sampled texts read right.
+  - gold.step fixed (action words taken from process names); v2 was trained with those wrong note steps, which no longer matter because the dictionary sets the step.
+  - Remaining, all need the user: given/ question in #help, judge access (repo + v2 model), #submissions post. Freeze changes Tue 22 Dec evening.
 - Submission rebuilt from L4 labels (out/labels/v3gL4; 552/93,354 differ from A10G): 270 validate, stability 1.0, dev full 86.29.
 - 21 Dec ~20:30 UTC: rebuilt on reader v3 (short prompt + grammar + template skip + alias pass), labels out/labels/v3g and untrained_g. 270 folders validate, stability 1.0. Dev full 86.28, on 77.59, off 73.67, untrained 67.32. Hidden cost 70k tokens in / 24k out / 8.0 s on L4 (job 6b297aeb ran; cost.json updated). run.json, cost.json, WRITEUP updated. Remaining: organisers' ruling on given/, judge access, #submissions post (all need user).
 - Round 4 (plan docs/plans/2026-12-21-round4-plan.md): Astra J2 fixed scales 0029424 (dev 86.16->86.30, train 86.12->86.36); Fable alias pass 02b1c8b + harness 71453f5 (python -m team5.hard_reader [--arm]; full 76.22->82.83, on 69.95->74.37, off 65.60->70.24; dev/train unchanged; gate SPLIT_MIN .15 / ORPHAN_MIN .10 opens on 18/18 hidden, 0/14 train). Grammar-constrained decoding addbd23 (reader.grammar, infer_hf GRAMMAR=1, TEXTS=texts_f uploaded). v3 labelling job 6b29636d waiting for L4 (task b2orcyc3l).
