@@ -54,7 +54,11 @@ def repair_cache(co):
 
 def run_job1(co):
     C = rd(f"{co}/company.json"); procs = rd(f"{co}/processes.jsonl"); chk = rd(f"{co}/checklists.jsonl"); notes = rd(f"{co}/notes.jsonl")
-    tid = {r["title"].lower(): r["id"] for r in C["roles"]}; dept = {r["id"]: r["dept"] for r in C["roles"]}
+    # A group role may share a title with the department role that owns the work.
+    # Keep group-only titles as fallbacks regardless of the input order.
+    tid = {r["title"].lower(): r["id"] for r in C["roles"]}
+    tid.update({r["title"].lower(): r["id"] for r in C["roles"] if r["dept"]})
+    dept = {r["id"]: r["dept"] for r in C["roles"]}
     pname = sorted(((p["name"].lower(), p["pid"]) for p in procs), key=lambda x: -len(x[0]))
     find_pid = lambda t: next((pid for n, pid in pname if n in t.lower()), None)
     role_in = lambda t: next((i for n, i in sorted(tid.items(), key=lambda x: -len(x[0])) if n in t.lower()), None)
