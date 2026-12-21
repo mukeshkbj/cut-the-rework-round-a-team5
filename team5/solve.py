@@ -73,7 +73,7 @@ def solve(co, out, arm="full", labels=None):
             job(7, lambda: run_job7(cv, U(), out, "full"))
         if 8 in jobs:
             from team5.job8 import run_job8
-            job(8, lambda: run_job8(cv, {str(j): up.get(j, []) for j in (1, 3, 4, 5, 6)}, out, "full"))
+            job(8, lambda: run_job8(cv, {str(j): up.get(j, []) for j in (1, 3, 4, 5, 6)}, out, "off" if arm == "off" else "full"))
         from team5.planted import run_planted
         job("planted", lambda: run_planted(cv, out, up))
     for j in range(1, 8):

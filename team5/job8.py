@@ -41,6 +41,13 @@ def pdate(s):
 
 # ---------------------------------------------------------------- the only place that reads event words
 
+def event_rows(company_dir, month, arm):
+    """Keep original 1-based event positions for drafts, hiding newcomer profiles in off."""
+    records = rd(f"{company_dir}/events/m{month}.jsonl", [])
+    return {i: r for i, r in enumerate(records, 1)
+            if arm != "off" or r.get("type") != "person_context"}
+
+
 def read_event(rec, co):
     """One record (an event or a note) to a closed label. `co` is the company lookup from load_company().
     Wording-dependent parts are marked WORDING. Structural cues (record type, ids, numbers, names) carry the rest."""
@@ -308,7 +315,7 @@ def run_job8(company_dir, base, out_dir, arm="full"):
         return sorted(ok, key=lambda a: (C["agents"][a]["cost"], a))
 
     for m in range(1, 7):
-        recs = rd(f"{company_dir}/events/m{m}.jsonl", [])
+        recs = event_rows(company_dir, m, arm).values()
         evs = [read_event(r, C) for r in recs]
         stops, gains = [], collections.defaultdict(list)
         for e in evs:
