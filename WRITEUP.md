@@ -46,7 +46,7 @@ Each arm runs the same code on a filtered view of the company folder.
 | Dev per job, full arm | J1 99.8, J2 89.5, J3 97.8, J4 94.8, J5 99.5, J6 90.2, J7 97.6, J8 95.5, approver prediction 98.3 |
 | Dev arms untrained / off / on / full | 67.3 / 73.7 / 77.6 / 86.3 |
 | Harness with misread step words, full arm | 76.2 without the alias pass, 82.8 with it |
-| Cost per company | reader: 70k tokens in, 24k out, 8.9 s on an A10G (the L4 queue did not give a machine); Python: 1.5 s on CPU |
+| Cost per company | reader: 70k tokens in, 24k out, 8.0 s on an L4; Python: 1.5 s on CPU |
 | Training | 0.25 L4 GPU hours for the final model; 1.51 for all training runs |
 | Repeat runs | identical (greedy decoding) |
 
