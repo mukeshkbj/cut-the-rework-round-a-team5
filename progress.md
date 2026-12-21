@@ -27,6 +27,9 @@ Design: docs/plans/2026-12-21-reader-training-design.md (v2). Training on HF Job
 - DEV CHAIN, regex reader (dev wording = train): full 77.24/90 (J1 98.0, J2 86.2, J3 97.7, J4 86.1, J5 98.4, J6 77.1, J7 89.7, J8 68.9, planted 85.4); on 70.9; off 69.4; card_off 77.2; curve n0-n12 71.0-71.4. Plain code 46.98.
 - team5/infer.py: local vLLM reader run for the organisers' L4 rerun.
 
+- 3B reader (a10g-large, 21 min): val_synonym 95.7%, val_phrasing 80.0%, val_company 92.4% = same as 1.5B. CHOSEN: 1.5B (cheaper).
+- First inference job failed (vLLM 0.11 vs transformers 5); pinned transformers 4.57.1; relaunched 6b291015b24e6835cb5d746d.
+
 ## Now
 - Waiting on the 3B run (a10g) and the 1.5B inference (L4 queue). Then: error analysis on VAL labels, hidden run with the reader, arms, cost.json, run.json, WRITEUP. Next: team5/solve.py, a full pipeline (jobs 1-8 + planted, all arms) with the reader swapped in.
 
