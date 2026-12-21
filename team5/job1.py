@@ -18,6 +18,40 @@ def log_rows(co, C):
             if len(v) == 9: yield s["id"], r["entity"], r["process"], dict(zip(FIELDS, v))
 
 
+def repair(chk, logs):
+    """A misread step name loses its logs and looks dead. In the same entity and process its logs then sit under a label no
+    checklist step claims. Pair each step without logs to such an orphan label that shares its action or object; when one of
+    the two labels is used by the process's other entities, keep that one."""
+    key = {s["src"]: reader.pair(s["name"]) for s in chk}; by = {}; votes = {}
+    for s in chk: by.setdefault((s["entity"], s["pid"]), []).append(s)
+    used = {}
+    for (e, pid), ss in by.items():
+        for s in ss: used.setdefault(pid, {}).setdefault(key[s["src"]], set()).add(e)
+    for (e, pid), ss in by.items():
+        mine = {key[s["src"]] for s in ss}
+        orphans = [c for (le, lp, c), L in logs.items() if le == e and lp == pid and c not in mine and sum(x["runs"] for x in L) > 0]
+        lost = [s for s in ss if not logs.get((e, pid, key[s["src"]]))]
+        for s in lost:
+            c = key[s["src"]]
+            near = [o for o in orphans if None in c or o[0] == c[0] or o[1] == c[1]]
+            if len(near) == 1 or (len(lost) == 1 and len(orphans) == 1 and not near and (near := orphans)):
+                o = near[0]; orphans.remove(o)
+                if len(used[pid].get(o, ())) >= len(used[pid].get(c, ())): votes.setdefault(("STEP", s["name"]), set()).add(o)
+                else:
+                    for t in logs[(e, pid, o)]: votes.setdefault(("STEP", t["text"]), set()).add(c)
+    for k, v in votes.items():
+        if len(v) == 1: reader.CACHE[k] = "|".join(v.pop())
+
+
+def repair_cache(co):
+    """Fix misread step labels in the reader cache for one company, using its checklists and logs."""
+    C = rd(f"{co}/company.json"); logs = {}
+    for sid, ent, pid, v in log_rows(co, C):
+        c = reader.pair(str(v["activity"]))
+        if None not in c: logs.setdefault((ent, pid, c), []).append({"runs": v["runs"] or 0, "text": str(v["activity"])})
+    repair(rd(f"{co}/checklists.jsonl"), logs)
+
+
 def run_job1(co):
     C = rd(f"{co}/company.json"); procs = rd(f"{co}/processes.jsonl"); chk = rd(f"{co}/checklists.jsonl"); notes = rd(f"{co}/notes.jsonl")
     tid = {r["title"].lower(): r["id"] for r in C["roles"]}; dept = {r["id"]: r["dept"] for r in C["roles"]}

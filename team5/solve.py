@@ -45,6 +45,8 @@ def job(n, fn):
 
 def solve(co, out, arm="full", labels=None):
     reader.CACHE.clear(); reader.load(f"{labels}/{os.path.basename(co)}.jsonl" if labels else None)
+    from team5.job1 import repair_cache
+    repair_cache(co); repair_cache(co)
     C = rd(f"{co}/company.json"); jobs = set(C["score_jobs"]); given = {int(f[3]) for f in os.listdir(f"{co}/given") if f.startswith("job")} if os.path.isdir(f"{co}/given") else set()
     up = {j: rd(f"{co}/given/job{j}.jsonl") for j in given if j != 7}
     os.makedirs(out, exist_ok=True); shutil.rmtree(f"{out}/job8", ignore_errors=True)
