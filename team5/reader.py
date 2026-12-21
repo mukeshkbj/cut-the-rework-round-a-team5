@@ -20,6 +20,15 @@ FAMS = {"intake", "verification", "data_entry", "calculation", "approval", "comm
 STEP_HEADS = {"legal", "habit", "stuck", "complaint", "noteonly", "control", "reserve"}
 
 
+def grammar():
+    """One regular expression per task that matches exactly the labels valid() accepts, for constrained decoding."""
+    ao = f"(({'|'.join(sorted(ACTS))})\\|({'|'.join(sorted(OBJS))})|none\\|)"
+    head = lambda hs: f"({'|'.join(hs)})\\|({ao}|none)"
+    return {"STEP": f"none|{ao}", "INSTR": "clear|judgement|ordinary", "CTX": "private|howto|sendback|presentation|irrelevant",
+            "NOTE": f"(capacity|leaving)\\|[0-9]+|rumour|none|dep\\|(a_first|b_first)|(refusal|waiver)\\|({'|'.join(sorted(FAMS))})|{head(sorted(STEP_HEADS))}",
+            "RULE": f"none|sla\\|({'|'.join(sorted(OBJS))})\\|[0-9]+|review\\|[a-z_ ]+|{head(sorted(STEP_HEADS))}"}
+
+
 def valid(task, label):
     """True when a model label has its task's format; anything else falls back to the template parser."""
     p = label.split("|"); ao = lambda a, o: (a in ACTS and o in OBJS) or (a == "none" and o == "")
