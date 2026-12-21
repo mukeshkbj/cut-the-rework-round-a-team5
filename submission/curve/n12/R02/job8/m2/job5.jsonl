@@ -1,14 +1,14 @@
 {"src": "PR10-E1-13", "agent": "A12", "reads": ["client_record"], "capsule": ["CX002", "CX011", "CX092", "CX121"]}
 {"src": "PR14-E1-04", "agent": "A12", "reads": ["operational"], "capsule": ["CX002", "CX057", "CX078"]}
-{"src": "PR16-E3-05", "agent": "A12", "reads": ["operational"], "capsule": ["CX002", "CX011", "CX078", "CX121"]}
+{"src": "PR16-E2-04", "agent": "A12", "reads": ["operational"], "capsule": ["CX002", "CX011", "CX078", "CX121"]}
+{"src": "PR22-E1-04", "agent": "A12", "reads": ["client_record"], "capsule": ["CX002", "CX011", "CX092", "CX121"]}
+{"src": "PR22-E1-07", "agent": "A12", "reads": ["client_identity"], "capsule": ["CX002", "CX011", "CX086", "CX121"]}
 {"src": "PR22-E1-11", "agent": "A01", "reads": ["case_notes"], "capsule": ["CX002", "CX011", "CX070", "CX121"]}
 {"src": "PR22-E1-24", "agent": "A12", "reads": ["financial"], "capsule": ["CX002", "CX011", "CX019", "CX121"]}
 {"src": "PR22-E1-30", "agent": "A12", "reads": ["operational"], "capsule": ["CX002", "CX011", "CX078", "CX121"]}
 {"src": "PR22-E1-41", "agent": "NEW", "reads": ["financial"], "capsule": ["CX002", "CX011", "CX019", "CX121"]}
-{"src": "PR22-E3-03", "agent": "A12", "reads": ["client_record"], "capsule": ["CX002", "CX011", "CX092", "CX121"]}
-{"src": "PR22-E3-07", "agent": "A12", "reads": ["client_identity"], "capsule": ["CX002", "CX011", "CX086", "CX121"]}
 {"src": "PR31-E1-05", "agent": "A12", "reads": ["operational"], "capsule": ["CX002", "CX011", "CX078", "CX121"]}
+{"src": "PR32-E1-06", "agent": "A12", "reads": ["risk"], "capsule": ["CX002", "CX011", "CX121", "CX142"]}
 {"src": "PR32-E1-10", "agent": "A12", "reads": ["financial"], "capsule": ["CX002", "CX011", "CX019", "CX121"]}
-{"src": "PR32-E1-12", "agent": "A12", "reads": ["risk"], "capsule": ["CX002", "CX011", "CX121", "CX142"]}
+{"src": "PR39-E1-04", "agent": "A08", "reads": ["client_record"], "capsule": ["CX002", "CX057", "CX092"]}
 {"src": "PR39-E1-06", "agent": "A12", "reads": ["operational"], "capsule": ["CX002", "CX011", "CX078", "CX121"]}
-{"src": "PR39-E2-03", "agent": "A08", "reads": ["client_record"], "capsule": ["CX002", "CX057", "CX092"]}

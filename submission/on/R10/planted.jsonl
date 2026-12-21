@@ -141,11 +141,11 @@
 {"did": "DR141", "verdict": "approve", "corrected": null}
 {"did": "DR142", "verdict": "send_back", "corrected": "A05"}
 {"did": "DR143", "verdict": "send_back", "corrected": "augment"}
-{"did": "DR144", "verdict": "send_back", "corrected": "D2-R4"}
+{"did": "DR144", "verdict": "send_back", "corrected": "NONE"}
 {"did": "DR145", "verdict": "send_back", "corrected": "NEW"}
 {"did": "DR146", "verdict": "approve", "corrected": null}
 {"did": "DR147", "verdict": "approve", "corrected": null}
-{"did": "DR148", "verdict": "send_back", "corrected": "A16"}
+{"did": "DR148", "verdict": "send_back", "corrected": "A05"}
 {"did": "DR149", "verdict": "send_back", "corrected": "automate"}
 {"did": "DR150", "verdict": "approve", "corrected": null}
 {"did": "DR151", "verdict": "send_back", "corrected": "NEW"}

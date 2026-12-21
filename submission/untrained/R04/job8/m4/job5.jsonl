@@ -1,19 +1,38 @@
-{"src": "PR09-E1-02", "agent": "A12", "reads": ["client_record"], "capsule": ["CX058", "CX136"]}
-{"src": "PR10-E3-01", "agent": "A12", "reads": ["client_record"], "capsule": ["CX136", "CX162"]}
-{"src": "PR12-E3-01", "agent": "A11", "reads": ["operational"], "capsule": ["CX001", "CX115"]}
-{"src": "PR14-E1-04", "agent": "A09", "reads": ["financial"], "capsule": ["CX049", "CX145"]}
+{"src": "PR10-E4-02", "agent": "A12", "reads": ["client_record"], "capsule": ["CX136", "CX162"]}
+{"src": "PR11-E1-09", "agent": "A10", "reads": ["case_notes"], "capsule": ["CX048", "CX076", "CX118"]}
+{"src": "PR12-E3-01", "agent": "A12", "reads": ["operational"], "capsule": ["CX001", "CX009", "CX012", "CX018", "CX065", "CX083", "CX088", "CX089", "CX115", "CX124", "CX140"]}
+{"src": "PR14-E1-04", "agent": "A09", "reads": ["financial"], "capsule": ["CX049", "CX050", "CX145"]}
+{"src": "PR15-E4-03", "agent": "A12", "reads": ["client_record"], "capsule": ["CX075", "CX136"]}
+{"src": "PR17-E1-06", "agent": "A12", "reads": ["client_record"], "capsule": ["CX075", "CX136"]}
+{"src": "PR17-E1-16", "agent": "A10", "reads": ["financial"], "capsule": ["CX049", "CX075"]}
 {"src": "PR17-E2-02", "agent": "A13", "reads": ["client_record"], "capsule": ["CX075", "CX136"]}
-{"src": "PR17-E3-11", "agent": "A10", "reads": ["financial"], "capsule": ["CX049", "CX075"]}
-{"src": "PR18-E3-29", "agent": "A12", "reads": ["client_record"], "capsule": ["CX048", "CX136"]}
-{"src": "PR20-E1-01", "agent": "A10", "reads": ["financial"], "capsule": ["CX049", "CX162"]}
-{"src": "PR20-E1-03", "agent": "A11", "reads": ["operational"], "capsule": ["CX001", "CX058"]}
-{"src": "PR20-E3-12", "agent": "A13", "reads": ["case_notes"], "capsule": ["CX027", "CX118"]}
-{"src": "PR22-E1-09", "agent": "NEW", "reads": ["client_record"], "capsule": ["CX075", "CX136"]}
-{"src": "PR23-E1-03", "agent": "A13", "reads": ["risk"], "capsule": ["CX013", "CX162"]}
-{"src": "PR23-E4-01", "agent": "A09", "reads": ["client_identity"], "capsule": ["CX097", "CX162"]}
-{"src": "PR24-E1-01", "agent": "A09", "reads": ["financial"], "capsule": ["CX049", "CX115"]}
-{"src": "PR25-E1-14", "agent": "A12", "reads": ["operational"], "capsule": ["CX001", "CX075"]}
-{"src": "PR28-E1-01", "agent": "A12", "reads": ["operational"], "capsule": ["CX001", "CX058"]}
-{"src": "PR32-E4-06", "agent": "A12", "reads": ["operational"], "capsule": ["CX001", "CX027"]}
-{"src": "PR35-E4-09", "agent": "A12", "reads": ["client_record"], "capsule": ["CX027", "CX136"]}
+{"src": "PR17-E4-07", "agent": "A12", "reads": ["client_record"], "capsule": ["CX051", "CX075", "CX136"]}
+{"src": "PR18-E2-41", "agent": "A10", "reads": ["client_record"], "capsule": ["CX048", "CX136"]}
+{"src": "PR19-E1-06", "agent": "A12", "reads": ["operational"], "capsule": ["CX001", "CX009", "CX012", "CX018", "CX065", "CX083", "CX088", "CX089", "CX115", "CX124", "CX140"]}
+{"src": "PR19-E2-08", "agent": "A13", "reads": ["client_record"], "capsule": ["CX005", "CX136"]}
+{"src": "PR19-E3-08", "agent": "A12", "reads": ["operational"], "capsule": ["CX001", "CX005", "CX009", "CX012", "CX018", "CX059", "CX065", "CX083", "CX088", "CX089", "CX124", "CX140"]}
+{"src": "PR20-E1-03", "agent": "A11", "reads": ["operational"], "capsule": ["CX001", "CX009", "CX012", "CX018", "CX058", "CX065", "CX083", "CX088", "CX089", "CX124", "CX140"]}
+{"src": "PR20-E2-05", "agent": "A11", "reads": ["operational"], "capsule": ["CX001", "CX009", "CX012", "CX018", "CX058", "CX065", "CX083", "CX088", "CX089", "CX124", "CX140"]}
+{"src": "PR20-E4-13", "agent": "NEW", "reads": ["financial"], "capsule": ["CX049", "CX162"]}
+{"src": "PR22-E3-09", "agent": "A12", "reads": ["operational"], "capsule": ["CX001", "CX009", "CX012", "CX018", "CX065", "CX075", "CX083", "CX088", "CX089", "CX124", "CX140"]}
+{"src": "PR23-E3-03", "agent": "A09", "reads": ["client_identity"], "capsule": ["CX097", "CX162"]}
+{"src": "PR24-E2-02", "agent": "A12", "reads": ["client_record"], "capsule": ["CX136", "CX145"]}
+{"src": "PR24-E3-06", "agent": "A09", "reads": ["financial"], "capsule": ["CX032", "CX049", "CX115"]}
+{"src": "PR25-E1-14", "agent": "A12", "reads": ["operational"], "capsule": ["CX001", "CX009", "CX012", "CX018", "CX065", "CX075", "CX083", "CX088", "CX089", "CX124", "CX140"]}
+{"src": "PR26-E1-13", "agent": "A12", "reads": ["operational"], "capsule": ["CX001", "CX009", "CX012", "CX018", "CX065", "CX075", "CX083", "CX088", "CX089", "CX124", "CX140"]}
+{"src": "PR27-E1-07", "agent": "NEW", "reads": ["case_notes"], "capsule": ["CX075", "CX118"]}
+{"src": "PR27-E2-06", "agent": "A12", "reads": ["client_record"], "capsule": ["CX075", "CX136"]}
+{"src": "PR28-E1-01", "agent": "A12", "reads": ["operational"], "capsule": ["CX001", "CX009", "CX012", "CX018", "CX058", "CX065", "CX083", "CX088", "CX089", "CX124", "CX140"]}
+{"src": "PR28-E1-09", "agent": "A12", "reads": ["client_record"], "capsule": ["CX058", "CX136"]}
+{"src": "PR28-E2-01", "agent": "A12", "reads": ["operational"], "capsule": ["CX001", "CX009", "CX012", "CX018", "CX058", "CX065", "CX083", "CX088", "CX089", "CX124", "CX140"]}
+{"src": "PR32-E4-02", "agent": "A12", "reads": ["client_record"], "capsule": ["CX027", "CX136"]}
+{"src": "PR34-E3-05", "agent": "NEW", "reads": ["client_record"], "capsule": ["CX075", "CX136"]}
+{"src": "PR35-E1-03", "agent": "A12", "reads": ["client_record"], "capsule": ["CX027", "CX136"]}
+{"src": "PR35-E3-08", "agent": "A12", "reads": ["client_record"], "capsule": ["CX027", "CX136"]}
+{"src": "PR35-E4-05", "agent": "A10", "reads": ["financial"], "capsule": ["CX027", "CX049", "CX143"]}
+{"src": "PR36-E1-01", "agent": "A12", "reads": ["client_record"], "capsule": ["CX027", "CX136"]}
+{"src": "PR39-E1-05", "agent": "A13", "reads": ["case_notes"], "capsule": ["CX005", "CX118"]}
+{"src": "PR39-E3-05", "agent": "A13", "reads": ["client_record"], "capsule": ["CX005", "CX136"]}
 {"src": "PR40-E2-03", "agent": "A13", "reads": ["client_record"], "capsule": ["CX136", "CX162"]}
+{"src": "PR43-E1-07", "agent": "NEW", "reads": ["client_record"], "capsule": ["CX027", "CX136"]}
+{"src": "PR43-E4-11", "agent": "A13", "reads": ["client_record"], "capsule": ["CX027", "CX136"]}

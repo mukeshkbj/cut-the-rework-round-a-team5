@@ -116,7 +116,7 @@
 {"did": "DR116", "verdict": "send_back", "corrected": "humanize"}
 {"did": "DR117", "verdict": "send_back", "corrected": "certified"}
 {"did": "DR118", "verdict": "approve", "corrected": null}
-{"did": "DR119", "verdict": "approve", "corrected": null}
+{"did": "DR119", "verdict": "send_back", "corrected": "certified"}
 {"did": "DR120", "verdict": "approve", "corrected": null}
 {"did": "DR121", "verdict": "send_back", "corrected": "D4-R3"}
 {"did": "DR122", "verdict": "send_back", "corrected": "A06"}

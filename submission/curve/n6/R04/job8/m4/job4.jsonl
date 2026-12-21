@@ -1,3 +1,4 @@
+{"src": "PR09-E2-12", "performer": "AGENT", "reviewer": "D4-R4", "escalation": "D4-R5", "autonomy": 2, "triggers": ["missing_evidence"], "limit": 0, "skill": "verification", "level": 3, "evidence": "certified"}
 {"src": "PR20-E1-03", "performer": "D4-R4", "reviewer": "D4-R5", "escalation": "D4-R5", "autonomy": 0, "triggers": ["missing_evidence"], "limit": 0, "skill": "verification", "level": 3, "evidence": "certified"}
 {"src": "PR28-E1-07", "performer": "D4-R4", "reviewer": "NONE", "escalation": "D4-R5", "autonomy": 1, "triggers": ["deadline_risk"], "limit": 0, "skill": "scheduling", "level": 4, "evidence": "observed"}
 {"src": "PR34-E1-05", "performer": "D4-R4", "reviewer": "D4-R5", "escalation": "D4-R5", "autonomy": 1, "triggers": ["deadline_risk"], "limit": 24, "skill": "approval", "level": 3, "evidence": "any"}

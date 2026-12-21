@@ -1,2 +1,1 @@
-{"src": "PR25-E1-02", "performer": "D2-R1", "reviewer": "D2-R5", "escalation": "D2-R5", "autonomy": 0, "triggers": ["amount_over_limit", "clearance_required", "missing_evidence"], "limit": 0, "skill": "scheduling", "level": 4, "evidence": "certified"}
-{"src": "PR26-E1-03", "performer": "D4-R2", "reviewer": "D4-R4", "escalation": "D4-R5", "autonomy": 0, "triggers": ["clearance_required", "missing_evidence"], "limit": 0, "skill": "intake", "level": 4, "evidence": "certified"}
+{"src": "PR26-E2-10", "performer": "D4-R2", "reviewer": "D4-R4", "escalation": "D4-R5", "autonomy": 0, "triggers": ["clearance_required", "deadline_risk", "missing_evidence", "sensitive_case"], "limit": 0, "skill": "intake", "level": 3, "evidence": "certified"}

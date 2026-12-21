@@ -1,142 +1,142 @@
 {
  "training_gpu_hours": {
-  "total": 1.27,
-  "note": "Sum of LoRA training time: 1.5B bake-off 791 s (L4), 3B bake-off 1,254 s (A10G, not used), first final 1.5B 1,238 s (L4, replaced), final v2 1.5B 1,287 s (L4). About 1.8 GPU hours including model loading and evaluation.",
-  "final_model_only": 0.36
+  "total": 1.51,
+  "note": "Sum of LoRA training time: 1.5B bake-off 791 s (L4), 3B bake-off 1,254 s (A10G, not used), first final 1.5B 1,238 s (L4, replaced), v2 1.5B 1,287 s (L4, replaced), final v3 1.5B 882 s (L4). About 2.1 GPU hours including model loading and evaluation.",
+  "final_model_only": 0.25
  },
  "data_prep": "Paraphrases from a local Qwen2.5-7B-Instruct (Ollama, Apple M4 Pro): about 2 hours in two runs.",
- "gpu": "NVIDIA L4 (HF Jobs l4x1), vLLM 0.11.0, bf16, greedy",
+ "gpu": "Reader seconds measured on an NVIDIA A10G (HF Jobs a10g-small): the L4 queue did not give a machine. The final model is built to run on one L4. vLLM 0.11.0, bf16, greedy.",
  "model": "Qwen2.5-1.5B-Instruct + LoRA (merged)",
  "per_company": {
   "R01": {
-   "texts": 5766,
-   "secs": 9.8,
-   "tokens_in": 201311,
-   "tokens_out": 28792,
-   "python_secs": 2.44
+   "texts": 4339,
+   "secs": 8.7,
+   "tokens_in": 68897,
+   "tokens_out": 22842,
+   "python_secs": 2.87
   },
   "R02": {
-   "texts": 4842,
-   "secs": 7.8,
-   "tokens_in": 169853,
-   "tokens_out": 23722,
-   "python_secs": 1.98
+   "texts": 3648,
+   "secs": 7.2,
+   "tokens_in": 58341,
+   "tokens_out": 18914,
+   "python_secs": 2.35
   },
   "R03": {
-   "texts": 6337,
-   "secs": 9.8,
-   "tokens_in": 215245,
-   "tokens_out": 30286,
-   "python_secs": 3.11
+   "texts": 4667,
+   "secs": 8.6,
+   "tokens_in": 68706,
+   "tokens_out": 23354,
+   "python_secs": 3.4
   },
   "R04": {
-   "texts": 5926,
-   "secs": 9.2,
-   "tokens_in": 202007,
-   "tokens_out": 28738,
-   "python_secs": 2.7
+   "texts": 4383,
+   "secs": 8.3,
+   "tokens_in": 65069,
+   "tokens_out": 22408,
+   "python_secs": 2.8
   },
   "R05": {
-   "texts": 7441,
-   "secs": 12.1,
-   "tokens_in": 254926,
-   "tokens_out": 36560,
-   "python_secs": 2.07
+   "texts": 5556,
+   "secs": 10.6,
+   "tokens_in": 84235,
+   "tokens_out": 28658,
+   "python_secs": 2.74
   },
   "R06": {
-   "texts": 5506,
-   "secs": 8.7,
-   "tokens_in": 191595,
-   "tokens_out": 26842,
-   "python_secs": 1.27
+   "texts": 4130,
+   "secs": 8.0,
+   "tokens_in": 64769,
+   "tokens_out": 21189,
+   "python_secs": 1.76
   },
   "R07": {
-   "texts": 6648,
-   "secs": 10.8,
-   "tokens_in": 229796,
-   "tokens_out": 32844,
-   "python_secs": 0.58
+   "texts": 4994,
+   "secs": 9.6,
+   "tokens_in": 77183,
+   "tokens_out": 25908,
+   "python_secs": 0.93
   },
   "R08": {
-   "texts": 6338,
-   "secs": 9.7,
-   "tokens_in": 213112,
-   "tokens_out": 30477,
-   "python_secs": 0.55
+   "texts": 4668,
+   "secs": 8.7,
+   "tokens_in": 66369,
+   "tokens_out": 23515,
+   "python_secs": 0.87
   },
   "R09": {
-   "texts": 4883,
-   "secs": 7.7,
-   "tokens_in": 169566,
-   "tokens_out": 23632,
-   "python_secs": 0.34
-  },
-  "R10": {
-   "texts": 5526,
-   "secs": 8.7,
-   "tokens_in": 188073,
-   "tokens_out": 26660,
-   "python_secs": 0.37
-  },
-  "R11": {
-   "texts": 8143,
-   "secs": 13.0,
-   "tokens_in": 275034,
-   "tokens_out": 40051,
+   "texts": 3670,
+   "secs": 6.9,
+   "tokens_in": 56962,
+   "tokens_out": 18707,
    "python_secs": 0.57
   },
+  "R10": {
+   "texts": 4077,
+   "secs": 7.7,
+   "tokens_in": 60148,
+   "tokens_out": 20640,
+   "python_secs": 0.59
+  },
+  "R11": {
+   "texts": 5987,
+   "secs": 11.2,
+   "tokens_in": 87221,
+   "tokens_out": 30780,
+   "python_secs": 1.01
+  },
   "R12": {
-   "texts": 6537,
-   "secs": 10.1,
-   "tokens_in": 220999,
-   "tokens_out": 31409,
-   "python_secs": 0.37
+   "texts": 4784,
+   "secs": 8.8,
+   "tokens_in": 69584,
+   "tokens_out": 24065,
+   "python_secs": 0.71
   },
   "R13": {
-   "texts": 5171,
-   "secs": 8.3,
-   "tokens_in": 181818,
-   "tokens_out": 25406,
-   "python_secs": 0.75
+   "texts": 3944,
+   "secs": 7.5,
+   "tokens_in": 63223,
+   "tokens_out": 20386,
+   "python_secs": 1.06
   },
   "R14": {
-   "texts": 9503,
-   "secs": 15.0,
-   "tokens_in": 318355,
-   "tokens_out": 46257,
-   "python_secs": 1.07
+   "texts": 6913,
+   "secs": 12.9,
+   "tokens_in": 99220,
+   "tokens_out": 35256,
+   "python_secs": 1.68
   },
   "R15": {
-   "texts": 5981,
-   "secs": 9.6,
-   "tokens_in": 206568,
-   "tokens_out": 29295,
-   "python_secs": 0.9
+   "texts": 4438,
+   "secs": 8.6,
+   "tokens_in": 68526,
+   "tokens_out": 22920,
+   "python_secs": 1.14
   },
   "R16": {
-   "texts": 6547,
-   "secs": 10.0,
-   "tokens_in": 218617,
-   "tokens_out": 31314,
-   "python_secs": 0.84
+   "texts": 4760,
+   "secs": 8.7,
+   "tokens_in": 66497,
+   "tokens_out": 23803,
+   "python_secs": 1.1
   },
   "R17": {
-   "texts": 6959,
-   "secs": 11.0,
-   "tokens_in": 236990,
-   "tokens_out": 34187,
-   "python_secs": 0.46
+   "texts": 5157,
+   "secs": 9.8,
+   "tokens_in": 76604,
+   "tokens_out": 26617,
+   "python_secs": 0.74
   },
   "R18": {
-   "texts": 6252,
-   "secs": 9.5,
-   "tokens_in": 210689,
-   "tokens_out": 29507,
-   "python_secs": 0.6
+   "texts": 4609,
+   "secs": 8.5,
+   "tokens_in": 65984,
+   "tokens_out": 22720,
+   "python_secs": 0.81
   }
  },
- "mean_tokens_in": 216920,
- "mean_tokens_out": 30888,
- "mean_reader_secs_on_l4": 10.0,
- "mean_python_secs_cpu": 1.17
+ "mean_tokens_in": 70419,
+ "mean_tokens_out": 24038,
+ "mean_python_secs_cpu": 1.51,
+ "mean_reader_secs_on_a10g": 8.9
 }

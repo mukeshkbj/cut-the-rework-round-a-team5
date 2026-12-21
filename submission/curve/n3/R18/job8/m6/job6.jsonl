@@ -1,2 +1,1 @@
-{"rid": "RQ32", "performers": ["P0579"], "reviewer": "P0347", "escalate": false, "consult": false, "upskill": []}
-{"rid": "RQ33", "performers": ["P0435", "P0470"], "reviewer": null, "escalate": false, "consult": false, "upskill": [{"person": "P0470", "skill": "exception_handling", "weeks": 8}]}
+{"rid": "RQ32", "performers": ["P0347"], "reviewer": "P0168", "upskill": [], "escalate": false, "consult": false}

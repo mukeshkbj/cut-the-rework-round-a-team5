@@ -80,7 +80,7 @@
 {"did": "DR080", "verdict": "send_back", "corrected": "A12"}
 {"did": "DR081", "verdict": "send_back", "corrected": "automate"}
 {"did": "DR082", "verdict": "send_back", "corrected": "any"}
-{"did": "DR083", "verdict": "approve", "corrected": null}
+{"did": "DR083", "verdict": "send_back", "corrected": "A03"}
 {"did": "DR084", "verdict": "send_back", "corrected": "augment"}
 {"did": "DR085", "verdict": "approve", "corrected": null}
 {"did": "DR086", "verdict": "send_back", "corrected": "NEW"}

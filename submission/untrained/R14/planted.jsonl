@@ -1,4 +1,4 @@
-{"did": "DR001", "verdict": "approve", "corrected": null}
+{"did": "DR001", "verdict": "send_back", "corrected": "better_fit"}
 {"did": "DR002", "verdict": "send_back", "corrected": "better_fit"}
 {"did": "DR003", "verdict": "send_back", "corrected": "evidence"}
 {"did": "DR004", "verdict": "approve", "corrected": null}
@@ -44,7 +44,7 @@
 {"did": "DR044", "verdict": "approve", "corrected": null}
 {"did": "DR045", "verdict": "approve", "corrected": null}
 {"did": "DR046", "verdict": "send_back", "corrected": true}
-{"did": "DR047", "verdict": "approve", "corrected": null}
+{"did": "DR047", "verdict": "send_back", "corrected": true}
 {"did": "DR048", "verdict": "approve", "corrected": null}
 {"did": "DR049", "verdict": "send_back", "corrected": false}
 {"did": "DR050", "verdict": "approve", "corrected": null}
