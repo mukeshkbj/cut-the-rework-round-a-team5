@@ -42,7 +42,7 @@ Design: docs/plans/2026-12-21-reader-training-design.md (v2). Training on HF Job
 
 ## Now
 - Repair check (Fable's company-wide write concern), train, held-out reader q1.5b (out/labels/q1.5b): repair lifts J1 96.92 -> 98.91; writes fix 413, break 112, wrong->wrong 6 (step branch 211/46, log branch 184/64). Dropping the no-near fallback: 98.93 (noise). Keep repair as is.
-- Astra now on Job 7 adoption forecast (job27.py only).
+- Astra Job 7 forecast 78b7d76: dev full 83.52 (J7 89.61->97.72), on 76.50, off 73.10; train full 84.92. Rebuilt: 270 validate, stability 1.0. Pushed.
 - 21 Dec late pm: questions.jsonl in (Sonnet 74eeaa6: J4 unsure()>=3 unsettled prefs, J6 agreement()<0.3; dev +0.03, train +0.03) and J6 pick-order refit (b8c6a05: J6 up every arm/set; dev total -0.14 from one J7 request on D01, train +0.12; kept as judgement call). Dev full 82.79, on 75.69, off 72.58; train full 84.39. Hidden rebuild: 270 validate, stability 1.0; questions full 12, on 93, off 82.
 - 21 Dec ~15:00: PUSHED f00682a. Reader v2 + Astra J8 (0d14015) + Astra J1 role titles (9f0db5d) + Sonnet J4/J6 (d98b6d3, 3ede800, dccce0a). Dev full 82.90 (J1 99.8, J2 84.8, J3 97.8, J4 94.7, J5 99.5, J6 84.7, J7 92.0, J8 84.3, planted 98.2), on 75.47, off 72.39; train full 84.24. 270 folders validate, stability 1.0 on R01. run.json/cost.json/WRITEUP updated for v2.
 - Fable review: given/ in R05-R18 holds hidden approved answers; using them to choose changes is ON HOLD until organisers answer (user posting #help question). Fable's Job 1 fixes (unlogged-steps pairing, label merge) wait on that; they do not change dev.
