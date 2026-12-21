@@ -3,7 +3,7 @@
 python -m team5.solve --set data/dev --arm full --labels out/labels/q1.5b --out out/sub
 """
 import argparse, glob, json, os, shutil, tempfile
-from team5 import alias, reader
+from team5 import alias, lexicon, reader
 from team5.job1 import run_job1, rd
 
 ARMS = ["full", "on", "off", "card_off", "untrained"] + [f"curve/n{n}" for n in (0, 1, 3, 6, 12)] + [f"runs/{i}" for i in range(1, 6)]
@@ -48,8 +48,9 @@ def job(n, fn):
 def solve(co, out, arm="full", labels=None):
     reader.CACHE.clear(); reader.load(f"{labels}/{os.path.basename(co)}.jsonl" if labels else None)
     from team5.job1 import repair_cache
-    with tempfile.TemporaryDirectory() as tmp: alias.adapt(view(co, arm, tmp))
-    repair_cache(co); repair_cache(co)
+    with tempfile.TemporaryDirectory() as tmp:
+        v = view(co, arm, tmp)
+        if not lexicon.adapt(v): alias.adapt(v); repair_cache(co); repair_cache(co)
     from team5 import questions
     questions.reset()
     C = rd(f"{co}/company.json"); jobs = set(C["score_jobs"]); given = {int(f[3]) for f in os.listdir(f"{co}/given") if f.startswith("job")} if os.path.isdir(f"{co}/given") else set()

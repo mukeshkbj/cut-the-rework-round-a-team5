@@ -16,6 +16,20 @@ def step(text):
     return f"{a}|{o}" if a and o else "none"
 
 
+INSTRUCTIONS = ["Pass when every field of the {} is present and consistent. Fail otherwise.",
+                "A fixed checklist decides this: all boxes ticked for the {} means continue.",
+                "Apply the standard rule: {} within tolerance goes forward, outside goes back.",
+                "If the {} is complete and matches the record, proceed; otherwise return it.",
+                "Decide case by case whether the {} can be accepted.",
+                "Use your judgement on whether the {} is acceptable in the circumstances.",
+                "Weigh the context before deciding on the {}; no two cases are alike.",
+                "This needs experience: consider the client's situation alongside the {}.",
+                "Handle the {} as trained.",
+                "Complete the {} step following the team guide.",
+                "Carry out the {} task per local practice.",
+                "Work through the {} using the usual notes."]
+
+
 def instr(text):
     t = text.lower()
     if "judgement" in t or "weigh the context" in t or "case by case" in t or "needs experience" in t: return "judgement"
@@ -35,7 +49,7 @@ RUMOUR = [r"might be thinking of leaving", r"joked about quitting"]
 REFUSAL = [r"not willing to take on (?P<f>.+?) assignments", r"rather not be assigned (?P<f>.+?) tasks", r"No more (?P<f>.+?) work for me",
            r"Keep me off anything to do with (?P<f>[a-z ]+)", r"Duties involving (?P<f>.+?) are a firm no", r"don't put me on (?P<f>.+?) work again"]
 WAIVER = [r"RQ\d+, (?P<s>.+?) certification gap accepted", r"without a current (?P<s>.+?) certificate", r"even though the (?P<s>.+?) certificate has lapsed",
-          r"'s (?P<s>.+?) ticket is out of date", r"despite the expired (?P<s>.+?) cert\b", r"lapsed (?P<s>.+?) cert notwithstanding"]
+          r"'s (?P<s>[a-z ]+?) ticket is out of date", r"despite the expired (?P<s>.+?) cert\b", r"lapsed (?P<s>.+?) cert notwithstanding"]
 LEGAL = [r"must keep its own way", r"Do not harmonise", r"cannot change how it goes about", r"is mandated by", r"obliges E\d to carry on", r"is bound by .+? so its difference stays"]
 HABIT = [r"staff like how they go about", r"differently when .+? because a former manager", r"has always preferred its own way", r"is a local habit", r"no rule behind", r"Tradition explains"]
 STUCK = [r"Work gets stuck when we're", r"is where .+? cases pile up", r"The slow part of", r"lose most of my week on", r"Cases sit idle on", r"If one thing jams"]

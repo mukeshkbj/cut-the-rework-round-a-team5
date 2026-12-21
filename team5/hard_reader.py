@@ -5,13 +5,13 @@ surfaces is unknown (a verb together with its -ing form). A step name, log label
 is misread half the time: mostly as one fixed wrong label per surface, sometimes at random. Every other text is read by the
 training-template parser. At the default share, Job 1 scores near our estimate for the hidden companies.
 
-Prints the chain score per job with the alias pass off and on:
+The company dictionary is switched off here, because it needs no reader. Prints the chain score per job with the alias pass off and on:
 
     python -m team5.hard_reader [--arm full] [--share 0.2] [--set data/train] [--out out/hard]
 """
 import argparse, glob, os, random, re, zlib
 from ctr2.score import score_set
-from team5 import alias, reader, solve
+from team5 import alias, lexicon, reader, solve
 from team5.dataset import texts
 
 P_WRONG, P_FIXED = 0.5, 0.7
@@ -47,15 +47,15 @@ def misread(company, share):
 
 def run(data, arm, share, out, use_alias):
     """Solve every company of the set with the hard reader and return the scorer's table."""
-    adapt = alias.adapt
+    adapt, full = alias.adapt, lexicon.adapt
 
     def hard_adapt(view):
         reader.CACHE.update(misread(view, share))
         if use_alias: adapt(view)
-    alias.adapt = hard_adapt
+    alias.adapt, lexicon.adapt = hard_adapt, lambda view: False
     try:
         for co in sorted(glob.glob(f"{data}/*")): solve.solve(co, f"{out}/{arm}/{os.path.basename(co)}", arm)
-    finally: alias.adapt = adapt
+    finally: alias.adapt, lexicon.adapt = adapt, full
     return score_set(data, f"{out}/{arm}")
 
 

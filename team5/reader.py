@@ -17,7 +17,8 @@ CACHE = {}
 V = json.load(open(os.path.join(os.path.dirname(__file__), "..", "baselines", "train_vocab.json")))
 ACTS, OBJS = set(V["act"].values()), set(V["obj"].values())
 FAMS = {"intake", "verification", "data_entry", "calculation", "approval", "communication", "reconciliation", "scheduling", "exception_handling"}
-STEP_HEADS = {"legal", "habit", "stuck", "complaint", "noteonly", "control", "reserve"}
+RULE_HEADS, NOTE_HEADS = {"control", "reserve"}, {"legal", "habit", "stuck", "complaint", "noteonly"}
+STEP_HEADS = RULE_HEADS | NOTE_HEADS
 
 
 def grammar():
@@ -25,8 +26,8 @@ def grammar():
     ao = f"(({'|'.join(sorted(ACTS))})\\|({'|'.join(sorted(OBJS))})|none\\|)"
     head = lambda hs: f"({'|'.join(hs)})\\|({ao}|none)"
     return {"STEP": f"none|{ao}", "INSTR": "clear|judgement|ordinary", "CTX": "private|howto|sendback|presentation|irrelevant",
-            "NOTE": f"(capacity|leaving)\\|[0-9]+|rumour|none|dep\\|(a_first|b_first)|(refusal|waiver)\\|({'|'.join(sorted(FAMS))})|{head(sorted(STEP_HEADS))}",
-            "RULE": f"none|sla\\|({'|'.join(sorted(OBJS))})\\|[0-9]+|review\\|[a-z_ ]+|{head(sorted(STEP_HEADS))}"}
+            "NOTE": f"(capacity|leaving)\\|[0-9]+|rumour|none|dep\\|(a_first|b_first)|(refusal|waiver)\\|({'|'.join(sorted(FAMS))})|{head(sorted(NOTE_HEADS))}",
+            "RULE": f"none|sla\\|({'|'.join(sorted(OBJS))})\\|[0-9]+|review\\|[a-z_ ]+|{head(sorted(RULE_HEADS))}"}
 
 
 def valid(task, label):
@@ -35,7 +36,7 @@ def valid(task, label):
     if task == "STEP": return label == "none" or (len(p) == 2 and ao(*p))
     if task == "INSTR": return label in ("clear", "judgement", "ordinary")
     if task == "CTX": return label in ("private", "howto", "sendback", "presentation", "irrelevant")
-    if p[0] in STEP_HEADS: return len(p) == 3 and ao(p[1], p[2]) or p[1:] == ["none"]
+    if p[0] in (NOTE_HEADS if task == "NOTE" else RULE_HEADS): return len(p) == 3 and ao(p[1], p[2]) or p[1:] == ["none"]
     if task == "NOTE":
         return (p[0] in ("capacity", "leaving") and len(p) == 2 and p[1].isdigit()) or label in ("rumour", "none", "dep|a_first", "dep|b_first") \
             or (p[0] in ("refusal", "waiver") and len(p) == 2 and bool(p[1]))

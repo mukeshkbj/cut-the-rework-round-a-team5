@@ -4,9 +4,11 @@ items that the training-template parser reads are left out; the reader falls bac
 python -m team5.texts --sets data/train data/dev data/round_a --out out/texts
 """
 import argparse, glob, json, os
-from team5 import gold
+from team5 import gold, patterns
 from team5.dataset import PROMPT, rd
+from team5.lexicon import Lexicon
 
+PER_PATTERN = 5
 TEMPLATE = {"STEP": gold.step, "INSTR": gold.instr, "CTX": gold.context}
 
 
@@ -15,7 +17,8 @@ def template_reads(task, text):
     return task in TEMPLATE and TEMPLATE[task](text) not in ("none", "ordinary", "irrelevant")
 
 
-def company_texts(c):
+def all_texts(c):
+    """Every distinct (task, text) of a company."""
     out = set()
     for s in rd(f"{c}/checklists.jsonl"): out |= {("STEP", s["name"]), ("INSTR", s["instruction"])}
     for f in glob.glob(f"{c}/logs/*.jsonl"):
@@ -24,8 +27,19 @@ def company_texts(c):
     notes = rd(f"{c}/notes.jsonl") + [r for f in glob.glob(f"{c}/events/m*.jsonl") for r in rd(f) if r.get("type") in ("note", "hr")]
     rules = rd(f"{c}/rules.jsonl") + [r for f in glob.glob(f"{c}/events/m*.jsonl") for r in rd(f) if r.get("type") == "rule"]
     out |= {("NOTE", n["text"]) for n in notes if n.get("text")} | {("RULE", r["text"]) for r in rules if r.get("text")}
-    out |= {("CTX", x["text"]) for x in rd(f"{c}/context_items.jsonl")}
-    return sorted(o for o in out if not template_reads(*o))
+    return out | {("CTX", x["text"]) for x in rd(f"{c}/context_items.jsonl")}
+
+
+def company_texts(c):
+    """The texts the reader model must read. With a full company dictionary the step names need no model, and PER_PATTERN
+    texts are enough for each sentence pattern that can have more than one kind or that holds a value."""
+    rows = sorted(o for o in all_texts(c) if not template_reads(*o)); lex = Lexicon(c)
+    if not lex.ok: return rows
+    asked = set()
+    for (task, shape), texts in patterns.groups(c, lex):
+        kinds = patterns.allowed(task, shape)
+        if len(kinds) != 1 or kinds[0] in patterns.VALUED: asked |= {(task, t) for t in texts[:PER_PATTERN]}
+    return [r for r in rows if r[0] == "CTX" or r in asked]
 
 
 if __name__ == "__main__":
