@@ -14,11 +14,31 @@ from team5 import gold
 CACHE = {}
 
 
+V = json.load(open(os.path.join(os.path.dirname(__file__), "..", "baselines", "train_vocab.json")))
+ACTS, OBJS = set(V["act"].values()), set(V["obj"].values())
+FAMS = {"intake", "verification", "data_entry", "calculation", "approval", "communication", "reconciliation", "scheduling", "exception_handling"}
+STEP_HEADS = {"legal", "habit", "stuck", "complaint", "noteonly", "control", "reserve"}
+
+
+def valid(task, label):
+    """True when a model label has its task's format; anything else falls back to the template parser."""
+    p = label.split("|"); ao = lambda a, o: (a in ACTS and o in OBJS) or (a == "none" and o == "")
+    if task == "STEP": return label == "none" or (len(p) == 2 and ao(*p))
+    if task == "INSTR": return label in ("clear", "judgement", "ordinary")
+    if task == "CTX": return label in ("private", "howto", "sendback", "presentation", "irrelevant")
+    if p[0] in STEP_HEADS: return len(p) == 3 and ao(p[1], p[2]) or p[1:] == ["none"]
+    if task == "NOTE":
+        return (p[0] in ("capacity", "leaving") and len(p) == 2 and p[1].isdigit()) or label in ("rumour", "none", "dep|a_first", "dep|b_first") \
+            or (p[0] in ("refusal", "waiver") and len(p) == 2 and bool(p[1]))
+    return label == "none" or (p[0] == "sla" and len(p) == 3 and p[2].isdigit()) or (p[0] == "review" and len(p) == 2)
+
+
 def load(path):
-    """path: jsonl of {"task", "text", "label"} written by team5.infer for one company."""
+    """path: jsonl of {"task", "text", "label"} written by team5.infer for one company. Labels of the wrong shape are dropped."""
     if path and os.path.exists(path):
         for l in open(path):
-            r = json.loads(l); CACHE[(r["task"], r["text"])] = r["label"]
+            r = json.loads(l)
+            if valid(r["task"], r["label"]): CACHE[(r["task"], r["text"])] = r["label"]
 
 
 def _get(task, text, fallback):
@@ -30,9 +50,6 @@ def note(text): return _get("NOTE", text, gold.note)
 def rule(text): return _get("RULE", text, gold.rule)
 def instr(text): return _get("INSTR", text, gold.instr)
 def context(text): return _get("CTX", text, gold.context)
-
-
-STEP_HEADS = {"legal", "habit", "stuck", "complaint", "noteonly", "control", "reserve"}
 
 
 def pair(text):
