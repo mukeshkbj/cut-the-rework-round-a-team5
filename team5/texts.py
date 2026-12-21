@@ -1,9 +1,18 @@
-"""Every distinct text a company asks the reader about, as {"task", "text"} rows.
+"""Every distinct text a company asks the reader model about, as {"task", "text"} rows. Step names, instructions and context
+items that the training-template parser reads are left out; the reader falls back to that parser for them.
 
 python -m team5.texts --sets data/train data/dev data/round_a --out out/texts
 """
 import argparse, glob, json, os
+from team5 import gold
 from team5.dataset import PROMPT, rd
+
+TEMPLATE = {"STEP": gold.step, "INSTR": gold.instr, "CTX": gold.context}
+
+
+def template_reads(task, text):
+    """True when the training-template parser gives a definite label, so the reader falls back to it without a model call."""
+    return task in TEMPLATE and TEMPLATE[task](text) not in ("none", "ordinary", "irrelevant")
 
 
 def company_texts(c):
@@ -16,7 +25,7 @@ def company_texts(c):
     rules = rd(f"{c}/rules.jsonl") + [r for f in glob.glob(f"{c}/events/m*.jsonl") for r in rd(f) if r.get("type") == "rule"]
     out |= {("NOTE", n["text"]) for n in notes if n.get("text")} | {("RULE", r["text"]) for r in rules if r.get("text")}
     out |= {("CTX", x["text"]) for x in rd(f"{c}/context_items.jsonl")}
-    return sorted(out)
+    return sorted(o for o in out if not template_reads(*o))
 
 
 if __name__ == "__main__":
