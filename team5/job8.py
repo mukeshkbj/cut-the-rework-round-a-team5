@@ -8,18 +8,11 @@ Without them, groups come from the checklist names and system swaps are skipped.
 All event wording lives in read_event(). Everything else works on its closed labels, ids and numbers.
 """
 from team5 import job6, reader
-import argparse, collections, datetime as dt, json, os, re, shutil, statistics, sys
+import argparse, collections, json, os, re, shutil, statistics
 
-KINDS = ("wfm", "pm", "hr", "tech")
-FEATURES = ("level", "ev", "hours", "track", "years", "ydept", "ready", "fit", "pref", "clear", "grade")
-SCALE = (5, 2, 40, 1, 15, 15, 3, 1, 5, 3, 6)
-WEIGHTS = {"wfm": (11.2, 4.6, 2.2, 3.2, -1.5, 10.2, -0.9, 8.1, 4.8, 0.4, -1.9), "pm": (12.1, 5.2, 2.1, 0.7, -1.2, 8.4, -0.9, 12.4, 4.7, -0.1, 0.3),
-           "hr": (7.7, 2.5, 1.6, 1.0, -0.2, 5.8, 1.0, 5.8, 2.8, -0.1, -1.0), "tech": (16.1, 7.3, 2.8, 3.0, -1.6, 7.2, -0.3, 6.6, 3.7, -0.5, 1.4)}
-EVID = {"self": 0, "observed": 1, "certified": 2}
 BAD_RATE = 0.12   # a replacement agent must stay at or under this error rate in its log
 FAIL_RATE = 0.25  # an agent_log record at or over this rate is a failing agent
 SENSITIVE = ("financial", "client_identity")
-MARGIN = {"merger": 0.0, "approver": 99.0}  # score lead a candidate needs before it replaces a sitting team member
 
 
 def rd(path, default=None):
@@ -30,13 +23,6 @@ def rd(path, default=None):
 def wr(path, rows):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f: f.writelines(json.dumps(r) + "\n" for r in rows)
-
-
-def pdate(s):
-    for f in ("%Y-%m-%d", "%d/%m/%Y", "%Y%m%d", "%d %B %Y", "%d %b %Y", "%B %d, %Y"):
-        try: return dt.datetime.strptime(str(s).strip(), f).date()
-        except ValueError: pass
-    return None
 
 
 # ---------------------------------------------------------------- the only place that reads event words
@@ -74,9 +60,11 @@ def read_event(rec, co):
             role = next((r for n, r in co["roles"] if n in text), None)
             if fam and role and not re.search(r"\d+[- ]hour|hours", low): return {"kind": "policy", "family": fam, "role": role}
             return {"kind": "none"}
-        if rec.get("source") == "regulation" and reader.rule(text).startswith("reserve|"):
-            pid = next((p for n, p in co["procs"] if n in text), None)
-            return {"kind": "reserve", "pid": pid, "step": reader.pair(text) if pid else (None, None)}
+        if rec.get("source") == "regulation":
+            label = reader.rule(text).split("|", 1)[0]
+            if label in ("reserve", "control"):
+                pid = next((p for n, p in co["procs"] if n in text), None)
+                if pid: return {"kind": label, "pid": pid, "step": reader.pair(text)}
         return {"kind": "none"}
     if rec.get("kind") == "checkin" and rec.get("author"):
         kind, _, val = reader.note(text).partition("|")
@@ -84,11 +72,14 @@ def read_event(rec, co):
         if kind == "refusal" and val in co["families"]: return {"kind": "refusal", "person": rec["author"], "family": val}
     if t == "note":
         sids = re.findall(r"\bS\d+\b", text)
-        if rid and rec.get("kind") == "manager" and len(nums) >= 2 and re.search(r"people|jump|demand|needs", low):  # WORDING: demand surge
-            return {"kind": "surge", "rid": rid.group(0), "n": nums[0]}
-        if sids and re.search(r"switched off|replac|retire|decommission|runs on", low):  # WORDING: system replaced
+        if rid and rec.get("kind") == "manager" and rid.group() in co.get("reqs", {}):
+            old = co["reqs"][rid.group()]["n"]
+            # An explicit old/new headcount pair can have unrelated numbers on either side.
+            if old in nums and old + 1 in nums:
+                return {"kind": "surge", "rid": rid.group(), "n": old + 1}
+        if sids:
             old = next((s for n, s in co["systems"] if n in text and s not in sids), None)
-            return {"kind": "system", "old": old, "new": sids[-1]}
+            if old: return {"kind": "system", "old": old, "new": sids[-1]}
         if re.search(r"folded|merged into|absorbed", low):  # WORDING: role fold
             hits = sorted(((text.find(n), r) for n, r in co["roles"] if n in text), key=lambda x: x[0])
             ids = []
@@ -96,6 +87,7 @@ def read_event(rec, co):
                 if r not in ids: ids.append(r)
             if len(ids) >= 2: return {"kind": "fold", "old": ids[0], "new": ids[1]}
         if dept and person and re.search(r"staffing|sign-off", low) and re.search(r"approv|sign", low):  # WORDING: new staffing approver
+            low = next((text.replace(n, "").lower() for n, d in co["depts"] if d == dept), low)
             style = next((k for k, pat in (("tech", r"certif|proof of skill|evidence|technology"), ("wfm", r"workforce|capacity|hours"),
                                            ("hr", r"people team|growth|development|develop"), ("pm", r"project manager|style|way of working")) if re.search(pat, low)), None)
             return {"kind": "approver", "dept": dept, "style": style, "person": person}
@@ -108,10 +100,6 @@ def read_event(rec, co):
 
 def load_company(cdir, arm):
     co = rd(f"{cdir}/company.json"); procs = rd(f"{cdir}/processes.jsonl", [])
-    try:
-        from baselines.plain_code import parse
-    except Exception:
-        parse = lambda s: (None, None)
     C = {"dir": cdir, "co": co, "procs_rows": procs, "kind": {p["pid"]: p["kind"] for p in procs}, "chk": rd(f"{cdir}/checklists.jsonl", []),
          "people": {p["id"]: dict(p) for p in rd(f"{cdir}/people.jsonl", [])}, "agents": {a["aid"]: a for a in rd(f"{cdir}/agents.jsonl", [])},
          "reqs": {r["rid"]: r for r in rd(f"{cdir}/requests.jsonl", [])}, "items": rd(f"{cdir}/context_items.jsonl", []), "parse": reader.pair}
@@ -126,117 +114,67 @@ def load_company(cdir, arm):
     for r in rd(f"{cdir}/rules.jsonl", []):
         e = read_event({"type": "rule", **r}, C)
         if e["kind"] == "policy": C["policy"][(e["role"].split("-")[0], e["family"])] = e["role"]
-    C["human"] = {}; C["fit"] = {}; C["pres"] = []
+    C["human"] = {}; C["pres"] = []
     if arm in ("on", "full"):
         C["human"] = {r["id"]: r for r in rd(f"{cdir}/context/human/people_context.jsonl", [])}
-        C["fit"] = (rd(f"{cdir}/context/human/style_fit.json", {}) or {}).get("task_fit", {})
         C["pres"] = rd(f"{cdir}/context/human/presentation_items.jsonl", [])
     return C
 
 
 # ---------------------------------------------------------------- staffing (Job 6) helpers
 
-def feats(C, p, r, hours):
-    sk = p["skills"][r["family"]]; ps = p["skills"].get(r["preferred_skill"], {}); ws = (C["human"].get(p["id"]) or {}).get("work_style")
-    return (sk["level"], EVID[sk["evidence"]], hours.get(p["id"], p["free_hours"]), p["track_record"], sum(p["years_in_dept"].values()), p["years_in_dept"].get(r["dept"], 0),
-            p["readiness"], C["fit"].get(ws, {}).get(r["family"], 0) if ws else 0, ps.get("level", 0), p["clearance"], p["grade"])
-
-
-def score(C, kind, p, r, hours): return sum(w * f / s for w, f, s in zip(WEIGHTS[kind], feats(C, p, r, hours), SCALE))
-
-
-def gate(p, r, hours, need_level=None):
-    sk = p["skills"].get(r["family"]); end = (pdate(r["start"]) or dt.date(2027, 6, 1)) + dt.timedelta(weeks=r["weeks"])
-    if not sk or sk["level"] < (need_level or r["level"]): return False
-    if r["evidence"] == "observed" and EVID[sk["evidence"]] < 1: return False
-    if r["evidence"] == "certified":
-        d = pdate(p["certificates"].get(r["family"], ""))
-        if sk["evidence"] != "certified" or not d or d < end: return False
-    return p["clearance"] >= r["clearance_min"] and (not r["site"] or p["site"] == r["site"]) and hours.get(p["id"], p["free_hours"]) >= r["hours"]
-
-
-def upskill(p, r, weeks_by_level=(8, 4)):
-    lv = p["skills"].get(r["preferred_skill"], {}).get("level", 0)
-    return {"person": p["id"], "skill": r["preferred_skill"], "weeks": 8 if lv == 0 else 4} if lv <= 1 else None
-
-
 class Staffing:
-    def __init__(self, C, base6, arm):
-        self.C, self.rows = C, {r["rid"]: dict(r) for r in base6}
+    def __init__(self, C, base6, arm, approved):
+        self.C = C
         self.staff = job6.load(C["dir"], arm)
         self.staff["hum"] = C["human"]
         self.staff["R"] = C["reqs"]
-        self.hours, self.refuse = self.staff["hours"], self.staff["refuse"]
         self.gone = set()
-        self.kind = {}
+        self.approved = approved
+        # Job-alone teams carry evidence about the local approver. Never use
+        # the chain solver's own predictions as supervision.
+        if approved:
+            self.staff["evidence"].extend(r for r in base6 if C["reqs"][r["rid"]]["kind"] == "live")
+        # Infer preferences from the original population, before people depart or join.
+        for dept in {C["reqs"][r["rid"]]["dept"] for r in base6}:
+            job6.posterior(self.staff, dept)
 
-    def pool(self, r):
-        return [p for p in self.C["people"].values() if p["dept"] in r["pool"] and p["id"] not in self.gone and (p["id"], r["family"]) not in self.refuse]
-
-    def infer_kind(self, dept):
-        best, top = None, -1
-        for k in KINDS:
-            tot = n = 0
-            for rid, row in self.rows.items():
-                r = self.C["reqs"].get(rid)
-                if not r or r["dept"] != dept or r["kind"] != "live" or not row["performers"]: continue
-                cand = [p for p in self.pool(r) if gate(p, r, self.hours)]
-                sc = sorted((score(self.C, k, p, r, self.hours) for p in cand), reverse=True)
-                for pid in row["performers"]:
-                    p = self.C["people"].get(pid)
-                    if p and p["skills"].get(r["family"]) and sc:
-                        mine = score(self.C, k, p, r, self.hours); tot += sum(s > mine for s in sc) / len(sc); n += 1
-            if n and -tot / n > top: best, top = k, -tot / n
-        return best or "wfm"
-
-    def kind_of(self, dept):
-        if dept not in self.kind: self.kind[dept] = self.infer_kind(dept)
-        return self.kind[dept]
-
-    def best(self, r, k, exclude, level=None):
-        cand = [p for p in self.pool(r) if p["id"] not in exclude and gate(p, r, self.hours, level)]
-        return sorted(cand, key=lambda p: (-score(self.C, k, p, r, self.hours), p["id"]))
-
-    def refill(self, rid):
+    def refill(self, prior, fresh, reset):
         """Rebuild a touched request with Job 6 gates, current people and current demand."""
+        rid = prior["rid"]
         r = self.C["reqs"][rid]
-        self.staff["P"] = {pid: p for pid, p in self.C["people"].items() if pid not in self.gone}
         post = job6.posterior(self.staff, r["dept"])
-        return job6.row_for(self.staff, r, post)
+        new = job6.row_for(self.staff, r, post)
+        if not self.approved or reset: return new
+
+        # A reviewer loss alone need not displace approved performers. A
+        # newcomer can still win either job, subject to the normal gates.
+        team = prior["performers"]
+        if len(team) == r["n"] and not fresh.intersection(new["performers"]):
+            if all(q in self.staff["P"] and not job6.gate_failures(self.staff, q, rid) for q in team):
+                new["performers"] = team
+                new["upskill"] = prior["upskill"]
+        team = new["performers"]
+        if r["need_reviewer"]:
+            choices = job6.reviewers(self.staff, r, team)
+            if prior["reviewer"] in choices:
+                choices = [p for p in choices if p in fresh or p == prior["reviewer"]]
+            def merit(q):
+                return job6.dot(job6.REVIEW_WEIGHTS, job6.reviewer_features(self.staff, q, r, team))
+            new["reviewer"] = max(choices, default=None, key=merit)
+        new["escalate"] = (len(team) < r["n"] or (r["need_reviewer"] and not new["reviewer"])
+                           or any((q, rid) in self.staff["waive"] for q in team))
+        new["consult"] = post["hr"] > 0.5 and len(team) + bool(new["reviewer"]) >= 2
+        return new
 
     def change_approver(self, dept, style):
-        if style in KINDS:
-            self.kind[dept] = style
-            self.staff["post"][dept] = {k: float(k == style) for k in KINDS}
-
-    def improve(self, rid, margin, only=None):
-        """Swap sitting members for candidates that lead them by more than `margin` under the dept's current approver kind."""
-        r, row = self.C["reqs"][rid], self.rows[rid]; k = self.kind_of(r["dept"]); people = self.C["people"]
-        sc = lambda pid: score(self.C, k, people[pid], r, self.hours) if pid in people and people[pid]["skills"].get(r["family"]) else -9.0
-        team, rev, moved = list(row["performers"]), row["reviewer"], False
-        for p in self.best(r, k, set(team) | {rev}):
-            if only is not None and p["id"] not in only: continue
-            if not team: break
-            worst = min(team, key=sc)
-            if score(self.C, k, p, r, self.hours) - sc(worst) > margin: team[team.index(worst)] = p["id"]; moved = True
-        if rev and r["need_reviewer"]:
-            for p in self.best(r, k, set(team) | {rev}, r["level"] + 1):
-                if only is not None and p["id"] not in only: continue
-                if score(self.C, k, p, r, self.hours) - sc(rev) > margin: rev, moved = p["id"], True
-                break
-        if not moved: return None
-        added = [people[p] for p in team if p not in row["performers"]]
-        up = [u for u in row["upskill"] if u["person"] in team] + [u for u in (upskill(p, r) for p in added) if u]
-        return {**row, "performers": sorted(team), "reviewer": rev, "upskill": up}
-
-    def ok(self, r, pid, level=None):
-        p = self.C["people"].get(pid)
-        return bool(p) and pid not in self.gone and gate(p, r, self.hours, level)
+        if style in job6.KINDS:
+            self.staff["post"][dept] = {k: float(k == style) for k in job6.KINDS}
 
 
 # ---------------------------------------------------------------- the engine
 
-def run_job8(company_dir, base, out_dir, arm="full"):
+def run_job8(company_dir, base, out_dir, arm="full", *, approved_upstream=None):
     C = load_company(company_dir, arm); out = f"{out_dir}/job8"
     shutil.rmtree(out, ignore_errors=True)
     live = lambda src: C["kind"].get(pid_of.get(src) or src.split("-")[0]) == "live"
@@ -259,7 +197,9 @@ def run_job8(company_dir, base, out_dir, arm="full"):
         if n["nid"] in grp:
             a, o = C["parse"](n["text"])
             if a and o: gcanon[grp[n["nid"]]][(a, o)] += 1
-    st = Staffing(C, base.get("6") or [], arm)
+    if approved_upstream is None:
+        approved_upstream = 6 not in C["co"].get("score_jobs", [6])
+    st = Staffing(C, base.get("6") or [], arm, approved_upstream)
     alog = dict(C["alog"]); cur = {j: {k: dict(v) for k, v in S[j].items()} for j in "345"}; cur["6"] = {r["rid"]: dict(r) for r in base.get("6") or []}
     skill_of = lambda g: next((cur["4"][s]["skill"] for s in members[g] if s in cur["4"]), None)
     g_rows = lambda g, j: [s for s in members[g] if s in cur[j]]
@@ -302,10 +242,32 @@ def run_job8(company_dir, base, out_dir, arm="full"):
             ok.append(a)
         return sorted(ok, key=lambda a: (C["agents"][a]["cost"], a))
 
+    # A failure report concerns work run under the original assignment, even
+    # when a system migration or a new regulation has since removed the agent.
+    stated = {r["src"]: r["stated_owner"] for r in C["chk"]}
+    dept_of = {r["id"]: r["dept"] for r in C["co"]["roles"]}
+    # A group role can share its title with one operational role. Recover
+    # the latter for ownership and escalation when the log title collided.
+    for g, role in owner.items():
+        if role and not dept_of.get(role):
+            matches = [rid for title, rid in C["roles"] if title == C["title"].get(role)]
+            if len(matches) == 1: owner[g] = matches[0]
+    heads = {}
+    for role in sorted(C["co"]["roles"], key=lambda r: r["grade"]):
+        if role["dept"]: heads[role["dept"]] = role["id"]
+
+    def escalation(g, contract):
+        if contract.get("escalation") in C["role_ids"]: return contract["escalation"]
+        if dept_of.get(owner[g]) in heads: return heads[dept_of[owner[g]]]
+        votes = collections.Counter(dept_of.get(stated.get(s)) for s in members[g])
+        votes.pop(None, None)
+        dept = votes.most_common(1)[0][0] if votes else pdept.get(pid_of[members[g][0]])
+        return heads.get(dept, contract.get("escalation"))
+
     for m in range(1, 7):
         recs = event_rows(company_dir, m, arm).values()
         evs = [read_event(r, C) for r in recs]
-        stops, gains = [], collections.defaultdict(list)
+        stops = []
         for e in evs:
             if e["kind"] == "agent_gain" and e["aid"] in asys: asys[e["aid"]].add(e["system"])
             if e["kind"] in ("agent_stat", "agent_fail"):
@@ -314,7 +276,6 @@ def run_job8(company_dir, base, out_dir, arm="full"):
             if e["kind"] == "newcomer":
                 p = e["person"]; C["people"][p["id"]] = {k: v for k, v in p.items() if k != "type"}
             if e["kind"] == "newcomer_context": C["human"][e["context"]["id"]] = e["context"]
-        newcomers = any(e["kind"] == "newcomer" for e in evs)
         for e in evs:
             k = e["kind"]
             if k == "fold":
@@ -328,27 +289,46 @@ def run_job8(company_dir, base, out_dir, arm="full"):
                         n["reviewer"] = up if up in C["role_ids"] else n["reviewer"]
                     changed(m, "4", s, {**r, **n})
                     if n["reviewer"] != r["reviewer"] and s in cur["5"]: fold_capsule(C, cur, changed, m, s, r["reviewer"], n["reviewer"], r["skill"])
-            elif k == "reserve" and e["pid"]:
-                for g in find_step(e["pid"], e["step"]):
+            elif k in ("reserve", "control") and e["pid"]:
+                targets = find_step(e["pid"], e["step"])
+                for g in targets:
+                    # Only monthly regulations can turn an active agent slot
+                    # into a human-only step. For an ambiguous classification
+                    # require one exact live target, kept and currently staffed.
+                    if k == "control":
+                        if len(targets) != 1 or e["step"] not in gcanon[g]: continue
+                        if not any(cur["3"][s]["keep"] for s in g_rows(g, "3")): continue
+                        if not any(cur["5"][s]["agent"] not in (None, "NONE") for s in g_rows(g, "5")): continue
                     if all(cur["3"][s]["mode"] == "humanize" for s in g_rows(g, "3")): continue
                     for s in g_rows(g, "3"): changed(m, "3", s, {**cur["3"][s], "mode": "humanize"})
                     for s in g_rows(g, "4"):
                         r = cur["4"][s]
                         new = {**r, "autonomy": 0, "triggers": sorted(set(r["triggers"]) | {"missing_evidence"}), "level": min(5, r["level"] + 1), "evidence": "certified"}
-                        if r["performer"] == "AGENT": new["performer"] = owner.get(g) or r["escalation"]
+                        if not dept_of.get(r["performer"]):
+                            new["performer"] = owner.get(g) or r["escalation"]
+                            new["escalation"] = escalation(g, r)
+                            if dept_secure.get(dept_of.get(new["performer"])):
+                                new["triggers"] = sorted(set(new["triggers"]) | {"clearance_required"})
                         pol = C["policy"].get((new["performer"].split("-")[0], r["skill"]))
-                        new["reviewer"] = pol if pol and pol != new["performer"] else (new["reviewer"] if new["reviewer"] != new["performer"] else "NONE")
+                        reviewer = pol or r["reviewer"]
+                        if reviewer == new["performer"]:
+                            habits = collections.Counter(S["1"][x]["reviewer"] for x in members[g]
+                                                         if S["1"].get(x, {}).get("reviewer") not in (None, "NONE", reviewer))
+                            reviewer = habits.most_common(1)[0][0] if habits else new["escalation"] if pol else "NONE"
+                        new["reviewer"] = reviewer if reviewer != new["performer"] else "NONE"
                         changed(m, "4", s, new)
                     set_agent(m, g, "NONE")
             elif k == "agent_fail":
                 for g in members:
                     if not g or not live(members[g][0]) or skill_of(g) != e["family"]: continue
                     rows5 = g_rows(g, "5")
-                    if not rows5 or cur["5"][rows5[0]]["agent"] != e["aid"]: continue
-                    pick = good_agents(e["family"], g, exclude={e["aid"]})
-                    set_agent(m, g, pick[0] if pick else "NEW")
-                    r4 = cur["4"][g_rows(g, "4")[0]]
-                    stops.append({"src": g_rows(g, "4")[0], "to": r4["escalation"]})
+                    rows4 = g_rows(g, "4")
+                    if not rows5 or not rows4: continue
+                    if e["aid"] in (S["5"][rows5[0]]["agent"], cur["5"][rows5[0]]["agent"]):
+                        stops.append({"src": rows4[0], "to": escalation(g, cur["4"][rows4[0]])})
+                    if cur["5"][rows5[0]]["agent"] == e["aid"]:
+                        pick = good_agents(e["family"], g, exclude={e["aid"]})
+                        set_agent(m, g, pick[0] if pick else "NEW")
             elif k == "system":
                 for g in members:
                     if not g or sysof.get(g) != e["old"]: continue
@@ -369,26 +349,20 @@ def run_job8(company_dir, base, out_dir, arm="full"):
                 C["people"][e["person"]]["clearance"] = 0
                 touched |= {rid for rid, r in cur["6"].items() if (e["person"] in r["performers"] or e["person"] == r["reviewer"]) and C["reqs"][rid]["clearance_min"] > 0}
             elif k == "approver": st.change_approver(e["dept"], e["style"])
-        st.rows = cur["6"]
+        fresh = {e["person"]["id"] for e in evs if e["kind"] == "newcomer"}
+        depts = {e["dept"] for e in evs if e["kind"] == "approver" and e["style"]}
         for e in evs:
             if e["kind"] == "surge" and e["rid"] in cur["6"]:
                 C["reqs"][e["rid"]] = {**C["reqs"][e["rid"]], "n": e["n"]}; touched.add(e["rid"])
-        if newcomers: touched |= {rid for rid, r in cur["6"].items() if C["reqs"][rid]["kind"] == "live" and (r["escalate"] or len(r["performers"]) < C["reqs"][rid]["n"])}
-        fresh = {e["person"]["id"] for e in evs if e["kind"] == "newcomer"}
-        for e in evs:
-            if e["kind"] == "approver":
-                for rid, r in sorted(cur["6"].items()):
-                    if C["reqs"][rid]["dept"] == e["dept"] and C["reqs"][rid]["kind"] == "live" and rid not in touched:
-                        new = st.improve(rid, MARGIN["approver"])
-                        if new: changed(m, "6", rid, {"rid": rid, **{k: v for k, v in new.items() if k != "rid"}}); st.rows = cur["6"]
-        if fresh:
-            for rid, r in sorted(cur["6"].items()):
-                if C["reqs"][rid]["kind"] == "live" and rid not in touched:
-                    new = st.improve(rid, MARGIN["merger"], fresh)
-                    if new: changed(m, "6", rid, {"rid": rid, **{k: v for k, v in new.items() if k != "rid"}}); st.rows = cur["6"]
-        for rid in sorted(touched):
-            if C["reqs"][rid]["kind"] != "live": continue
-            changed(m, "6", rid, st.refill(rid))
+        st.staff["P"] = {pid: p for pid, p in C["people"].items() if pid not in st.gone}
+        for rid, row in sorted(cur["6"].items()):
+            req = C["reqs"][rid]
+            if req["kind"] != "live": continue
+            direct = rid in touched or req["dept"] in depts
+            if not direct and not fresh: continue
+            new = st.refill(row, fresh, req["dept"] in depts)
+            if direct or fresh.intersection(new["performers"] + [new["reviewer"]]):
+                changed(m, "6", rid, new)
         for j in "345":
             wr(f"{out}/m{m}/job{j}.jsonl", list(emitted[j].values()))
         wr(f"{out}/m{m}/job6.jsonl", list(emitted["6"].values()))
@@ -434,7 +408,7 @@ def score_set(data, arm, out):
         cdir = f"{data}/{c}"
         if not os.path.isdir(cdir): continue
         base = build_base(cdir) if os.path.exists(f"{cdir}/truth/map.json") else {j: rd(f"{cdir}/given/job{j}.jsonl", []) for j in "13456"}
-        run_job8(cdir, base, f"{out}/{c}", arm)
+        run_job8(cdir, base, f"{out}/{c}", arm, approved_upstream=True)
         if os.path.exists(f"{cdir}/truth/map.json"):
             T, mp = rd(f"{cdir}/truth/job8.json"), rd(f"{cdir}/truth/map.json")
             base_j = {j: base[j] for j in "3456"}
