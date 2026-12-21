@@ -30,8 +30,14 @@ Design: docs/plans/2026-12-21-reader-training-design.md (v2). Training on HF Job
 - 3B reader (a10g-large, 21 min): val_synonym 95.7%, val_phrasing 80.0%, val_company 92.4% = same as 1.5B. CHOSEN: 1.5B (cheaper).
 - First inference job failed (vLLM 0.11 vs transformers 5); pinned transformers 4.57.1; relaunched 6b291015b24e6835cb5d746d.
 
-## Now
-- Waiting on the 3B run (a10g) and the 1.5B inference (L4 queue). Then: error analysis on VAL labels, hidden run with the reader, arms, cost.json, run.json, WRITEUP. Next: team5/solve.py, a full pipeline (jobs 1-8 + planted, all arms) with the reader swapped in.
+- Final reader mukeshkbj/ctr2-reader-1.5b-final (all data, nothing held out, 0.34 L4 GPU h). Labels: dataset labels/final (copied to out/labels/final).
+- Untrained base labels: labels/untrained: 0 valid labels -> that arm falls back to the template parser.
+- reader.valid(): labels of the wrong shape fall back to the template parser (final reader: 1,278 invalid notes on dev+hidden, mostly "stuck|update|<n>", probably capacity notes in new phrasings).
+- Step repair (job1.repair_cache, run twice per company in solve): pairs steps without logs with orphan log labels. Train w/ held-out reader: J1 96.07 -> 98.04. Hidden distinct labels/process 21.5 -> 19.2 (dev 15.7).
+- DEV, final reader: full 77.01, on 70.83, off 69.29; untrained arm (template fallback) 77.08.
+- SUBMISSION (9da3a12, pushed to private repo github.com/mukeshkbj/cut-the-rework-round-a-team5): 15 arms x 18 hidden companies, validator 0 problems; stability 1.0; cost.json: 217k tokens in / 31k out / 9.6 s L4 reader + 1.7 s CPU per company.
+- Break it posted in #help 12:22 Mon (first row vs majority, D01 repro 99.87 vs 100).
 
-## Next
-2 alias tool; 3 HF bake-off 1.5B vs 3B + train; 4 plug reader in; 5 Job 8; 6 planted; 7 J7 search, arms, write-up.
+## Now
+- Targeted paraphrases (para2, capacity/leaving/refusal/waiver/noteonly/dep/legal/habit/rumour) running locally -> retrain v2 -> infer -> keep v2 only if hidden invalid labels drop and dev holds.
+- Then: README (rerun steps), post in #submissions (needs user OK; repo must be visible to judges: user decides public vs invite).
