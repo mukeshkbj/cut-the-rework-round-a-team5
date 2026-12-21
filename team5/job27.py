@@ -281,8 +281,50 @@ def sponsor_appetite(path, arm):
     return APPETITE_PRIOR
 
 
-def build_P(co, up):
-    """Estimated simulator inputs per live process. up = {'job3': {src: row}, 'job6': [rows]}."""
+def staffing_risk(staff, request, team):
+    """Can a near-tied performer cause an escalation on a certified request?"""
+    from team5 import job6
+    if request["evidence"] != "certified" or not team: return False
+    rid = request["rid"]
+    weights = job6.blend(job6.posterior(staff, request["dept"]))
+    pool = [p for p in job6.pool(staff, request) if p not in team]
+    for incumbent in team:
+        rest = [p for p in team if p != incumbent]
+        def merit(p):
+            return job6.dot(weights, job6.feats(staff, staff["P"][p], request, rest))
+        # One logit in the Job 6 pairwise fit still gives the alternate
+        # a substantial chance of selection. Test the resulting team.
+        cutoff = merit(incumbent) - 1.0
+        for alternate in pool:
+            if merit(alternate) < cutoff: continue
+            if (alternate, rid) in staff["waive"]: return True
+            if request["need_reviewer"] and not job6.reviewers(staff, request, rest + [alternate]):
+                return True
+    return False
+
+
+def uncertain_steps(co, keep, arm):
+    """Allow capacity for steps whose removal depends on conflicting or missing evidence."""
+    from team5.job345 import FORWARD
+    history = {r["src"]: r for r in hist_rows(co.path, 3)} if has_approver(arm) else {}
+    mixed, forwards = set(), set()
+    approved_drop = False
+    for g, sources in co.members.items():
+        rekeys = sum("rekey" in co.rows1[s]["tags"] for s in sources)
+        if rekeys:
+            # A minority of variants need retyping. The original step may survive.
+            if 2 * rekeys < len(sources) and not keep[g][0]: mixed.add(g)
+            continue
+        if not any(s in co.chk and read_step_key(co.chk[s]["name"]) in FORWARD for s in sources):
+            continue
+        if any(s in history and not history[s]["keep"] for s in sources):
+            approved_drop = True
+        if not keep[g][0]: forwards.add(g)
+    return mixed if approved_drop else mixed | forwards
+
+
+def build_P(co, up, *, delivery_arm=None):
+    """Build nominal inputs, or projected delivery constraints for a specified arm."""
     rows3 = {r["src"]: r for r in up.get("job3", [])}; live = [p["pid"] for p in co.procs if p["kind"] == "live"]
     keep = {}
     for g, ss in co.members.items():
@@ -290,8 +332,28 @@ def build_P(co, up):
         keep[g] = (maj([bool(r.get("keep")) for r in rs]) if rs else True, maj([r.get("mode") for r in rs]) if rs else "augment")
     time, runs = defaultdict(float), defaultdict(float)
     for x in co.logs: time[x["group"]] += x["runs"] * x["mins"] / 60; runs[x["group"]] += x["runs"]
-    reserved = reserved_groups(co)
+    reserved, unmatched, extra = set(), Counter(), set()
+    for r in co.rules:
+        if r["source"] != "regulation" or not read_rule_reserved(r["text"]): continue
+        group = co.locate_note(r["text"])
+        if group is not None:
+            reserved.add(group)
+        elif delivery_arm is not None:
+            # A reservation can identify a process even if the reader missed
+            # the exact step. Count that obligation only at process level.
+            unmatched[co.process_in(r["text"])] += 1
     esc = Counter(q["dept"] for q in co.reqs if q["kind"] == "live" for r in up.get("job6", []) if r["rid"] == q["rid"] and r.get("escalate"))
+    if delivery_arm is not None:
+        # Earlier jobs supplied by the organizer are already approved.
+        if 3 in co.C["score_jobs"]:
+            extra = uncertain_steps(co, keep, delivery_arm)
+        if 6 in co.C["score_jobs"]:
+            from team5 import job6
+            staff = job6.load(co.path, delivery_arm)
+            for row in up.get("job6", []):
+                r = staff["R"][row["rid"]]
+                if r["kind"] == "live" and not esc[r["dept"]] and staffing_risk(staff, r, row["performers"]):
+                    esc[r["dept"]] = 1
     deps = defaultdict(set)
     for n in co.notes:
         if n["kind"] == "memo":
@@ -301,9 +363,11 @@ def build_P(co, up):
     for pid in live:
         gs = [g for g in co.members if co.gpid[g] == pid and keep[g][0]]
         if not gs: continue
-        n = len(gs); effort = max(1, -(-n // 4)); e = esc[co.dept[pid]]
+        # Contingency work consumes capacity but earns no extra projected savings.
+        workload = gs + [g for g in extra if co.gpid[g] == pid]
+        n = len(workload); effort = (n + 3) // 4; e = esc[co.dept[pid]]
         P[pid] = {"value": sum(time[g] * MODE_W.get(keep[g][1], 0.3) for g in gs), "effort": effort, "deps": sorted(deps[pid] & set(live)),
-                  "regulated": sum(g in reserved for g in gs) * 5 >= n, "earliest": 1 + (0 if e == 0 else 1 if e <= 2 else 2),
+                  "regulated": (sum(g in reserved for g in workload) + unmatched[pid]) * 5 >= n, "earliest": 1 + (0 if e == 0 else 1 if e <= 2 else 2),
                   "volume": int(VOLUME_SCALE * sum(runs[g] for g in gs))}
     for pid, p in P.items(): p["deps"] = [d for d in p["deps"] if d in P and d != pid]
     return P
@@ -348,14 +412,38 @@ def search(P, cap, ap, seed=7, iters=6000):
     return bw
 
 
+def forecast_waves(nominal, delivery, cap, ap):
+    """Replay the intended waves under delivery constraints, then try to avoid projected slips."""
+    if not nominal: return {}, simulate({}, {}, cap, ap)
+    waves = search(nominal, cap, ap)
+    sim = simulate(delivery, {"waves": waves}, cap, ap)
+    if sim["slips"] or not pilot_choice(delivery, waves):
+        revised = search(delivery, cap, ap) if delivery != nominal else waves
+        if not pilot_choice(delivery, revised):
+            # A large process can crowd the only feasible pilot out of wave one.
+            # Move an eligible pilot first and repack the remaining priorities.
+            order = [p for ps in revised.values() for p in ps]
+            order.extend(sorted(set(delivery) - set(order)))
+            first = min(revised, key=int, default="1")
+            ready = [p for p in order if delivery[p]["earliest"] <= int(first)]
+            pilot = pilot_choice(delivery, {first: ready})
+            if pilot:
+                revised = decode(delivery, [pilot] + [p for p in order if p != pilot], cap, ap)
+        replay = simulate(delivery, {"waves": revised}, cap, ap)
+        if pilot_choice(delivery, revised) and replay["slips"] <= sim["slips"]:
+            waves, sim = revised, replay
+    return waves, sim
+
+
 def run_job7(company_dir, upstream, out_dir, arm="full"):
     g = lambda n: upstream.get(n) if n in upstream else upstream.get(str(n)) or []
     co = Co(company_dir, g(1)); up = {"job3": g(3), "job6": g(6)}
     P = build_P(co, up); cap = co.C["capacity_per_month"]; ap = sponsor_appetite(company_dir, arm)
-    waves = search(P, cap, ap); sim = simulate(P, {"waves": waves}, cap, ap)
+    delivery = build_P(co, up, delivery_arm=arm)
+    waves, sim = forecast_waves(P, delivery, cap, ap)
     K = {"support": co.C["support_staff"], "front": co.C["front_line"], "base_rework": co.C["current_rework_rate"],
          "total_volume": TOTAL_SCALE * total_runs(co)}
-    plan = {"pilot": pilot_choice(P, waves), "waves": waves, "forecast": outcome(sim, K)}
+    plan = {"pilot": pilot_choice(delivery, waves), "waves": waves, "forecast": outcome(sim, K)}
     wr(f"{out_dir}/job7.json", plan)
     return plan
 

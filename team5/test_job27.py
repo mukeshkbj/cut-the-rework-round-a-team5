@@ -1,5 +1,8 @@
-"""python -m team5.test_job27  (one small check: dependency reader and the four sponsor vectors)"""
+"""python -m team5.test_job27"""
 import glob, json
+from types import SimpleNamespace
+from unittest.mock import patch
+from team5 import job27, job6
 from team5.job27 import PROFILES, read_dependency
 
 names = [("fee billing (bulk)", "PR1"), ("pension transfer", "PR2")]
@@ -13,4 +16,77 @@ cases = {"Fee billing (bulk) depends on Pension transfer; change Pension transfe
 for text, want in cases.items(): assert read_dependency(text, names) == want, text
 seen = {tuple(w) for f in glob.glob("data/*/*/truth/job2.json") for w in json.load(open(f))["weights"].values()}
 assert seen <= set(PROFILES), seen - set(PROFILES)
-print("ok")
+
+
+def test_staffing_risk():
+    staff = {"P": {"a": (4,), "b": (3.5,), "c": (1,)}, "waive": {("c", "r")}}
+    request = {"evidence": "certified", "rid": "r", "dept": "d", "need_reviewer": True}
+    with (patch.object(job6, "pool", return_value=["a", "b", "c"]),
+          patch.object(job6, "posterior", return_value={}),
+          patch.object(job6, "blend", return_value=(1,)),
+          patch.object(job6, "feats", side_effect=lambda c, p, r, team: p),
+          patch.object(job6, "reviewers", return_value=["q"]) as reviewers):
+        assert not job27.staffing_risk(staff, request, ["a"])
+        reviewers.return_value = []
+        assert job27.staffing_risk(staff, request, ["a"])
+        request["need_reviewer"] = False
+        assert not job27.staffing_risk(staff, request, ["a"])
+        staff["waive"].add(("b", "r"))
+        assert job27.staffing_risk(staff, request, ["a"])
+
+
+def test_capacity_and_reservations():
+    # One contested removal takes four retained steps past a capacity boundary.
+    sources = {str(i): [str(i)] for i in range(4)}
+    sources["mixed"] = ["a", "b", "c"]
+    rows = {s: {"tags": ["rekey"] if s == "a" else []} for group in sources.values() for s in group}
+    co = SimpleNamespace(C={"score_jobs": [3, 7]}, procs=[{"pid": "p", "kind": "live"}],
+                         members=sources, rows1=rows, chk={}, dept={"p": "d"}, reqs=[], logs=[], notes=[],
+                         gpid={g: "p" for g in sources}, rules=[{"source": "regulation", "text": "rule"}],
+                         process_in=lambda text: "p", locate_note=lambda text: None)
+    up = {"job3": [{"src": s, "keep": s.isdigit(), "mode": "augment"} for s in rows]}
+    with patch.object(job27, "read_rule_reserved", return_value=True):
+        original = job27.build_P(co, up)["p"]
+        projected = job27.build_P(co, up, delivery_arm="off")["p"]
+        assert original["effort"] == 1 and projected["effort"] == 2
+        assert projected["regulated"] and projected["value"] == original["value"]
+        co.C["score_jobs"] = [7]
+        assert job27.build_P(co, up, delivery_arm="off")["p"]["effort"] == 1
+
+
+def test_handoff_history():
+    co = SimpleNamespace(path="example", members={"old": ["a"], "live": ["b"]},
+                         rows1={s: {"tags": []} for s in "ab"}, chk={s: {"name": "step"} for s in "ab"})
+    keep = {g: (False, "augment") for g in co.members}
+    with (patch.object(job27, "read_step_key", return_value=("notify", "report")),
+          patch.object(job27, "hist_rows", return_value=[{"src": "a", "keep": False}]) as history):
+        assert "live" in job27.uncertain_steps(co, keep, "off")
+        history.assert_not_called()
+        assert "live" not in job27.uncertain_steps(co, keep, "full")
+
+
+def test_forecast_replay():
+    step = {"effort": 1, "regulated": False, "deps": [], "earliest": 1, "value": 10, "volume": 10}
+    nominal = {"a": step, "b": step}
+    delayed = {"a": dict(step, earliest=2), "b": step}
+    # A hold propagates through the queue. Preserve the simulated slips when
+    # the proposed revision cannot supply an eligible pilot.
+    regulated = {p: dict(x, regulated=True) for p, x in delayed.items()}
+    with patch.object(job27, "search", side_effect=[{"1": ["a"], "2": ["b"]}, {"2": ["a"], "3": ["b"]}]):
+        _, sim = job27.forecast_waves(nominal, regulated, 1, 1)
+        assert sim["slips"] == 2 and sim["started"] == {"a": 2, "b": 3}
+    with patch.object(job27, "search", side_effect=[{"1": ["a"], "2": ["b"]}, {"1": ["b"], "2": ["a"]}]):
+        waves, sim = job27.forecast_waves(nominal, delayed, 1, 1)
+        assert waves["1"] == ["b"] and sim["slips"] == 0
+    crowded = {"a": dict(step, effort=5), "b": step}
+    with patch.object(job27, "search", return_value={"1": ["a"], "2": ["b"]}):
+        waves, sim = job27.forecast_waves(crowded, crowded, 2, 1)
+        assert job27.pilot_choice(crowded, waves) == "b" and sim["slips"] == 0
+
+
+if __name__ == "__main__":
+    test_staffing_risk()
+    test_capacity_and_reservations()
+    test_handoff_history()
+    test_forecast_replay()
+    print("ok")
