@@ -1,12 +1,18 @@
 """Gold labels for training text, from the training templates. Train/dev only: the reader learns to reproduce these."""
 import re
-from baselines.plain_code import parse
+from baselines.plain_code import ACTS, OBJS, V, parse
 
 NUM = r"(\d+(?:\.\d+)?)"
 
 
+_act, _obj = "|".join(map(re.escape, ACTS)), "|".join(map(re.escape, OBJS))
+STEP = re.compile(rf"\b(?:(?P<a1>{_act}) (?:(?:the|each|an?) )?(?P<o1>{_obj})|(?P<o2>{_obj}): (?P<a2>{_act}))\b", re.I)
+
+
 def step(text):
-    a, o = parse(text)
+    """The verb and thing that stand together; a process name in the text can hold other step words."""
+    m = STEP.search(text)
+    a, o = (V["act"][(m["a1"] or m["a2"]).lower()], V["obj"][(m["o1"] or m["o2"]).lower()]) if m else parse(text)
     return f"{a}|{o}" if a and o else "none"
 
 

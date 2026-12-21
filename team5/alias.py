@@ -130,10 +130,10 @@ def adapt(view):
 
 
 if __name__ == "__main__":
-    A, O = learn({"vet the invoice": ("verify", "invoice"), "vet the contract": ("verify", "contract"),
+    A, O = learn({"zorb the invoice": ("verify", "invoice"), "zorb the contract": ("verify", "contract"),
                   "log the invoice": ("record", "invoice"), "log each contract": ("record", "contract")})
-    assert A["vet"] == "verify" and O["invoice"] == "invoice" and "the" not in {**A, **O}, (A, O)
-    reader.CACHE[("STEP", "vet the payment")] = "assess|payment"
-    apply(A, O, ["vet the payment"])
-    assert reader.CACHE[("STEP", "vet the payment")] == "verify|payment"
+    assert A["zorb"] == "verify" and O["invoice"] == "invoice" and "the" not in {**A, **O}, (A, O)
+    reader.CACHE[("STEP", "zorb the payment")] = "assess|payment"
+    apply(A, O, ["zorb the payment"])
+    assert reader.CACHE[("STEP", "zorb the payment")] == "verify|payment"
     print("ok")
