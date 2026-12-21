@@ -26,6 +26,7 @@ Labels for training came from parsers we wrote for the training templates. We ch
 - Job 6 applies every gate and ranks with a pairwise model per staffing-approver kind, with features for skill headroom and years in the request's own department.
 - Job 7 searches plans with the kit's simulator under the sponsor's appetite, learned from past plan decisions.
 - Job 8 keeps state month by month and changes only what each event touches. Staffing changes reuse Job 6's gates and ranking, and stop calls survive agent changes.
+- The solver asks the approver (`questions.jsonl`) only where its own evidence leaves a row near a coin flip: a Job 4 row that three or more unsettled preferences would each change, or a Job 6 team the approver model gives under 0.3. An ask costs half a row, so it pays only when the row is wrong most of the time; asking about every Job 3 drop lost 2 to 3 points on train and dev, and we dropped it. Thresholds come from train; dev confirmed them.
 - Approver prediction answers each draft's question with the same code and approves only when the draft agrees.
 
 Each arm runs the same code on a filtered view of the company folder.
@@ -36,9 +37,9 @@ Each arm runs the same code on a filtered view of the company folder.
 |---|---|
 | Reader, held out (synonyms / companies / phrasings) | 96.1% / 92.1% / 79.8% |
 | Phrasing errors that were complaint vs check-in | 1,082 of 1,198 (the note kind is in the file, so no job uses that part) |
-| Dev chain, full arm, trained reader | 82.9 of 90 (plain code 47.0); train 84.2 |
-| Dev per job, full arm | J1 99.8, J2 84.8, J3 97.8, J4 94.7, J5 99.5, J6 84.7, J7 92.0, J8 84.3, approver prediction 98.2 |
-| Dev arms off / on / full | 72.4 / 75.5 / 82.9 |
+| Dev chain, full arm, trained reader | 82.8 of 90 (plain code 47.0); train 84.4 |
+| Dev per job, full arm | J1 99.8, J2 84.8, J3 97.8, J4 94.7, J5 99.5, J6 85.7, J7 89.6, J8 84.4, approver prediction 97.8 |
+| Dev arms off / on / full | 72.6 / 75.7 / 82.8 |
 | Cost per company | reader on an L4: 10.0 s, 217k tokens in, 31k out; Python: 1.1 s on CPU |
 | Training | 0.36 L4 GPU hours for the final model; 1.27 for all training runs |
 | Repeat runs | identical (greedy decoding) |
@@ -49,7 +50,7 @@ Dev uses the training wording, so dev scores overstate the hidden set. The held-
 
 ## Lessons
 
-- **Reviews by other models paid.** GPT-6.3 Astra, DeepSeek V4.1 and Claude Fable 5.2 reviewed the entry; fixes by GPT-6.3 Astra and Claude Sonnet 5.5 (Job 8 state, Job 1 role titles, Job 4 error rates, Job 6 ranking) raised dev from 77.0 to 82.9. Each fix was kept only if it held on train as well as dev.
+- **Reviews by other models paid.** GPT-6.3 Astra, DeepSeek V4.1 and Claude Fable 5.2 reviewed the entry; fixes by GPT-6.3 Astra and Claude Sonnet 5.5 (Job 8 state, Job 1 role titles, Job 4 error rates, Job 6 ranking, approver questions) raised dev from 77.0 to 82.8. Each fix was kept only if it held on train as well as dev.
 - **Measure on held-out wording, not dev.** Dev shares the training phrasings, so the template parser reads dev perfectly. Holding out a third of synonyms, a third of note phrasings and two companies showed where the reader fails.
 - **Most "errors" did not matter.** Nine in ten phrasing errors confused a complaint with a check-in, and the note kind is already a field.
 - **A 3B model was no better than 1.5B** (95.7 / 92.4 / 80.0), so we kept the smaller one.

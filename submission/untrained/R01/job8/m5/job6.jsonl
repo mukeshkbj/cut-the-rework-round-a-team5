@@ -1,3 +1,4 @@
 {"rid": "RQ25", "performers": ["P0191", "P0431"], "reviewer": null, "escalate": false, "consult": false, "upskill": [{"person": "P0191", "skill": "exception_handling", "weeks": 8}]}
 {"rid": "RQ28", "performers": ["P0233", "P0295", "P0328"], "reviewer": null, "escalate": false, "consult": false, "upskill": [{"person": "P0328", "skill": "communication", "weeks": 8}]}
+{"rid": "RQ36", "performers": ["P0240", "P0499"], "reviewer": "P0368", "escalate": false, "consult": false, "upskill": [{"person": "P0499", "skill": "exception_handling", "weeks": 8}]}
 {"rid": "RQ41", "performers": ["P0409", "P0494"], "reviewer": "P0519", "escalate": false, "consult": false, "upskill": [{"person": "P0409", "skill": "scheduling", "weeks": 8}]}
