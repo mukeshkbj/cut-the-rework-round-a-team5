@@ -22,8 +22,13 @@ Design: docs/plans/2026-12-21-reader-training-design.md (v2). Training on HF Job
 - Inference job (L4, vLLM, all 36 companies + VAL sets): 6b290bfdb24e6835cb5d6d93 -> dataset labels/q1.5b/.
 - team5/solve.py (arm views via symlinks; one code path per module) and team5/planted.py (answers review items on a review->live view) written, untested until job345 lands.
 
+- Jobs 3-5 (Sonnet agent, 7805e7b): dev J3 98.4, J4 92.1, J5 100.0 (approved upstream). Learns 7 per-company preferences from approver history.
+- Chain wiring fixed (a3f96f0): Job 3 before Job 2, string keys, Job 1 groups scoped by process.
+- DEV CHAIN, regex reader (dev wording = train): full 77.24/90 (J1 98.0, J2 86.2, J3 97.7, J4 86.1, J5 98.4, J6 77.1, J7 89.7, J8 68.9, planted 85.4); on 70.9; off 69.4; card_off 77.2; curve n0-n12 71.0-71.4. Plain code 46.98.
+- team5/infer.py: local vLLM reader run for the organisers' L4 rerun.
+
 ## Now
-- Waiting on job345 agent, the 3B run and inference. Next: team5/solve.py, a full pipeline (jobs 1-8 + planted, all arms) with the reader swapped in.
+- Waiting on the 3B run (a10g) and the 1.5B inference (L4 queue). Then: error analysis on VAL labels, hidden run with the reader, arms, cost.json, run.json, WRITEUP. Next: team5/solve.py, a full pipeline (jobs 1-8 + planted, all arms) with the reader swapped in.
 
 ## Next
 2 alias tool; 3 HF bake-off 1.5B vs 3B + train; 4 plug reader in; 5 Job 8; 6 planted; 7 J7 search, arms, write-up.
