@@ -11,7 +11,7 @@
 {"src": "PR22-E1-09", "agent": "NEW", "reads": ["client_record"], "capsule": ["CX075", "CX136"]}
 {"src": "PR23-E1-03", "agent": "A13", "reads": ["risk"], "capsule": ["CX013", "CX162"]}
 {"src": "PR23-E4-01", "agent": "A09", "reads": ["client_identity"], "capsule": ["CX097", "CX162"]}
-{"src": "PR24-E1-01", "agent": "A09", "reads": ["financial"], "capsule": ["CX049"]}
+{"src": "PR24-E1-01", "agent": "A09", "reads": ["financial"], "capsule": ["CX049", "CX115"]}
 {"src": "PR25-E1-14", "agent": "A12", "reads": ["operational"], "capsule": ["CX001", "CX075"]}
 {"src": "PR28-E1-01", "agent": "A12", "reads": ["operational"], "capsule": ["CX001", "CX058"]}
 {"src": "PR32-E4-06", "agent": "A12", "reads": ["operational"], "capsule": ["CX001", "CX027"]}

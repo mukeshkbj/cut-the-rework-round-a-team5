@@ -156,7 +156,7 @@
 {"did": "DR156", "verdict": "send_back", "corrected": "D1-R5"}
 {"did": "DR157", "verdict": "send_back", "corrected": "NEW"}
 {"did": "DR158", "verdict": "approve", "corrected": null}
-{"did": "DR159", "verdict": "send_back", "corrected": "D4-R3"}
+{"did": "DR159", "verdict": "approve", "corrected": null}
 {"did": "DR160", "verdict": "approve", "corrected": null}
 {"did": "DR161", "verdict": "send_back", "corrected": "augment"}
 {"did": "DR162", "verdict": "send_back", "corrected": "certified"}

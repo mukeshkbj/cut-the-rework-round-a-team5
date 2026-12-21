@@ -3,7 +3,7 @@
 {"did": "DR003", "verdict": "approve", "corrected": null}
 {"did": "DR004", "verdict": "send_back", "corrected": "skill"}
 {"did": "DR005", "verdict": "send_back", "corrected": "skill"}
-{"did": "DR006", "verdict": "send_back", "corrected": "better_fit"}
+{"did": "DR006", "verdict": "approve", "corrected": null}
 {"did": "DR007", "verdict": "send_back", "corrected": true}
 {"did": "DR008", "verdict": "approve", "corrected": null}
 {"did": "DR009", "verdict": "approve", "corrected": null}

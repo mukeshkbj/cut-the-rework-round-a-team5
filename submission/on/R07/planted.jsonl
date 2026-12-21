@@ -2,7 +2,7 @@
 {"did": "DR002", "verdict": "send_back", "corrected": "skill"}
 {"did": "DR003", "verdict": "send_back", "corrected": "skill"}
 {"did": "DR004", "verdict": "send_back", "corrected": "better_fit"}
-{"did": "DR005", "verdict": "send_back", "corrected": "better_fit"}
+{"did": "DR005", "verdict": "send_back", "corrected": "leaving"}
 {"did": "DR006", "verdict": "approve", "corrected": null}
 {"did": "DR007", "verdict": "approve", "corrected": null}
 {"did": "DR008", "verdict": "send_back", "corrected": false}
@@ -98,8 +98,8 @@
 {"did": "DR098", "verdict": "approve", "corrected": null}
 {"did": "DR099", "verdict": "send_back", "corrected": "A07"}
 {"did": "DR100", "verdict": "send_back", "corrected": "augment"}
-{"did": "DR101", "verdict": "send_back", "corrected": "D3-R3"}
-{"did": "DR102", "verdict": "send_back", "corrected": "A08"}
+{"did": "DR101", "verdict": "approve", "corrected": null}
+{"did": "DR102", "verdict": "send_back", "corrected": "A03"}
 {"did": "DR103", "verdict": "send_back", "corrected": "automate"}
 {"did": "DR104", "verdict": "send_back", "corrected": "D3-R5"}
 {"did": "DR105", "verdict": "approve", "corrected": null}

@@ -3,14 +3,14 @@
  "base_model": "Qwen/Qwen2.5-1.5B-Instruct (Apache 2.0)",
  "method": "both",
  "models": "one",
- "trained": "LoRA (r=16, alpha=32, all linear layers, 1 epoch, lr 1e-4), merged: mukeshkbj/ctr2-reader-1.5b-final. The model is a reader: it turns each step name, log label, note, rule, instruction and context item into a short closed-set label. Trained on labels derived from the 14 training companies' text templates (checked against their truth files; the 4 practice companies were used only for scoring); 1,792 paraphrases of training rows from a local Qwen2.5-7B-Instruct added. No hidden company text was used for training, labels or any rule. Every pattern in the template parser matches training or practice text.",
+ "trained": "LoRA (r=16, alpha=32, all linear layers, 1 epoch, lr 1e-4), merged: mukeshkbj/ctr2-reader-1.5b-v2. The model is a reader: it turns each step name, log label, note, rule, instruction and context item into a short closed-set label. Trained on labels derived from the 14 training companies' text templates (checked against their truth files; the 4 practice companies were used only for scoring); 2,695 paraphrases of training rows from a local Qwen2.5-7B-Instruct added. No hidden company text was used for training, labels or any rule. Every pattern in the template parser matches training or practice text.",
  "scaffold": "Plain Python (stdlib) does every job from the reader's labels: the written rules, preferences learned per company from context/approver/ (sponsor weight profile, staffing approver kind, review rights, strictness), the kit's simulator for the plan, and a month-by-month state machine for Job 8.",
  "tools": "None called by the model. The model only reads; the Python scaffold calls ctr2/simulate.py for Job 7 plan search.",
  "inference": "vLLM 0.11.0 on one NVIDIA L4, bf16, greedy, max 16 output tokens, each distinct text read once per company.",
  "arms": "Each arm runs the same code on a filtered view of the company folder (off: no context/; on: context/human only; curve/nN: first N corrections rows and no approved_job files; card_off: no company_card.md). untrained: the same pipeline with labels from the base model before LoRA.",
  "how_to_run": [
-  "python -m team5.infer --model mukeshkbj/ctr2-reader-1.5b-final --sets data/round_a --out out/labels/final",
+  "python -m team5.infer --model mukeshkbj/ctr2-reader-1.5b-v2 --sets data/round_a --out out/labels/v2",
   "python -m team5.infer --model Qwen/Qwen2.5-1.5B-Instruct --sets data/round_a --out out/labels/untrained",
-  "python -m team5.submit --set data/round_a --labels out/labels/final --untrained out/labels/untrained --out submission"
+  "python -m team5.submit --set data/round_a --labels out/labels/v2 --untrained out/labels/untrained --out submission"
  ]
 }

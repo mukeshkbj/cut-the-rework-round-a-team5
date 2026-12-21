@@ -244,7 +244,7 @@
 {"src": "PR09-E1-03", "process": "PR09", "group": "PR09|send|invoice", "owner": "D5-R3", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
 {"src": "PR09-E1-04", "process": "PR09", "group": "PR09|record|consent", "owner": "D5-R3", "reviewer": null, "system": "S3", "tags": []}
 {"src": "PR09-E1-05", "process": "PR09", "group": "PR09-E1-05", "owner": "D8-R2", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
-{"src": "PR09-E1-06", "process": "PR09", "group": "PR09|update|payment", "owner": "G-COMP", "reviewer": null, "system": "S4", "tags": ["handoff"]}
+{"src": "PR09-E1-06", "process": "PR09", "group": "PR09|update|payment", "owner": "D8-R2", "reviewer": null, "system": "S4", "tags": []}
 {"src": "PR09-E1-07", "process": "PR09", "group": "PR09|calculate|risk", "owner": "D5-R3", "reviewer": null, "system": "S3", "tags": ["handoff"]}
 {"src": "PR09-E1-08", "process": "PR09", "group": "PR09-E1-08", "owner": "D5-R3", "reviewer": null, "system": "PAPER", "tags": []}
 {"src": "PR09-E1-09", "process": "PR09", "group": "PR09|reconcile|valuation", "owner": "D5-R2", "reviewer": null, "system": "PAPER", "tags": []}
@@ -427,7 +427,7 @@
 {"src": "PR14-E2-07", "process": "PR14", "group": "PR14-E2-07", "owner": "D8-R3", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
 {"src": "PR14-E2-09", "process": "PR14", "group": "PR14-E2-09", "owner": "D1-R1", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
 {"src": "PR14-E3-02", "process": "PR14", "group": "PR14|resolve|sample", "owner": "D7-R2", "reviewer": null, "system": "S3", "tags": []}
-{"src": "PR14-E3-03", "process": "PR14", "group": "PR14|calculate|valuation", "owner": "G-COMP", "reviewer": null, "system": "S3", "tags": ["handoff"]}
+{"src": "PR14-E3-03", "process": "PR14", "group": "PR14|calculate|valuation", "owner": "D8-R2", "reviewer": null, "system": "S3", "tags": ["handoff"]}
 {"src": "PR14-E3-04", "process": "PR14", "group": "PR14-E3-04", "owner": "D1-R1", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
 {"src": "PR14-E3-06", "process": "PR14", "group": "PR14-E3-06", "owner": "D1-R2", "reviewer": null, "system": "PAPER", "tags": []}
 {"src": "PR14-E3-07", "process": "PR14", "group": "PR14-E3-07", "owner": "D8-R2", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
@@ -848,7 +848,7 @@
 {"src": "PR21-E3-07", "process": "PR21", "group": "PR21-E3-07", "owner": "D8-R1", "reviewer": null, "system": "PAPER", "tags": []}
 {"src": "PR21-E3-08", "process": "PR21", "group": "PR21-E3-08", "owner": "D8-R1", "reviewer": null, "system": "PAPER", "tags": []}
 {"src": "PR21-E3-10", "process": "PR21", "group": "PR21-E3-10", "owner": "D8-R2", "reviewer": null, "system": "PAPER", "tags": []}
-{"src": "PR21-E3-11", "process": "PR21", "group": "PR21|resolve|appointment", "owner": "G-COMP", "reviewer": null, "system": "S4", "tags": ["handoff"]}
+{"src": "PR21-E3-11", "process": "PR21", "group": "PR21|resolve|appointment", "owner": "D8-R2", "reviewer": null, "system": "S4", "tags": []}
 {"src": "PR21-E3-12", "process": "PR21", "group": "PR21|archive|appointment", "owner": "D1-R1", "reviewer": null, "system": "S2", "tags": ["handoff"]}
 {"src": "PR21-E3-13", "process": "PR21", "group": "PR21-E3-13", "owner": "D8-R3", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
 {"src": "PR21-E4-01", "process": "PR21", "group": "PR21-E4-01", "owner": "D8-R1", "reviewer": null, "system": "PAPER", "tags": []}
@@ -913,7 +913,7 @@
 {"src": "PR23-E4-01", "process": "PR23", "group": "PR23|resolve|identity", "owner": "D3-R3", "reviewer": null, "system": "S1", "tags": []}
 {"src": "PR23-E4-04", "process": "PR23", "group": "PR23|update|risk", "owner": "D3-R2", "reviewer": "D3-R5", "system": "S4", "tags": ["approval"]}
 {"src": "PR23-E4-05", "process": "PR23", "group": "PR23-E4-05", "owner": "D3-R2", "reviewer": null, "system": "PAPER", "tags": []}
-{"src": "PR24-E1-01", "process": "PR24", "group": "PR24|resolve|payment", "owner": "G-COMP", "reviewer": null, "system": "S1", "tags": []}
+{"src": "PR24-E1-01", "process": "PR24", "group": "PR24|resolve|payment", "owner": "D8-R2", "reviewer": null, "system": "S1", "tags": []}
 {"src": "PR24-E1-02", "process": "PR24", "group": "PR24-E1-02", "owner": "D3-R1", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
 {"src": "PR24-E1-03", "process": "PR24", "group": "PR24-E1-03", "owner": "D1-R1", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
 {"src": "PR24-E1-04", "process": "PR24", "group": "PR24-E1-04", "owner": "D1-R1", "reviewer": null, "system": "PAPER", "tags": []}
@@ -930,7 +930,7 @@
 {"src": "PR24-E3-02", "process": "PR24", "group": "PR24|approve|eligibility", "owner": "D1-R1", "reviewer": "D1-R2", "system": "PAPER", "tags": ["approval"]}
 {"src": "PR24-E3-03", "process": "PR24", "group": "PR24|record|stock", "owner": "D1-R1", "reviewer": null, "system": "S2", "tags": []}
 {"src": "PR24-E3-05", "process": "PR24", "group": "PR24-E3-05", "owner": "D1-R1", "reviewer": null, "system": "PAPER", "tags": []}
-{"src": "PR24-E3-06", "process": "PR24", "group": "PR24|resolve|payment", "owner": "G-COMP", "reviewer": null, "system": "S1", "tags": ["handoff"]}
+{"src": "PR24-E3-06", "process": "PR24", "group": "PR24|resolve|payment", "owner": "D8-R2", "reviewer": null, "system": "S1", "tags": ["handoff"]}
 {"src": "PR24-E3-07", "process": "PR24", "group": "PR24-E3-07", "owner": "D1-R1", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
 {"src": "PR24-E3-08", "process": "PR24", "group": "PR24-E3-08", "owner": "D6-R3", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
 {"src": "PR24-E4-01", "process": "PR24", "group": "PR24-E4-01", "owner": "D1-R3", "reviewer": null, "system": "PAPER", "tags": []}
@@ -1096,7 +1096,7 @@
 {"src": "PR28-E4-10", "process": "PR28", "group": "PR28-E4-10", "owner": "D4-R1", "reviewer": null, "system": "PAPER", "tags": []}
 {"src": "PR28-E4-11", "process": "PR28", "group": "PR28|assess|invoice", "owner": "D4-R2", "reviewer": null, "system": "S1", "tags": []}
 {"src": "PR29-E1-01", "process": "PR29", "group": "PR29-E1-01", "owner": "D8-R2", "reviewer": null, "system": "PAPER", "tags": []}
-{"src": "PR29-E1-02", "process": "PR29", "group": "PR29|approve|valuation", "owner": "G-COMP", "reviewer": "D8-R3", "system": "S4", "tags": ["approval", "handoff"]}
+{"src": "PR29-E1-02", "process": "PR29", "group": "PR29|approve|valuation", "owner": "D8-R2", "reviewer": "D8-R3", "system": "S4", "tags": ["approval"]}
 {"src": "PR29-E1-03", "process": "PR29", "group": "PR29|reconcile|fee", "owner": "D1-R2", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
 {"src": "PR29-E1-04", "process": "PR29", "group": "PR29-E1-04", "owner": "D8-R2", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
 {"src": "PR29-E1-05", "process": "PR29", "group": "PR29-E1-05", "owner": "D1-R2", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
@@ -1114,8 +1114,8 @@
 {"src": "PR29-E2-09", "process": "PR29", "group": "PR29-E2-09", "owner": "D6-R1", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
 {"src": "PR29-E2-11", "process": "PR29", "group": "PR29-E2-11", "owner": "D2-R1", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
 {"src": "PR29-E2-12", "process": "PR29", "group": "PR29-E2-12", "owner": "D8-R1", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
-{"src": "PR29-E2-13", "process": "PR29", "group": "PR29|collect|exception", "owner": "G-COMP", "reviewer": "D8-R3", "system": "S4", "tags": ["approval", "handoff"]}
-{"src": "PR29-E2-14", "process": "PR29", "group": "PR29-E2-14", "owner": "D8-R2", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
+{"src": "PR29-E2-13", "process": "PR29", "group": "PR29|collect|exception", "owner": "D8-R2", "reviewer": "D8-R3", "system": "S4", "tags": ["approval"]}
+{"src": "PR29-E2-14", "process": "PR29", "group": "PR29-E2-14", "owner": "D8-R2", "reviewer": null, "system": "PAPER", "tags": []}
 {"src": "PR29-E3-01", "process": "PR29", "group": "PR29-E3-01", "owner": "D8-R1", "reviewer": null, "system": "PAPER", "tags": []}
 {"src": "PR29-E3-03", "process": "PR29", "group": "PR29-E3-03", "owner": "D2-R3", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
 {"src": "PR29-E3-04", "process": "PR29", "group": "PR29-E3-04", "owner": "D1-R3", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
@@ -1135,13 +1135,13 @@
 {"src": "PR29-E4-04", "process": "PR29", "group": "PR29-E4-04", "owner": "D8-R1", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
 {"src": "PR29-E4-05", "process": "PR29", "group": "PR29-E4-05", "owner": "D8-R2", "reviewer": null, "system": "PAPER", "tags": []}
 {"src": "PR29-E4-06", "process": "PR29", "group": "PR29-E4-06", "owner": "D1-R2", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
-{"src": "PR29-E4-08", "process": "PR29", "group": "PR29|verify|sample", "owner": "G-COMP", "reviewer": "D8-R5", "system": "PAPER", "tags": ["approval", "handoff"]}
+{"src": "PR29-E4-08", "process": "PR29", "group": "PR29|verify|sample", "owner": "D8-R2", "reviewer": "D8-R5", "system": "PAPER", "tags": ["approval", "handoff"]}
 {"src": "PR29-E4-09", "process": "PR29", "group": "PR29-E4-09", "owner": "D6-R1", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
 {"src": "PR29-E4-10", "process": "PR29", "group": "PR29-E4-10", "owner": "D8-R1", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
 {"src": "PR29-E4-11", "process": "PR29", "group": "PR29|reconcile|complaint", "owner": "D8-R1", "reviewer": null, "system": "S4", "tags": []}
 {"src": "PR29-E4-12", "process": "PR29", "group": "PR29-E4-12", "owner": "D8-R1", "reviewer": null, "system": "PAPER", "tags": []}
-{"src": "PR29-E4-13", "process": "PR29", "group": "PR29|collect|exception", "owner": "G-COMP", "reviewer": "D8-R3", "system": "S4", "tags": ["approval", "handoff"]}
-{"src": "PR29-E4-15", "process": "PR29", "group": "PR29|archive|valuation", "owner": "D8-R1", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
+{"src": "PR29-E4-13", "process": "PR29", "group": "PR29|collect|exception", "owner": "D8-R2", "reviewer": "D8-R3", "system": "S4", "tags": ["approval"]}
+{"src": "PR29-E4-15", "process": "PR29", "group": "PR29|archive|valuation", "owner": "D8-R1", "reviewer": null, "system": "PAPER", "tags": []}
 {"src": "PR29-E4-16", "process": "PR29", "group": "PR29-E4-16", "owner": "D8-R1", "reviewer": null, "system": "PAPER", "tags": []}
 {"src": "PR30-E1-01", "process": "PR30", "group": "PR30-E1-01", "owner": "D2-R2", "reviewer": null, "system": "PAPER", "tags": []}
 {"src": "PR30-E1-02", "process": "PR30", "group": "PR30-E1-02", "owner": "D4-R1", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
@@ -1591,8 +1591,8 @@
 {"src": "PR42-E1-08", "process": "PR42", "group": "PR42-E1-08", "owner": "D8-R2", "reviewer": null, "system": "PAPER", "tags": []}
 {"src": "PR42-E1-09", "process": "PR42", "group": "PR42-E1-09", "owner": "D8-R1", "reviewer": null, "system": "PAPER", "tags": []}
 {"src": "PR42-E1-10", "process": "PR42", "group": "PR42-E1-10", "owner": "D3-R3", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
-{"src": "PR42-E1-13", "process": "PR42", "group": "PR42|escalate|stock", "owner": "G-COMP", "reviewer": null, "system": "S4", "tags": ["handoff"]}
-{"src": "PR42-E1-14", "process": "PR42", "group": "PR42-E1-14", "owner": "D8-R2", "reviewer": null, "system": "PAPER", "tags": ["handoff"]}
+{"src": "PR42-E1-13", "process": "PR42", "group": "PR42|escalate|stock", "owner": "D8-R2", "reviewer": null, "system": "S4", "tags": ["handoff"]}
+{"src": "PR42-E1-14", "process": "PR42", "group": "PR42-E1-14", "owner": "D8-R2", "reviewer": null, "system": "PAPER", "tags": []}
 {"src": "PR42-E1-15", "process": "PR42", "group": "PR42-E1-15", "owner": "D8-R2", "reviewer": null, "system": "PAPER", "tags": []}
 {"src": "PR42-E1-16", "process": "PR42", "group": "PR42|match|stock", "owner": "D3-R3", "reviewer": null, "system": "S3", "tags": ["handoff"]}
 {"src": "PR42-E1-17", "process": "PR42", "group": "PR42|archive|handover", "owner": "D8-R1", "reviewer": null, "system": "S3", "tags": ["handoff"]}

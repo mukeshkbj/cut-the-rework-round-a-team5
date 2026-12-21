@@ -52,7 +52,7 @@
 {"src": "PR31-E3-07", "performer": "D1-R4", "reviewer": "NONE", "escalation": "D1-R5", "autonomy": 1, "triggers": ["clearance_required"], "limit": 0, "skill": null, "level": 2, "evidence": "any"}
 {"src": "PR32-E1-02", "performer": "D1-R4", "reviewer": "NONE", "escalation": "D1-R5", "autonomy": 1, "triggers": ["clearance_required"], "limit": 0, "skill": null, "level": 2, "evidence": "any"}
 {"src": "PR32-E1-03", "performer": "D1-R4", "reviewer": "NONE", "escalation": "D1-R5", "autonomy": 1, "triggers": ["clearance_required"], "limit": 0, "skill": null, "level": 2, "evidence": "any"}
-{"src": "PR32-E1-04", "performer": "G-COMP", "reviewer": "D1-R4", "escalation": "NONE", "autonomy": 1, "triggers": [], "limit": 24, "skill": "approval", "level": 2, "evidence": "any"}
+{"src": "PR32-E1-04", "performer": "D1-R2", "reviewer": "D1-R4", "escalation": "D1-R5", "autonomy": 1, "triggers": ["clearance_required"], "limit": 24, "skill": "approval", "level": 2, "evidence": "any"}
 {"src": "PR32-E2-01", "performer": "D1-R4", "reviewer": "NONE", "escalation": "D1-R5", "autonomy": 1, "triggers": ["clearance_required"], "limit": 0, "skill": null, "level": 2, "evidence": "any"}
 {"src": "PR32-E2-02", "performer": "D1-R4", "reviewer": "NONE", "escalation": "D1-R5", "autonomy": 1, "triggers": ["clearance_required"], "limit": 0, "skill": null, "level": 3, "evidence": "certified"}
 {"src": "PR32-E2-05", "performer": "D1-R4", "reviewer": "NONE", "escalation": "D1-R5", "autonomy": 1, "triggers": ["clearance_required"], "limit": 0, "skill": null, "level": 2, "evidence": "any"}

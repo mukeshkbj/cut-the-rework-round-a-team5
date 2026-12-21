@@ -22,10 +22,10 @@
 {"did": "DR022", "verdict": "send_back", "corrected": "D1-R2"}
 {"did": "DR023", "verdict": "approve", "corrected": null}
 {"did": "DR024", "verdict": "send_back", "corrected": "D1-R2"}
-{"did": "DR025", "verdict": "send_back", "corrected": "G-COMP"}
+{"did": "DR025", "verdict": "send_back", "corrected": "D1-R2"}
 {"did": "DR026", "verdict": "send_back", "corrected": "D3-R2"}
 {"did": "DR027", "verdict": "approve", "corrected": null}
-{"did": "DR028", "verdict": "send_back", "corrected": "G-COMP"}
+{"did": "DR028", "verdict": "send_back", "corrected": "D1-R2"}
 {"did": "DR029", "verdict": "approve", "corrected": null}
 {"did": "DR030", "verdict": "send_back", "corrected": "D2-R2"}
 {"did": "DR031", "verdict": "approve", "corrected": null}

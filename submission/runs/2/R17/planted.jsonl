@@ -59,7 +59,7 @@
 {"did": "DR059", "verdict": "approve", "corrected": null}
 {"did": "DR060", "verdict": "send_back", "corrected": true}
 {"did": "DR061", "verdict": "send_back", "corrected": true}
-{"did": "DR062", "verdict": "approve", "corrected": null}
+{"did": "DR062", "verdict": "send_back", "corrected": true}
 {"did": "DR063", "verdict": "send_back", "corrected": false}
 {"did": "DR064", "verdict": "send_back", "corrected": false}
 {"did": "DR065", "verdict": "send_back", "corrected": true}
