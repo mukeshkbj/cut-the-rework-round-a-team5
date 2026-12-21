@@ -16,19 +16,19 @@ import argparse, datetime as dt, json, math, os, random, re, statistics
 from team5 import reader
 
 KINDS = ("wfm", "pm", "hr", "tech")
-FEATURES = ("lvl", "ev", "cap", "free", "yrs", "ydept", "track", "pref", "task", "team", "dev_pref", "dev_fam", "ready", "grade", "clr", "certm")
+FEATURES = ("lvl", "ev", "cap", "free", "yrs", "ydept", "track", "pref", "task", "team", "dev_pref", "dev_fam", "ready", "grade", "clr", "certm", "head", "indept")
 # Fit on data/train live requests by `--fit`: one weight per feature, pairwise logistic on "chosen beats not chosen".
 WEIGHTS = {
-    "wfm": (5.7, 4.5, 2.6, -0.2, -0.5, 8.2, 1.2, 4.3, 7.1, 2.9, 1.8, 2.2, -1.0, -1.5, -0.1, -1.3),
-    "pm": (5.8, 4.0, 0.8, 0.8, -0.4, 6.6, 1.0, 4.0, 9.9, 2.4, 0.2, 1.6, -0.4, 0.1, -0.0, 0.2),
-    "hr": (6.5, 3.7, 1.6, 0.7, -0.6, 7.4, 0.7, 4.6, 7.5, 2.6, 1.9, 4.9, 1.3, -1.0, -0.8, -1.0),
-    "tech": (8.1, 6.9, 1.8, 0.3, -1.1, 6.6, 3.3, 3.1, 6.4, 4.2, 1.2, 1.6, 0.0, 1.3, -0.1, -0.3),
+    "wfm": (3.4, 5.2, 2.3, -0.1, 2.6, 3.8, 1.8, 4.7, 7.3, 3.1, 1.6, 2.4, -0.7, -1.5, -0.3, -1.2, 6.6, 2.8),
+    "pm": (3.3, 4.5, 1.5, 1.0, 0.4, 4.4, 1.6, 4.4, 11.3, 2.4, 0.5, 1.7, -0.5, -0.1, -0.3, 0.4, 4.7, 1.4),
+    "hr": (3.9, 4.4, 2.2, 1.5, 1.2, 4.0, 1.2, 4.9, 8.1, 3.0, 2.3, 6.2, 0.9, -0.3, -1.0, -0.7, 5.9, 2.3),
+    "tech": (5.8, 7.9, 2.4, 0.7, 0.4, 3.5, 3.3, 4.0, 7.4, 4.2, 1.4, 2.0, -0.3, 0.9, 0.2, -0.3, 5.8, 2.2),
 }
-# Pooled reviewer model. Same first 16 features as performers, then six reviewer features.
+# Pooled reviewer model. Same features as performers, then six reviewer features.
 REVIEW_WEIGHTS = (
-    2.75176, 5.451389, 2.714432, 0.490382, -0.615595, 0.526155, 2.67702, 4.819968,
-    8.176332, 5.273631, 2.413797, 3.28813, -0.177684, 0.0485, -1.152713, 0.188753,
-    1.651056, 2.579947, -1.199612, 3.735547, 0.457934, 3.944183,
+    2.771042, 5.48798, 2.737982, 0.510131, -0.597592, 0.554771, 2.696668, 4.855983,
+    8.240543, 5.308897, 2.428103, 3.306213, -0.172881, 0.033408, -1.144035, 0.226798,
+    0.0, 1.410246, 1.662625, 1.410246, -1.33048, 3.682668, 0.465109, 3.967751,
 )
 EV = {"self": 0, "observed": 1, "certified": 2}
 NEED = {"any": 0, "observed": 1, "certified": 2}
@@ -136,7 +136,7 @@ def gate_failures(company, person_id, rid, role="performer"):
 # ---------------------------------------------------------------- ranking
 
 def feats(C, p, r, team):
-    """Skills, availability, experience, track record, then the Maya components: evidence, task fit, team fit, true capacity, development fit."""
+    """Skills, availability, experience, track record, then the Maya components: evidence, task fit, team fit, true capacity, development fit. Headroom and own-department experience are steps, not slopes."""
     sk = p["skills"][r["family"]]; h = C["hum"].get(p["id"]); ws = h["work_style"] if h else None; cap = C["hours"].get(p["id"], p["free_hours"])
     tf = C["fit"]["task_fit"][ws][r["family"]] if ws else 0.0
     mates = [C["hum"][q]["work_style"] for q in team if q in C["hum"]]
@@ -147,7 +147,7 @@ def feats(C, p, r, team):
     return (min(sk["level"] - r["level"], 3) / 3, EV[sk["evidence"]] / 2, min(cap / r["hours"], 3) / 3, p["free_hours"] / 40, sum(p["years_in_dept"].values()) / 15,
             p["years_in_dept"].get(r["dept"], 0) / 15, p["track_record"], p["skills"].get(r["preferred_skill"], {}).get("level", 0) / 5, tf, tm,
             float(goal == r["preferred_skill"]), float(goal == r["family"]), p["readiness"] / 3, p["grade"] / 6, p["clearance"] / 3,
-            min(max((d - end).days if d else 0, 0), 365) / 365)
+            min(max((d - end).days if d else 0, 0), 365) / 365, float(sk["level"] > r["level"]), float(p["years_in_dept"].get(r["dept"], 0) > 0))
 
 
 def dot(w, f): return sum(a * b for a, b in zip(w, f))
@@ -294,11 +294,11 @@ def fit(sets=("data/train",), epochs=12, lr=0.5, cap=40000):
                 for q in team:
                     rest = [x for x in team if x != q]; f0 = feats(C, C["P"][q], r, rest)
                     pairs[kind[r["dept"]]] += [[a - b for a, b in zip(f0, feats(C, C["P"][u], r, rest))] for u in pl if u not in team]
-    out = {}
+    out, rng = {}, random.Random(0)
     for k, P in pairs.items():
-        random.Random(0).shuffle(P); P = P[:cap]; w = [0.0] * len(FEATURES); step = lr
+        rng.shuffle(P); P = P[:cap]; w = [0.0] * len(FEATURES); step = lr
         for _ in range(epochs):
-            random.shuffle(P)
+            rng.shuffle(P)
             for d in P:
                 g = 1 / (1 + math.exp(max(-30, min(30, dot(w, d)))))
                 w = [wi + step * (g * di - 1e-4 * wi) for wi, di in zip(w, d)]
