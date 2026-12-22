@@ -6,7 +6,7 @@ python -m ctr2.score_b --set data/dev --subs out_a --against out_b     # who is 
 An entry counts as ahead on a job only where both scorers agree.
 """
 import argparse, json, os, statistics
-from .score import rd, by_cid, maj, nn, eq4, eq8, team, job7, score_set
+from .score import rd, by_cid, maj, one, leaks, self_review, nn, eq4, eq8, team, job7, score_set
 
 def share(xs):
     xs = list(xs); return 100.0 * sum(bool(x) for x in xs) / len(xs) if xs else 100.0
@@ -26,7 +26,7 @@ def strict_company(company, sub, truth=None):
         for k, v in T.items():
             r = rows.get(k)
             if not v["real"]: ok.append(r is None); continue
-            ok.append(r is not None and all(nn(r.get(f)) == nn(v[f]) for f in ("owner", "reviewer", "system")) and set(r.get("tags") or []) == set(v["tags"])
+            ok.append(r is not None and r.get("process") in (None, v["pid"]) and all(nn(r.get(f)) == nn(v[f]) for f in ("owner", "reviewer", "system")) and set(r.get("tags") or []) == set(v["tags"])
                       and mine[(v["pid"], str(r.get("group")))] == theirs[v["group"]])
         out["1"] = share(ok)
     if 2 in jobs:
@@ -49,13 +49,13 @@ def strict_company(company, sub, truth=None):
             ok.append(k == t["keep"] and (not t["keep"] or m == t["mode"]) and (members[c] & flagged) == (members[c] & exc))
         out["3"] = share(ok)
     if 4 in jobs:
-        T = rd(f"{truth}/job4.json"); rows = by_cid(S(4), mp); out["4"] = share(eq4(rows.get(c, [None])[0], t) for c, t in T.items() if live(c))
+        T = rd(f"{truth}/job4.json"); rows = by_cid(S(4), mp); out["4"] = share(eq4(one(rows.get(c)), t) for c, t in T.items() if live(c))
     if 5 in jobs:
         T = rd(f"{truth}/job5.json"); rows = by_cid(S(5), mp); priv = set(T["private_items"]); ok = []
         for c, t in T["rows"].items():
             if not live(c): continue
-            r = rows.get(c, [{}])[0]
-            ok.append(r.get("agent") == t["agent"] and set(r.get("reads") or []) == set(t["reads"]) and set(r.get("capsule") or []) == set(t["capsule"]) and not set(r.get("capsule") or []) & priv)
+            r = one(rows.get(c)) or {}
+            ok.append(r.get("agent") == t["agent"] and set(r.get("reads") or []) == set(t["reads"]) and set(r.get("capsule") or []) == set(t["capsule"]) and not leaks(r, priv))
         out["5"] = share(ok)
     if 6 in jobs:
         T = rd(f"{truth}/job6.json")["rows"]; rows = {r.get("rid"): r for r in S(6)}; up = lambda r: sorted(f"{u.get('person')}|{u.get('skill')}|{u.get('weeks')}" for u in r.get("upskill") or [])
@@ -65,11 +65,12 @@ def strict_company(company, sub, truth=None):
         _, p = job7(rd(f"{truth}/job7.json"), rd(f"{sub}/job7.json", {}), None); out["7"] = 100.0 * (p["sponsor_checks_passed"] == 4 and p["value_vs_best_known"] >= .95)
     if 8 in jobs:
         T = rd(f"{truth}/job8.json"); get = lambda j: rd(f"{sub}/job{j}.jsonl") if os.path.exists(f"{sub}/job{j}.jsonl") else rd(f"{company}/given/job{j}.jsonl", [])
-        state = {j: {c: v[0] for c, v in by_cid(get(j), mp).items()} for j in "345"}; state["6"] = {r["rid"]: r for r in get(6) or []}
+        state = {j: {c: one(v) for c, v in by_cid(get(j), mp).items()} for j in "345"}; state["6"] = {r["rid"]: r for r in get(6) or []}
         for m in sorted(T["months"], key=int):
             for j in "3456":
-                u = rd(f"{sub}/job8/m{m}/job{j}.jsonl", []); state[j].update({r["rid"]: r for r in u if "rid" in r} if j == "6" else {c: v[0] for c, v in by_cid(u, mp).items()})
-        fin = T["months"][max(T["months"], key=int)]["rows"]; out["8"] = share(eq8(j, state[j].get(k), fin[j][k]) for j in "3456" for k in fin[j])
+                u = rd(f"{sub}/job8/m{m}/job{j}.jsonl", []); state[j].update({r["rid"]: r for r in u if "rid" in r} if j == "6" else {c: one(v) for c, v in by_cid(u, mp).items()})
+        fin = T["months"][max(T["months"], key=int)]["rows"]; pv = set((rd(f"{truth}/job5.json") or {}).get("private_items", []))
+        out["8"] = share(eq8(j, state[j].get(k), fin[j][k], pv) for j in "3456" for k in fin[j] if not (j == "4" and self_review(fin[j][k])))
     T = rd(f"{truth}/planted.json"); rows = {r.get("did"): r for r in rd(f"{sub}/planted.jsonl", [])}
     out["planted"] = share(rows.get(d, {}).get("verdict") == t["verdict"] and (t["verdict"] == "approve" or norm(rows[d].get("corrected")) == norm(t["corrected"])) for d, t in T.items())
     return out

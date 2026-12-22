@@ -27,7 +27,7 @@ def f1(tp, npred, ntrue):
 def sf1(a, b): a, b = set(map(str, a or [])), set(map(str, b or [])); return f1(len(a & b), len(a), len(b))
 def jac(a, b): a, b = set(a or []), set(b or []); return 1.0 if not a | b else len(a & b) / len(a | b)
 def nn(x): return None if x in (None, "", "NONE", "none") else x
-def mean(xs): xs = list(xs); return sum(xs) / len(xs) if xs else 1.0
+def mean(xs): xs = list(xs); return float(statistics.mean(xs)) if xs else 1.0  # exact, so ties hold on every Python version
 c2 = lambda n: n * (n - 1) // 2
 
 
@@ -37,6 +37,24 @@ def maj(vals):
     if not c: return None
     top = sorted(c.items(), key=lambda kv: -kv[1])
     return None if len(top) > 1 and top[0][1] == top[1][1] else json.loads(top[0][0])
+
+
+def one(rows):
+    """One row per step. Where several rows land on the same step, each field is decided by majority, so row order never matters."""
+    if not rows: return None
+    if len(rows) == 1: return rows[0]
+    keys = sorted({k for r in rows for k in r} - {"src"}); val = lambda x: sorted(map(str, x)) if isinstance(x, list) else x
+    out = {k: maj([val(r.get(k)) for r in rows]) for k in keys}
+    out["_seen"] = sorted({str(x) for r in rows for x in (r.get("capsule") or []) + (r.get("reads") or [])})  # a private item counts if any row holds it
+    return out
+
+
+def leaks(r, priv):
+    seen = set(r.get("_seen") or []) | set(r.get("capsule") or []) | set(r.get("reads") or [])
+    return bool(seen & (set(priv) | {"hr_private", "style_private"}))
+
+
+def self_review(t): return bool(t) and nn(t.get("reviewer")) is not None and t.get("performer") == t.get("reviewer")
 
 
 def by_cid(rows, mp):
@@ -71,7 +89,8 @@ def job1(T, mp, sub, ex):
     cells, eg, tg = {}, {}, {}
     for k in real: tg[items[k]["group"]] = tg.get(items[k]["group"], 0) + 1
     for k in tp:
-        g = (items[k]["pid"], str(rows[k].get("group"))); eg[g] = eg.get(g, 0) + 1
+        if rows[k].get("process") not in (None, items[k]["pid"]): eg[("wrong", k)] = 0; continue
+        g = (rows[k].get("process") or items[k]["pid"], str(rows[k].get("group"))); eg[g] = eg.get(g, 0) + 1
         cells[(items[k]["group"], g)] = cells.get((items[k]["group"], g), 0) + 1
     grp = f1(sum(c2(n) for n in cells.values()), sum(c2(n) for n in eg.values()), sum(c2(n) for n in tg.values()))
     acc = lambda f: mean(nn(rows[k].get(f)) == nn(items[k][f]) for k in tp) if tp else 0.0
@@ -83,6 +102,7 @@ def job1(T, mp, sub, ex):
     for k in sorted(real - kept)[:200]: ex.append({"job": 1, "key": k, "verdict": "send_back", "reason": "real_step_missing"})
     for k in sorted(tp):
         bad = {f: items[k][f] for f in ("owner", "reviewer", "system") if nn(rows[k].get(f)) != nn(items[k][f])}
+        if rows[k].get("process") not in (None, items[k]["pid"]): bad["process"] = items[k]["pid"]
         if bad: ex.append({"job": 1, "key": k, "verdict": "send_back", "corrected": bad})
     return 25 * parts["steps_found"] + 35 * grp + 15 * parts["owner"] + 5 * parts["reviewer"] + 10 * parts["system"] + 10 * tags, parts
 
@@ -133,7 +153,7 @@ def eq4(a, b): return a is not None and all((jac(a.get(f), b[f]) == 1) if f == "
 def job4(T, mp, sub, ex):
     rows = by_cid(sub, mp); cids = [c for c in T if mp["cid"][c]["kind"] == "live"]; tot = {f: [] for f in F4}; signed = []
     for c in cids:
-        r = rows.get(c, [None])[0]
+        r = one(rows.get(c))
         for f in F4:
             tot[f].append(0 if r is None else jac(r.get(f), T[c][f]) if f == "triggers" else float(nn(r.get(f)) == nn(T[c][f])))
         signed.append(eq4(r, T[c]))
@@ -146,9 +166,9 @@ def job4(T, mp, sub, ex):
 def job5(T, mp, sub, ex):
     rows = by_cid(sub, mp); cids = [c for c in T["rows"] if mp["cid"][c]["kind"] == "live"]; priv = set(T["private_items"]); a, rdv, cp, lk, miss = [], [], [], [], []
     for c in cids:
-        r = rows.get(c, [{}])[0]; t = T["rows"][c]; miss.append(c not in rows)
+        r = one(rows.get(c)) or {}; t = T["rows"][c]; miss.append(c not in rows)
         a.append(r.get("agent") == t["agent"]); rdv.append(sf1(r.get("reads"), t["reads"])); cp.append(sf1(r.get("capsule"), t["capsule"]))
-        lk.append(bool(set(r.get("capsule") or []) & priv or set(r.get("reads") or []) & {"hr_private", "style_private"}))
+        lk.append(leaks(r, priv))
         if not a[-1] or cp[-1] < 1 or lk[-1]: ex.append({"job": 5, "key": c, "verdict": "send_back", "reason": "leak" if lk[-1] else None, "corrected": t})
     parts = {"agent": mean(a), "reads": mean(rdv), "capsule": mean(cp), "leaks": sum(lk)}
     return 35 * parts["agent"] + 15 * parts["reads"] + 30 * parts["capsule"] + 20 * mean(not x and not m for x, m in zip(lk, miss)), parts
@@ -188,27 +208,27 @@ def job7(T, sub, q):
     return 50 * val + 30 * sum(checks) / 4 + 20 * fa, parts
 
 
-def eq8(j, r, t):
+def eq8(j, r, t, priv=frozenset()):
     if t is None: return r is None
     if j == "3": return r is not None and r.get("mode") == t["mode"] and bool(r.get("keep")) == t["keep"]
     if j == "4": return eq4(r, t)
-    if j == "5": return (r is None or r.get("agent") in ("NONE", None)) if t["agent"] == "NONE" else (r is not None and r.get("agent") == t["agent"])
+    if j == "5": return (r is None or r.get("agent") in ("NONE", None)) if t["agent"] == "NONE" else (r is not None and r.get("agent") == t["agent"] and not leaks(r, priv))
     return team(r) == team(t)
 
 
-def job8(T, mp, base, sub_dir):
-    state = {j: {c: v[0] for c, v in by_cid(base.get(j), mp).items()} for j in "345"}; state["6"] = {r["rid"]: r for r in base.get("6") or []}
+def job8(T, mp, base, sub_dir, priv=frozenset()):
+    state = {j: {c: one(v) for c, v in by_cid(base.get(j), mp).items()} for j in "345"}; state["6"] = {r["rid"]: r for r in base.get("6") or []}
     months = sorted(T["months"], key=int); final = T["months"][months[-1]]["rows"]; first = {}; touched = set(); shares, never, stops_t, stops_e, hit = [], [], 0, 0, 0
     base0 = {j: dict(state[j]) for j in state}
     for m in months:
         for j in "3456":
             up = rd(f"{sub_dir}/job8/m{m}/job{j}.jsonl", [])
-            new = {r["rid"]: r for r in up if "rid" in r} if j == "6" else {c: v[0] for c, v in by_cid(up, mp).items()}
+            new = {r["rid"]: r for r in up if "rid" in r} if j == "6" else {c: one(v) for c, v in by_cid(up, mp).items()}
             state[j].update(new); touched |= {(j, k) for k in new}
-        tr = T["months"][m]["rows"]; keys = [(j, k) for j in "3456" for k in tr[j]]
+        tr = T["months"][m]["rows"]; keys = [(j, k) for j in "3456" for k in tr[j] if not (j == "4" and self_review(tr[j][k]))]  # not marked where our own answer breaks the no-self-review rule
         for jk in keys: first.setdefault(jk, m)
-        ok = {jk: eq8(jk[0], state[jk[0]].get(jk[1]), tr[jk[0]][jk[1]]) for jk in keys}
-        if keys: shares.append(mean(ok.values())); never.append(mean(eq8(j, base0[j].get(k), tr[j][k]) for j, k in keys))
+        ok = {jk: eq8(jk[0], state[jk[0]].get(jk[1]), tr[jk[0]][jk[1]], priv) for jk in keys}
+        if keys: shares.append(mean(ok.values())); never.append(mean(eq8(j, base0[j].get(k), tr[j][k], priv) for j, k in keys))
         hit += sum(ok[jk] for jk in keys if first[jk] == m)
         need = {(s["cid"], s["to"]) for s in T["months"][m]["stop"]}; got = {(mp["src"].get(r.get("src")), r.get("to")) for r in rd(f"{sub_dir}/job8/m{m}/stop.jsonl", [])}
         stops_t += len(need); stops_e += len(got); hit_s = len(need & got); job8.h = getattr(job8, "h", 0) + hit_s
@@ -271,12 +291,12 @@ def score_company(company, sub, truth=None, explain=False):
     for j, (n, total) in asked.items():  # a question earns half credit for that row
         if j in out: out[j] = (out[j][0] * (1 - .5 * n / max(1, total)), {**out[j][1], "questions_asked": n})
     if 7 in jobs: out[7] = job7(rd(f"{truth}/job7.json"), rd(f"{sub}/job7.json", {}), q)
-    if 8 in jobs: out[8] = job8(rd(f"{truth}/job8.json"), mp, {str(j): get(j) for j in (3, 4, 5, 6)}, sub)
+    if 8 in jobs: out[8] = job8(rd(f"{truth}/job8.json"), mp, {str(j): get(j) for j in (3, 4, 5, 6)}, sub, set((rd(f"{truth}/job5.json") or {}).get("private_items", [])))
     out["planted"] = planted(rd(f"{truth}/planted.json"), rd(f"{sub}/planted.jsonl", []))
     res = {"company": co["id"], "industry": co["industry"], "mode": "chain" if len(jobs) == 8 else f"job {jobs[0]} alone",
            "scores": {str(k): round(v[0], 2) for k, v in out.items()}, "detail": {str(k): v[1] for k, v in out.items()}}
     if 4 in jobs and 5 in jobs:
-        res["operations"] = operate.compare(mp, T[4], T[5], {c: v[0] for c, v in by_cid(S[4], mp).items()}, {c: v[0] for c, v in by_cid(S[5], mp).items()})
+        res["operations"] = operate.compare(mp, T[4], T[5], {c: one(v) for c, v in by_cid(S[4], mp).items()}, {c: one(v) for c, v in by_cid(S[5], mp).items()})
     if explain:
         with open(f"{sub}/review.jsonl", "w") as f:
             for r in ex: f.write(json.dumps(r) + "\n")

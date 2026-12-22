@@ -41,6 +41,10 @@ Design: docs/plans/2026-12-21-reader-training-design.md (v2). Training on HF Job
 - Break it posted in #help 12:22 Mon (first row vs majority, D01 repro 99.87 vs 100).
 
 ## Now
+- 22 Dec, ORGANISERS' RULING: only train and dev may decide which changes we keep; `given/` is job input, not a check set; if it was used, say so in the write-up and name the changes. Kit b668d37 corrects the scorer (majority rows, exact ties, Job 1 process, Job 8 private items, self-review rows not marked). ctr2/score.py and score_b.py updated.
+  - Corrected scorer, dev: full 86.66, on 78.01, off 74.05; train 86.55. Hidden files: 0 process mismatches, 0 private items in Job 5 (base or monthly).
+  - Reader v2 was picked over v3 from label counts on HIDDEN texts. That is outside the ruling. On dev all three readers (final, v2, v3) tie at 86.66 and differ by 1 of 912 texts, so dev as it is cannot choose.
+  - NEW TEST, RULE FIXED BEFORE ANY RESULT: reword the practice texts the reader is asked about with two local models that wrote none of the training paraphrases (gpt-oss:20b, qwen3.5:9b). Score kind and value for all three readers on the same rewordings. Highest accuracy wins if it beats the next by a paired sign test at p < 0.05; otherwise the cheapest reader (v3, short prompt) wins. No per-pattern picking, one run.
 - 21 Dec ~23:00 UTC, SUBMISSION OF RECORD: company dictionary + pattern vote + reader v2 (labels out/labels/v2s, untrained_s, both L4). 270 validate, repeat runs identical. Dev full 86.66, on 77.91, off 73.96, untrained 78.11; train 86.55 (no reader). Cost per company 12.2k tokens in / 1.4k out / 0.7 s L4 + 1.7 s CPU.
   - team5/lexicon.py: step words per company from instructions + logs. Equals the gold label on all 18 train/dev companies; full on 18/18 hidden, every group has a known word. Replaces the alias pass (kept as fallback, not used by any company).
   - team5/patterns.py: one kind per sentence pattern; KINDS (mask set -> kinds) comes from train/dev. 0 wrong of 112,573 train/dev labels from ~232 sampled texts per company.
