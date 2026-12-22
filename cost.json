@@ -1,142 +1,143 @@
 {
  "training_gpu_hours": {
   "total": 1.51,
-  "note": "Sum of LoRA training time: 1.5B bake-off 791 s (L4), 3B bake-off 1,254 s (A10G, not used), first 1.5B reader 1,238 s (L4, replaced), final v2 1.5B 1,287 s (L4), v3 1.5B 882 s (L4, not used). About 2.1 GPU hours including model loading and evaluation.",
-  "final_model_only": 0.36
+  "note": "Sum of LoRA training time: 1.5B bake-off 791 s (L4), 3B bake-off 1,254 s (A10G, not used), first 1.5B reader 1,238 s (L4, replaced), v2 1.5B 1,287 s (L4, replaced), final v3 1.5B 882 s (L4). About 2.1 GPU hours including model loading and evaluation.",
+  "final_model_only": 0.24
  },
- "data_prep": "Paraphrases from a local Qwen2.5-7B-Instruct (Ollama, Apple M4 Pro): about 2 hours in two runs. The new-word test set (not used for training) came from local gpt-oss:20b and qwen3.5:9b, about 35 minutes.",
+ "data_prep": "Paraphrases from a local Qwen2.5-7B-Instruct (Ollama, Apple M4 Pro): about 2 hours in two runs. The new-word test set (not used for training) came from local gpt-oss:20b and qwen3.5:9b, about 35 minutes, and the 286 reworded practice texts that compare the readers from the same two models, about 6 minutes.",
  "gpu": "NVIDIA L4 (HF Jobs l4x1), vLLM 0.11.0, bf16, greedy",
  "model": "Qwen2.5-1.5B-Instruct + LoRA (merged)",
  "per_company": {
   "R01": {
    "texts": 280,
-   "secs": 1.9,
-   "tokens_in": 12248,
-   "tokens_out": 1401,
-   "python_secs": 2.94
+   "secs": 0.48,
+   "tokens_in": 6833,
+   "tokens_out": 1397,
+   "python_secs": 3.06
   },
   "R02": {
    "texts": 281,
-   "secs": 0.7,
-   "tokens_in": 12131,
-   "tokens_out": 1395,
-   "python_secs": 2.41
+   "secs": 0.48,
+   "tokens_in": 6729,
+   "tokens_out": 1397,
+   "python_secs": 2.45
   },
   "R03": {
    "texts": 286,
-   "secs": 0.7,
-   "tokens_in": 12546,
-   "tokens_out": 1402,
-   "python_secs": 3.31
+   "secs": 0.49,
+   "tokens_in": 7025,
+   "tokens_out": 1394,
+   "python_secs": 3.42
   },
   "R04": {
    "texts": 271,
-   "secs": 0.6,
-   "tokens_in": 11551,
-   "tokens_out": 1351,
-   "python_secs": 2.7
+   "secs": 0.46,
+   "tokens_in": 6342,
+   "tokens_out": 1353,
+   "python_secs": 2.8
   },
   "R05": {
    "texts": 289,
-   "secs": 0.7,
-   "tokens_in": 12543,
-   "tokens_out": 1433,
-   "python_secs": 2.73
+   "secs": 0.49,
+   "tokens_in": 6970,
+   "tokens_out": 1430,
+   "python_secs": 2.78
   },
   "R06": {
    "texts": 271,
-   "secs": 0.6,
-   "tokens_in": 11799,
-   "tokens_out": 1366,
-   "python_secs": 1.83
+   "secs": 0.46,
+   "tokens_in": 6560,
+   "tokens_out": 1365,
+   "python_secs": 1.87
   },
   "R07": {
    "texts": 289,
-   "secs": 0.7,
-   "tokens_in": 12641,
-   "tokens_out": 1443,
-   "python_secs": 1.29
+   "secs": 0.49,
+   "tokens_in": 7074,
+   "tokens_out": 1441,
+   "python_secs": 1.33
   },
   "R08": {
    "texts": 276,
-   "secs": 0.7,
-   "tokens_in": 11926,
-   "tokens_out": 1404,
+   "secs": 0.47,
+   "tokens_in": 6578,
+   "tokens_out": 1403,
    "python_secs": 1.1
   },
   "R09": {
    "texts": 285,
-   "secs": 0.6,
-   "tokens_in": 12308,
-   "tokens_out": 1422,
-   "python_secs": 0.9
+   "secs": 0.49,
+   "tokens_in": 6806,
+   "tokens_out": 1409,
+   "python_secs": 0.92
   },
   "R10": {
    "texts": 277,
-   "secs": 0.7,
-   "tokens_in": 11875,
-   "tokens_out": 1378,
-   "python_secs": 0.75
+   "secs": 0.47,
+   "tokens_in": 6542,
+   "tokens_out": 1372,
+   "python_secs": 0.74
   },
   "R11": {
    "texts": 282,
-   "secs": 0.6,
-   "tokens_in": 12285,
-   "tokens_out": 1393,
+   "secs": 0.48,
+   "tokens_in": 6846,
+   "tokens_out": 1396,
    "python_secs": 1.1
   },
   "R12": {
    "texts": 272,
-   "secs": 0.6,
-   "tokens_in": 11900,
-   "tokens_out": 1363,
-   "python_secs": 0.95
+   "secs": 0.46,
+   "tokens_in": 6624,
+   "tokens_out": 1359,
+   "python_secs": 0.97
   },
   "R13": {
    "texts": 281,
-   "secs": 0.7,
-   "tokens_in": 12171,
-   "tokens_out": 1409,
-   "python_secs": 1.44
+   "secs": 0.48,
+   "tokens_in": 6740,
+   "tokens_out": 1405,
+   "python_secs": 1.48
   },
   "R14": {
    "texts": 285,
-   "secs": 0.7,
-   "tokens_in": 12528,
-   "tokens_out": 1431,
-   "python_secs": 1.91
+   "secs": 0.49,
+   "tokens_in": 7025,
+   "tokens_out": 1419,
+   "python_secs": 1.92
   },
   "R15": {
    "texts": 272,
-   "secs": 0.6,
-   "tokens_in": 11749,
-   "tokens_out": 1372,
-   "python_secs": 1.69
+   "secs": 0.46,
+   "tokens_in": 6498,
+   "tokens_out": 1373,
+   "python_secs": 1.38
   },
   "R16": {
    "texts": 281,
-   "secs": 0.7,
-   "tokens_in": 12163,
-   "tokens_out": 1401,
-   "python_secs": 1.18
+   "secs": 0.48,
+   "tokens_in": 6743,
+   "tokens_out": 1398,
+   "python_secs": 1.21
   },
   "R17": {
    "texts": 282,
-   "secs": 0.7,
-   "tokens_in": 12291,
-   "tokens_out": 1395,
+   "secs": 0.48,
+   "tokens_in": 6842,
+   "tokens_out": 1396,
    "python_secs": 0.89
   },
   "R18": {
    "texts": 278,
-   "secs": 0.6,
-   "tokens_in": 12094,
-   "tokens_out": 1397,
-   "python_secs": 1.1
+   "secs": 0.47,
+   "tokens_in": 6722,
+   "tokens_out": 1395,
+   "python_secs": 1.11
   }
  },
- "mean_tokens_in": 12153,
- "mean_tokens_out": 1398,
- "mean_reader_secs_on_l4": 0.7,
- "mean_python_secs_cpu": 1.68
+ "mean_tokens_in": 6750,
+ "mean_tokens_out": 1395,
+ "mean_reader_secs_on_l4": 0.5,
+ "mean_python_secs_cpu": 1.7,
+ "reader_secs_note": "Estimated: texts per company times 1.7 ms, the rate of this reader's L4 run over 4,707 texts per company. Token counts are exact, from the model's tokenizer. The submitted labels were made on an Apple M4 Pro with the submitted prompt and grammar. The earlier L4 run gives the same label for 4,934 of the 5,038 texts; 78 of the other 104 are rule labels that the older grammar allowed."
 }

@@ -85,7 +85,7 @@
 {"did": "DR085", "verdict": "approve", "corrected": null}
 {"did": "DR086", "verdict": "approve", "corrected": null}
 {"did": "DR087", "verdict": "approve", "corrected": null}
-{"did": "DR088", "verdict": "send_back", "corrected": "humanize"}
+{"did": "DR088", "verdict": "approve", "corrected": null}
 {"did": "DR089", "verdict": "send_back", "corrected": "D4-R5"}
 {"did": "DR090", "verdict": "send_back", "corrected": "automate"}
 {"did": "DR091", "verdict": "send_back", "corrected": "D4-R5"}

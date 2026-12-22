@@ -14,4 +14,5 @@
 {"src": "PR37-E1-08", "agent": "NONE", "reads": [], "capsule": []}
 {"src": "PR37-E1-15", "agent": "A08", "reads": ["client_record"], "capsule": ["CX021", "CX130"]}
 {"src": "PR39-E1-01", "agent": "NEW", "reads": ["operational"], "capsule": ["CX089", "CX096"]}
+{"src": "PR09-E2-06", "agent": "A05", "reads": ["operational"], "capsule": ["CX036", "CX096", "CX122"]}
 {"src": "PR14-E1-10", "agent": "A16", "reads": ["operational"], "capsule": ["CX063", "CX096", "CX100"]}
