@@ -1,2 +1,2 @@
-{"src": "PR27-E1-06", "agent": "A05", "reads": ["operational"], "capsule": ["CX030", "CX058", "CX096", "CX113"]}
+{"src": "PR27-E1-06", "agent": "A05", "reads": ["operational"], "capsule": ["CX058", "CX096", "CX113", "CX115"]}
 {"src": "PR31-E1-12", "agent": "A06", "reads": ["client_record"], "capsule": ["CX025", "CX058", "CX060"]}

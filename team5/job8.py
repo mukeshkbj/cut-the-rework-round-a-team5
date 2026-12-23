@@ -366,7 +366,8 @@ def run_job8(company_dir, base, out_dir, arm="full", *, approved_upstream=None):
 
 def fold_capsule(C, cur, changed, m, s, old_rev, new_rev, skill):
     """A reviewer changed: swap the capsule item written for the old reviewer's title for one written for the new reviewer's."""
-    items = {i["cid"]: i for i in C["items"] + C["pres"]}; ot, nt = C["title"].get(old_rev), C["title"].get(new_rev)
+    sendbacks = [i for i in C["items"] if reader.context(i["text"]) == "sendback"]
+    items = {i["cid"]: i for i in sendbacks + C["pres"]}; ot, nt = C["title"].get(old_rev), C["title"].get(new_rev)
     if not ot or not nt: return
     row = cur["5"][s]
     if row["agent"] == "NONE": return

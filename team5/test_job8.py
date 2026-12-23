@@ -23,6 +23,22 @@ def test_surge_and_approver():
     assert read_event(approver, co)["style"] == "hr"
 
 
+def test_reviewer_swap_never_adds_a_private_item():
+    items = [{"cid": "CX1", "domain": "operational", "text": "Raw working-style scores for Finance Officer staff, including Ali: W2, S7."},
+             {"cid": "CX2", "domain": "operational", "text": "Summary is returned by the Records Officer when figures are missing."},
+             {"cid": "CX3", "domain": "operational", "text": "Summary is returned by the Finance Officer when figures are missing."}]
+    company = {"items": items, "pres": [], "title": {"R1": "Records Officer", "R2": "Finance Officer"}}
+    row = {"src": "S1", "agent": "A1", "reads": [], "capsule": ["CX2"]}
+
+    def swap(company):
+        out = []
+        job8.fold_capsule(company, {"5": {"S1": row}}, lambda m, j, s, r: out.append(r["capsule"]), 1, "S1", "R1", "R2", "data_entry")
+        return out
+
+    assert swap(company) == [["CX3"]]
+    assert swap({**company, "items": items[:2]}) == []
+
+
 def test_approved_team_survives_reviewer_departure():
     request = {"dept": "D", "rid": "RQ1", "kind": "live", "n": 1, "need_reviewer": True}
     company = {"dir": "", "reqs": {"RQ1": request}, "human": {}}
@@ -138,6 +154,7 @@ def test_monthly_control_and_failure():
 if __name__ == "__main__":
     test_rumour_and_leave()
     test_surge_and_approver()
+    test_reviewer_swap_never_adds_a_private_item()
     test_approved_team_survives_reviewer_departure()
     test_style_inference_and_order()
     test_rank_saturation()

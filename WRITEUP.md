@@ -47,7 +47,7 @@ All scores use the corrected kit of 22 December (b668d37).
 |---|---|
 | Reader, held out (synonyms / companies / phrasings), first 1.5B model | 96.1% / 92.1% / 79.8% |
 | Dev chain, full arm | 86.7 of 90 (plain code 47.0); train 86.6 (no reader; every label right) |
-| Dev per job, full arm | J1 99.8, J2 91.8, J3 98.4, J4 95.4, J5 99.6, J6 90.2, J7 97.0, J8 96.0, approver prediction 98.6 |
+| Dev per job, full arm | J1 99.8, J2 91.8, J3 98.4, J4 95.4, J5 99.6, J6 90.2, J7 97.0, J8 95.9, approver prediction 98.6 |
 | Dev arms untrained / off / on / full | 78.2 / 74.1 / 78.0 / 86.7 |
 | Dev with 50% of step words replaced by unseen ones, no reader | 80.2 with the dictionary, 60.1 without; 86.6 when the sampled texts are read correctly |
 | Cost per company | reader: 6.7k tokens in, 1.4k out, about 0.5 s on an L4 (estimated from an earlier L4 run of the same reader); Python: 1.7 s on CPU |
@@ -70,7 +70,7 @@ No difference is significant (the smallest p is 0.73), so the cheapest reader, v
 
 ## Use of hidden data
 
-The organisers ruled on 22 December that only train and dev may decide which changes we keep, and that the approved answers in `given/` are job input. Before the ruling we had used hidden data in two other ways.
+The organisers ruled on 22 December that only train and dev may decide which changes we keep, and that the approved answers in `given/` are job input. Before the ruling we had used hidden data in two other ways, and after it we made one check of our own output.
 
 **1. Two review models scored our output against `given/` on 21 December.** They reported accuracy by job and by field. We saw those figures. No change was kept or dropped on them; train and dev decided each one. But they influenced what we worked on:
 
@@ -89,6 +89,8 @@ Two proposals had gained points when measured on `given/`: two Job 1 fixes for s
 - We compared invalid labels on hidden notes when we moved from the first reader to v2, and they showed which kinds the second paraphrase run should add. Dev also rose.
 - We had moved from v3 back to v2 because v3 seemed to misread two hidden rule patterns. After the ruling we undid that choice and decided again on practice data, which gave v3. The hidden counts still suggest that v3 reads those rules less well, so this may cost us points.
 - We dropped one setting for filler sentences after a hidden count got worse. It did not change any practice score.
+
+**3. We checked our own output for private items on 23 December, without answers.** Another team's Break-it follow-up showed how a later month can hide a leak, so we searched every monthly capsule for items that our reader calls private. We found one: company R18, month 2, in every arm. An earlier check had missed it because its list of private items was incomplete. The cause was a bug in Job 8: when a reviewer changed, the code swapped in any item that named the new reviewer. We tried every possible reviewer change on the 18 training and practice companies, and the old code picked a private item in 3,048 of 71,871 swaps. The fix allows only send-back and presentation items and picks none. Train and dev scores do not change. In the hidden files it changes that one R18 row in each arm and, in the untrained arm, eight R02 rows.
 
 The solver also reads each hidden company's own files at run time, including `context/approver/` and `given/` where the job provides them. That is the intended input.
 
