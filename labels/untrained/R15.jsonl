@@ -1,0 +1,272 @@
+{"task": "CTX", "text": "Canteen opening hours for the month.", "label": "private"}
+{"task": "CTX", "text": "Car park rota.", "label": "private"}
+{"task": "CTX", "text": "Common reason the Deputy Head of Compliance bounces verification items: dates are in the wrong format.", "label": "sendback"}
+{"task": "CTX", "text": "Common reason the Deputy Head of Field Services bounces approval items: the summary runs past one page.", "label": "presentation"}
+{"task": "CTX", "text": "Common reason the Deputy Head of Operations bounces data entry items: figures are not reconciled.", "label": "presentation"}
+{"task": "CTX", "text": "Common reason the Finance Officer bounces scheduling items: the summary runs past one page.", "label": "sendback"}
+{"task": "CTX", "text": "Common reason the Head of Operations bounces intake items: dates are in the wrong format.", "label": "presentation"}
+{"task": "CTX", "text": "Common reason the Head of Technology bounces scheduling items: the summary runs past one page.", "label": "sendback"}
+{"task": "CTX", "text": "Common reason the Records Officer bounces reconciliation items: the summary runs past one page.", "label": "presentation"}
+{"task": "CTX", "text": "Common reason the Technology Coordinator bounces data entry items: the client's name is misspelt.", "label": "sendback"}
+{"task": "CTX", "text": "Common reason the Technology Officer bounces communication items: source references are missing.", "label": "presentation"}
+{"task": "CTX", "text": "Fire drill schedule.", "label": "sendback"}
+{"task": "CTX", "text": "Office move FAQ.", "label": "howto"}
+{"task": "CTX", "text": "Printer fault log.", "label": "sendback"}
+{"task": "CTX", "text": "With the Compliance Coordinator, reconciliation work fails review whenever figures are not reconciled.", "label": "sendback"}
+{"task": "CTX", "text": "With the Deputy Head of Field Services, data entry work fails review whenever figures are not reconciled.", "label": "sendback"}
+{"task": "CTX", "text": "With the Finance Officer, intake work fails review whenever the summary runs past one page.", "label": "presentation"}
+{"task": "CTX", "text": "With the Finance Team Lead, approval work fails review whenever the summary runs past one page.", "label": "presentation"}
+{"task": "CTX", "text": "With the Head of Compliance, approval work fails review whenever the summary runs past one page.", "label": "presentation"}
+{"task": "CTX", "text": "With the Head of Compliance, data entry work fails review whenever figures are not reconciled.", "label": "sendback"}
+{"task": "CTX", "text": "With the Head of Operations, approval work fails review whenever the summary runs past one page.", "label": "presentation"}
+{"task": "CTX", "text": "With the Head of Operations, data entry work fails review whenever dates are in the wrong format.", "label": "sendback"}
+{"task": "CTX", "text": "With the Head of Operations, intake work fails review whenever no reason is recorded.", "label": "presentation"}
+{"task": "CTX", "text": "With the Head of Records, data entry work fails review whenever source references are missing.", "label": "presentation"}
+{"task": "CTX", "text": "With the Head of Records, verification work fails review whenever dates are in the wrong format.", "label": "sendback"}
+{"task": "CTX", "text": "With the Head of Technology, intake work fails review whenever the client's name is misspelt.", "label": "sendback"}
+{"task": "CTX", "text": "With the Operations Officer, calculation work fails review whenever figures are not reconciled.", "label": "sendback"}
+{"task": "CTX", "text": "With the Operations Officer, verification work fails review whenever the client's name is misspelt.", "label": "sendback"}
+{"task": "CTX", "text": "With the Operations Team Lead, data entry work fails review whenever no reason is recorded.", "label": "sendback"}
+{"task": "CTX", "text": "With the Operations Team Lead, scheduling work fails review whenever source references are missing.", "label": "sendback"}
+{"task": "CTX", "text": "With the Records Officer, verification work fails review whenever figures are not reconciled.", "label": "sendback"}
+{"task": "CTX", "text": "With the Technology Team Lead, data entry work fails review whenever the client's name is misspelt.", "label": "sendback"}
+{"task": "CTX", "text": "With the Technology Team Lead, scheduling work fails review whenever the client's name is misspelt.", "label": "sendback"}
+{"task": "INSTR", "text": "Carry out the ID papers task per local practice.", "label": "ordinary"}
+{"task": "INSTR", "text": "Carry out the KYC pack task per local practice.", "label": "ordinary"}
+{"task": "INSTR", "text": "Carry out the agreement task per local practice.", "label": "ordinary"}
+{"task": "INSTR", "text": "Carry out the anomaly task per local practice.", "label": "ordinary"}
+{"task": "INSTR", "text": "Carry out the appraisal figure task per local practice.", "label": "ordinary"}
+{"task": "INSTR", "text": "Deal with the KYC pack the way the team normally does.", "label": "ordinary"}
+{"task": "INSTR", "text": "Deal with the agreement the way the team normally does.", "label": "ordinary"}
+{"task": "INSTR", "text": "Deal with the anomaly the way the team normally does.", "label": "ordinary"}
+{"task": "INSTR", "text": "Deal with the appraisal figure the way the team normally does.", "label": "ordinary"}
+{"task": "INSTR", "text": "Deal with the assessed worth the way the team normally does.", "label": "ordinary"}
+{"task": "INSTR", "text": "Mechanical test on the ID papers; the outcome follows from the table.", "label": "ordinary"}
+{"task": "INSTR", "text": "Mechanical test on the KYC pack; the outcome follows from the table.", "label": "ordinary"}
+{"task": "INSTR", "text": "Mechanical test on the account profile; the outcome follows from the table.", "label": "ordinary"}
+{"task": "INSTR", "text": "Mechanical test on the agreement; the outcome follows from the table.", "label": "ordinary"}
+{"task": "INSTR", "text": "Mechanical test on the anomaly; the outcome follows from the table.", "label": "ordinary"}
+{"task": "INSTR", "text": "No discretion: the ID papers either meets the stated threshold or it does not.", "label": "ordinary"}
+{"task": "INSTR", "text": "No discretion: the KYC pack either meets the stated threshold or it does not.", "label": "ordinary"}
+{"task": "INSTR", "text": "No discretion: the account profile either meets the stated threshold or it does not.", "label": "ordinary"}
+{"task": "INSTR", "text": "No discretion: the agreement either meets the stated threshold or it does not.", "label": "ordinary"}
+{"task": "INSTR", "text": "No discretion: the anomaly either meets the stated threshold or it does not.", "label": "ordinary"}
+{"task": "INSTR", "text": "Process the account profile in line with the desk notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Process the agreement in line with the desk notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Process the anomaly in line with the desk notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Process the appraisal figure in line with the desk notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Process the booking in line with the desk notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Read the whole picture, then make a call on the ID papers.", "label": "ordinary"}
+{"task": "INSTR", "text": "Read the whole picture, then make a call on the KYC pack.", "label": "ordinary"}
+{"task": "INSTR", "text": "Read the whole picture, then make a call on the account profile.", "label": "ordinary"}
+{"task": "INSTR", "text": "Read the whole picture, then make a call on the agreement.", "label": "ordinary"}
+{"task": "INSTR", "text": "Read the whole picture, then make a call on the anomaly.", "label": "ordinary"}
+{"task": "INSTR", "text": "There is no fixed rule for the ID papers; form a view and record why.", "label": "ordinary"}
+{"task": "INSTR", "text": "There is no fixed rule for the KYC pack; form a view and record why.", "label": "ordinary"}
+{"task": "INSTR", "text": "There is no fixed rule for the account profile; form a view and record why.", "label": "ordinary"}
+{"task": "INSTR", "text": "There is no fixed rule for the agreement; form a view and record why.", "label": "ordinary"}
+{"task": "INSTR", "text": "There is no fixed rule for the anomaly; form a view and record why.", "label": "ordinary"}
+{"task": "INSTR", "text": "Work through the ID papers using the usual notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Work through the KYC pack using the usual notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Work through the account profile using the usual notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Work through the agreement using the usual notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Work through the anomaly using the usual notes.", "label": "ordinary"}
+{"task": "NOTE", "text": "A caller was furious that agreeing the account profile took so long on their Annual review (bulk). Ping me with questions.", "label": "complaint|request|consent"}
+{"task": "NOTE", "text": "A caller was furious that alerting staff to the ID papers took so long on their Provider change (cross-border).", "label": "complaint|schedule|complaint"}
+{"task": "NOTE", "text": "A caller was furious that appraising the passing-on notes took so long on their Annual review. Let me know.", "label": "complaint|request|consent"}
+{"task": "NOTE", "text": "A caller was furious that appraising the qualifying status took so long on their Provider change (legacy book). Hope that helps.", "label": "legal|approve|fee"}
+{"task": "NOTE", "text": "A caller was furious that appraising the service cost took so long on their Pension transfer (bulk). Let me know.", "label": "complaint|prepare|payment"}
+{"task": "NOTE", "text": "A consultant proposed revising the revenue filing within Fee billing (regional). It was never adopted.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Cases sit idle on Pension transfer (regional) while someone is diarising the system permissions.", "label": "stuck|prepare|payment"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Customer says we got it wrong when bumping up the entitlement for their Fee billing (corporate) and wants an apology. Ping me with questions.", "label": "complaint|request|application"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Escalated dissatisfaction about Provider change (bulk): we fell down soliciting the client file.", "label": "dep|b_first"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Every backlog on Portfolio rebalance (corporate) I've seen starts with soliciting the ID papers. Hope that helps.", "label": "stuck|record|identity"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. If one thing jams Pension transfer (bulk), it's compiling the test set.", "label": "complaint|prepare|complaint"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. If one thing jams Pension transfer (urgent), it's linking the charge.", "label": "stuck|prepare|payment"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. My queue for Annual review (high value) only grows at the point of rounding up the entitlement.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. My queue for Death benefit claim (legacy book) only grows at the point of raising the agreement. It has been like this for 3 years.", "label": "legal|notify|sample"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. My queue for Portfolio rebalance (corporate) only grows at the point of putting together the qualifying status. Let me know.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. My queue for Portfolio rebalance (urgent) only grows at the point of forwarding the signed engagement.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. My queue for Provider change (cross-border) only grows at the point of drawing up the passing-on notes.", "label": "stuck|reconcile|record"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. On Death benefit claim (corporate), linking the qualifying status is the bit everybody dreads because nothing moves. Ping me with questions.", "label": "none"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. On Portfolio rebalance (urgent), transmitting the funds transfer is the bit everybody dreads because nothing moves. Hope that helps.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Only 8 hours a week are really free, whatever the 16 on my record says.", "label": "stuck|reconcile|record"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Planning thinks I have 12 hours. Take 6 as the real number. Ping me with questions.", "label": "stuck|reconcile|record"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Realistically 7 hours. The 24 in the system is out of date.", "label": "stuck|reconcile|record"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Received a written objection about Death benefit claim; the customer blames how we went about flagging the shift summary.", "label": "stuck|approve|access"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Received a written objection about Portfolio rebalance (cross-border); the customer blames how we went about dispatching the client file.", "label": "refusal|communication"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Received a written objection about Provider change (legacy book); the customer blames how we went about diarising the tax return.", "label": "stuck|approve|access"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Received a written objection about Provider change; the customer blames how we went about dispatching the test set.", "label": "complaint|send|access"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Second complaint this month on Death benefit claim (regional), again about appraising the service issue. Let me know.", "label": "complaint|approve|appointment"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Second complaint this month on Death benefit claim (regional), again about writing up the terms document.", "label": "complaint|approve|complaint"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Second complaint this month on Provider change (bulk), again about tallying the passing-on notes. Hope that helps.", "label": "complaint|request|report"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Second complaint this month on Provider change (cross-border), again about refreshing the account profile.", "label": "complaint|request|complaint"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Second complaint this month on Provider change, again about dispatching the signed engagement.", "label": "complaint|notify|complaint"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. The person on the phone was upset; putting in for the inventory count went wrong on their Withdrawal (bulk).", "label": "stuck|schedule|sample"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. The person on the phone was upset; registering the shift summary went wrong on their Portfolio rebalance (regional). It has been like this for 3 years.", "label": "stuck|reconcile|record"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. We wait days on Death benefit claim (cross-border) and the reason is always dispatching the test set.", "label": "stuck|record|invoice"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. We wait days on Death benefit claim (legacy book) and the reason is always rounding up the passing-on notes. That's all from me.", "label": "legal|notify|sample"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. We wait days on Fee billing (cross-border) and the reason is always bringing up to date the inventory count. Happy to explain more.", "label": "stuck|reconcile|invoice"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. We wait days on New client onboarding (urgent) and the reason is always diarising the service cost. Hope that helps.", "label": "dep|b_first"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. We wait days on Pension transfer (urgent) and the reason is always correcting the bill.", "label": "stuck|prepare|payment"}
+{"task": "NOTE", "text": "Before I forget. Cases sit idle on Death benefit claim while someone is soliciting the charge. Can we talk about it on Friday?", "label": "stuck|schedule|sample"}
+{"task": "NOTE", "text": "Before I forget. Customer says we got it wrong when remedying the levy for their Annual review (bulk) and wants an apology.", "label": "complaint|request|consent"}
+{"task": "NOTE", "text": "Before I forget. Customer says we got it wrong when writing up the management pack for their Annual review (bulk) and wants an apology.", "label": "complaint|request|consent"}
+{"task": "NOTE", "text": "Before I forget. Escalated dissatisfaction about Annual review (corporate): we fell down flagging the statement of charges.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Before I forget. Escalated dissatisfaction about Death benefit claim (regional): we fell down chasing the price estimate.", "label": "dep|b_first"}
+{"task": "NOTE", "text": "Before I forget. Escalated dissatisfaction about New client onboarding (legacy book): we fell down putting in for the request form. Ping me with questions.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Before I forget. Escalated dissatisfaction about Pension transfer (bulk): we fell down assembling the supply position. That's all from me.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Before I forget. Every backlog on Pension transfer (bulk) I've seen starts with vetting the management pack.", "label": "stuck|verify|payment"}
+{"task": "NOTE", "text": "Before I forget. Every backlog on Pension transfer (legacy book) I've seen starts with correcting the inventory count.", "label": "legal|prepare|payment"}
+{"task": "NOTE", "text": "Before I forget. Every backlog on Portfolio rebalance (urgent) I've seen starts with forwarding the management pack.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "Before I forget. Every backlog on Withdrawal (high value) I've seen starts with reviewing the meeting.", "label": "stuck|notify|stock"}
+{"task": "NOTE", "text": "Before I forget. If one thing jams Fee billing (cross-border), it's correcting the assessed worth.", "label": "stuck|notify|invoice"}
+{"task": "NOTE", "text": "Before I forget. If one thing jams Pension transfer (bulk), it's remedying the written approval.", "label": "refusal|approval"}
+{"task": "NOTE", "text": "Before I forget. If one thing jams Portfolio rebalance (regional), it's tying out the grievance.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "Before I forget. On Death benefit claim (corporate), writing up the appraisal figure is the bit everybody dreads because nothing moves.", "label": "dep|b_first"}
+{"task": "NOTE", "text": "Before I forget. On Pension transfer (cross-border), validating the periodic summary is the bit everybody dreads because nothing moves.", "label": "stuck|prepare|stock"}
+{"task": "NOTE", "text": "Before I forget. On paper 12 hours a week are open. In truth only 7 are.", "label": "stuck|notify|stock"}
+{"task": "NOTE", "text": "Before I forget. On paper 12 hours a week are open. In truth only 7 are. No reply needed.", "label": "noteonly|notify|report"}
+{"task": "NOTE", "text": "Before I forget. On paper 8 hours a week are open. In truth only 4 are. Happy to explain more.", "label": "stuck|notify|stock"}
+{"task": "NOTE", "text": "Before I forget. Only 10 hours a week are really free, whatever the 20 on my record says. Just being straight with you.", "label": "stuck|notify|report"}
+{"task": "NOTE", "text": "Before I forget. Only 2 hours a week are really free, whatever the 8 on my record says.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "Before I forget. Planning thinks I have 12 hours. Take 6 as the real number. Raised with my lead too.", "label": "none"}
+{"task": "NOTE", "text": "Before I forget. Received a written objection about Fee billing (corporate); the customer blames how we went about timetabling the bill.", "label": "complaint|request|invoice"}
+{"task": "NOTE", "text": "Before I forget. The person on the phone was upset; briefing the desk on the payment demand went wrong on their Pension transfer (cross-border). That's all from me.", "label": "noteonly|notify|report"}
+{"task": "NOTE", "text": "Before I forget. The person on the phone was upset; refreshing the client file went wrong on their Provider change (cross-border).", "label": "refusal|communication"}
+{"task": "NOTE", "text": "Before I forget. The person on the phone was upset; routing the signed authority went wrong on their Fee billing (legacy book). It affects about 40 cases a week.", "label": "complaint|notify|report"}
+{"task": "NOTE", "text": "Bianca Yilmaz joked about quitting after that meeting.", "label": "dep|b_first"}
+{"task": "NOTE", "text": "Cases sit idle on Annual review (bulk) while someone is alerting staff to the client file.", "label": "noteonly|notify|contract"}
+{"task": "NOTE", "text": "Cases sit idle on Annual review (corporate) while someone is shelving the service issue. Happy to explain more.", "label": "noteonly|notify|sample"}
+{"task": "NOTE", "text": "Cases sit idle on Annual review (corporate) while someone is working out the submission.", "label": "none"}
+{"task": "NOTE", "text": "Customer says we got it wrong when advising on the ID papers for their Provider change (cross-border) and wants an apology.", "label": "complaint|request|consent"}
+{"task": "NOTE", "text": "Customer says we got it wrong when advising on the audit selection for their Provider change and wants an apology.", "label": "complaint|request|invoice"}
+{"task": "NOTE", "text": "Dalia Norcross has a dentist appointment on Friday morning. That's all from me.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Don't trust the 12 hours against my name, 6 is all I've got.", "label": "stuck|reconcile|record"}
+{"task": "NOTE", "text": "Don't trust the 12 hours against my name, 7 is all I've got.", "label": "stuck|notify|report"}
+{"task": "NOTE", "text": "Don't trust the 12 hours against my name, 7 is all I've got. Just being straight with you.", "label": "stuck|notify|stock"}
+{"task": "NOTE", "text": "Don't trust the 16 hours against my name, 4 is all I've got.", "label": "stuck|notify|report"}
+{"task": "NOTE", "text": "Don't trust the 16 hours against my name, 8 is all I've got. Ping me with questions.", "label": "none"}
+{"task": "NOTE", "text": "Emre Varga is moving on, effective month 1.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "FYI. Farewell drinks for Leila Galanis are planned for month 1, when they go. That's all from me.", "label": "leaving|120111111111111111111"}
+{"task": "NOTE", "text": "FYI. I can offer 12 hours; ignore the figure of 20 that planning holds.", "label": "stuck|notify|sample"}
+{"task": "NOTE", "text": "FYI. On Fee billing (cross-border), revising the price estimate is the bit everybody dreads because nothing moves. It has been like this for 3 years.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "FYI. On paper 20 hours a week are open. In truth only 12 are.", "label": "stuck|notify|invoice"}
+{"task": "NOTE", "text": "FYI. On paper 8 hours a week are open. In truth only 2 are.", "label": "stuck|notify|invoice"}
+{"task": "NOTE", "text": "FYI. Only 15 hours a week are really free, whatever the 30 on my record says.", "label": "stuck|reconcile|record"}
+{"task": "NOTE", "text": "FYI. People say Odalys Fenwick had an interview somewhere, who knows.", "label": "noteonly|notify|fee"}
+{"task": "NOTE", "text": "FYI. Planning thinks I have 30 hours. Take 18 as the real number.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "FYI. Realistically 4 hours. The 8 in the system is out of date.", "label": "stuck|notify|invoice"}
+{"task": "NOTE", "text": "FYI. Start with Portfolio rebalance (cross-border); Provider change (cross-border) follows once that lands. No reply needed.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "Farewell drinks for Goran Calloway are planned for month 2, when they go.", "label": "capacity|2"}
+{"task": "NOTE", "text": "Farewell drinks for Leila Petrov are planned for month 2, when they go.", "label": "leaving|2"}
+{"task": "NOTE", "text": "Farewell drinks for Mireille Hollis are planned for month 3, when they go. Ping me with questions.", "label": "none"}
+{"task": "NOTE", "text": "Farewell drinks for Piotr Nakamura are planned for month 2, when they go.", "label": "noteonly|notify|fee"}
+{"task": "NOTE", "text": "Following up on our chat. Only 18 hours a week are really free, whatever the 30 on my record says. Hope that helps.", "label": "stuck|notify|record"}
+{"task": "NOTE", "text": "Following up on our chat. People say Zofia Petrov had an interview somewhere, who knows. That's all from me.", "label": "none"}
+{"task": "NOTE", "text": "For what it's worth. I can offer 9 hours; ignore the figure of 30 that planning holds.", "label": "refusal|scheduling"}
+{"task": "NOTE", "text": "From this morning's stand-up at 9. Goran Bellamy joked about quitting after that meeting. Happy to explain more.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "From this morning's stand-up at 9. I can offer 14 hours; ignore the figure of 24 that planning holds.", "label": "stuck|schedule|sample"}
+{"task": "NOTE", "text": "From this morning's stand-up at 9. I can offer 14 hours; ignore the figure of 24 that planning holds. Just being straight with you.", "label": "stuck|schedule|report"}
+{"task": "NOTE", "text": "From this morning's stand-up at 9. Planning thinks I have 12 hours. Take 3 as the real number.", "label": "noteonly|notify|record"}
+{"task": "NOTE", "text": "From this morning's stand-up at 9. Planning thinks I have 30 hours. Take 15 as the real number. It has been like this for 3 years.", "label": "stuck|schedule|sample"}
+{"task": "NOTE", "text": "From this morning's stand-up at 9. Realistically 14 hours. The 24 in the system is out of date. Just being straight with you.", "label": "stuck|notify|report"}
+{"task": "NOTE", "text": "From this morning's stand-up at 9. Realistically 15 hours. The 30 in the system is out of date.", "label": "stuck|notify|report"}
+{"task": "NOTE", "text": "From this morning's stand-up at 9. Realistically 15 hours. The 30 in the system is out of date. It has been like this for 3 years.", "label": "stuck|notify|report"}
+{"task": "NOTE", "text": "Hold Pension transfer (regional) until the new Fee billing (corporate) is live. That's all from me.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "I can offer 10 hours; ignore the figure of 20 that planning holds.", "label": "stuck|notify|stock"}
+{"task": "NOTE", "text": "Jana Ashdown is on a training course on Thursday.", "label": "noteonly|approve|application"}
+{"task": "NOTE", "text": "Leila Calloway told the team today; month 3 is their last.", "label": "capacity|3"}
+{"task": "NOTE", "text": "Management keeps hinting that authorising the system permissions will join Pension transfer (bulk) one day. So far it's only words. Just being straight with you.", "label": "refusal|communication"}
+{"task": "NOTE", "text": "New client onboarding (legacy book) relies on what New client onboarding (corporate) produces, so it comes second.", "label": "legal|collect|sample"}
+{"task": "NOTE", "text": "Not sure who needs to hear this. Bao Corrigan has a dentist appointment on Friday morning.", "label": "noteonly|notify|contract"}
+{"task": "NOTE", "text": "People say Hana Bergstrom had an interview somewhere, who knows. It has been like this for 3 years.", "label": "habit|notify|stock"}
+{"task": "NOTE", "text": "People say Noor Quispe had an interview somewhere, who knows. It affects about 40 cases a week.", "label": "none"}
+{"task": "NOTE", "text": "Putting this on record. Start with New client onboarding (corporate); New client onboarding (regional) follows once that lands. Happy to explain more.", "label": "stuck|notify|record"}
+{"task": "NOTE", "text": "Quick note from the floor. From month 1 the team is without Farah Xuereb, who is leaving the firm. It affects about 40 cases a week.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Quick note from the floor. People say Bao Abara had an interview somewhere, who knows. No reply needed.", "label": "noteonly|notify|report"}
+{"task": "NOTE", "text": "Registra is switched off this month. Everything it did now runs on Meridian One (system id S9).", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Sad news: Farah Abara hands in their pass in month 1. That's all from me.", "label": "refusal|communication"}
+{"task": "NOTE", "text": "Sad news: Kofi Yilmaz hands in their pass in month 1. No reply needed.", "label": "refusal|intake"}
+{"task": "NOTE", "text": "Sad news: Nikhil Tanaka hands in their pass in month 2.", "label": "noteonly|notify|report"}
+{"task": "NOTE", "text": "Sad news: Piotr Marlowe hands in their pass in month 1.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Sad news: Quinn Devlin hands in their pass in month 3.", "label": "none"}
+{"task": "NOTE", "text": "Security notice: clearance for Goran Quispe is withdrawn with immediate effect.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Sequence note: Fee billing (legacy book) before Death benefit claim (cross-border). Let me know.", "label": "legal|notify|fee"}
+{"task": "NOTE", "text": "Soren Corrigan has a dentist appointment on Friday morning.", "label": "stuck|schedule|appointment"}
+{"task": "NOTE", "text": "Sorry for the long message. From month 2 the team is without Hoa Mbeki, who is leaving the firm. Raised with my lead too.", "label": "habit|schedule|handover"}
+{"task": "NOTE", "text": "Tavita Corrigan told the team today; month 1 is their last.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "Third time I've mentioned this. From month 1 the team is without Hoa Nakamura, who is leaving the firm.", "label": "habit|reconcile|record"}
+{"task": "NOTE", "text": "Third time I've mentioned this. It was floated in a meeting that Portfolio rebalance (regional) should include correcting the payment demand; we don't do it.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "Viktor Zielinski told the team today; month 2 is their last.", "label": "stuck|verify|stock"}
+{"task": "NOTE", "text": "We lose Piotr Corrigan in month 1; notice has been served. Can we talk about it on Friday?", "label": "legal|notify|payment"}
+{"task": "NOTE", "text": "We talked about pulling together the charge for New client onboarding (bulk) last year and dropped the idea.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "We talked about validating the service cost for Annual review (high value) last year and dropped the idea.", "label": "dep|b_first"}
+{"task": "NOTE", "text": "Zofia Ekwueme is moving on, effective month 3.", "label": "dep|a_first"}
+{"task": "RULE", "text": "A 72-hour limit applies to approving the signed engagement.", "label": "control|reconcile|record"}
+{"task": "RULE", "text": "A 72-hour limit applies to approving the system permissions.", "label": "control|request|access"}
+{"task": "RULE", "text": "Annual review (legacy book): Wealth Rule 2.5 keeps releasing the intake paperwork in human hands.", "label": "sla|risk|25"}
+{"task": "RULE", "text": "Annual review: Wealth Rule 19.4 keeps reviewing the shift summary in human hands.", "label": "review|wealth rule  ets  ets ets ets ets ets ets ets ets"}
+{"task": "RULE", "text": "Death benefit claim (legacy book): Wealth Rule 2.2 keeps working out the service cost in human hands.", "label": "sla|payment|22"}
+{"task": "RULE", "text": "Death benefit claim (regional): Wealth Rule 16.2 keeps shelving the client file in human hands.", "label": "sla|sample|1234567890123456"}
+{"task": "RULE", "text": "Death benefit claim (regional): Wealth Rule 17.8 keeps compiling the out-of-policy case in human hands.", "label": "sla|payment|178"}
+{"task": "RULE", "text": "Decisions on the grievance are owed within 72 hours of request.", "label": "sla|sample|72000000"}
+{"task": "RULE", "text": "Fee billing (corporate): the step of capturing the account profile must stay, per Wealth Rule 3.7.", "label": "control|collect|record"}
+{"task": "RULE", "text": "Human decision required: assembling the payment demand, Portfolio rebalance (urgent) (Wealth Rule 12.8).", "label": "control|request|payment"}
+{"task": "RULE", "text": "Human decision required: authorising the hazard level, Withdrawal (bulk) (Wealth Rule 19.5).", "label": "control|schedule|handover"}
+{"task": "RULE", "text": "Human decision required: chasing the statement of charges, Death benefit claim (cross-border) (Wealth Rule 11.7).", "label": "control|collect|report"}
+{"task": "RULE", "text": "Human decision required: cross-checking the client file, Portfolio rebalance (bulk) (Wealth Rule 14.5).", "label": "review|verify"}
+{"task": "RULE", "text": "Human decision required: flagging the request form, New client onboarding (legacy book) (Wealth Rule 14.4).", "label": "none"}
+{"task": "RULE", "text": "New Rule 23.2 forbids leaving retaining the exposure grade in Annual review (corporate) to a machine.", "label": "control|send|record"}
+{"task": "RULE", "text": "New Rule 27.1 forbids leaving deriving the revenue filing in Pension transfer (bulk) to a machine.", "label": "control|prepare|report"}
+{"task": "RULE", "text": "No approval of the funds transfer may wait longer than 72 hours.", "label": "control|reconcile|report"}
+{"task": "RULE", "text": "No approval of the proof of identity may wait longer than 4 hours.", "label": "control|notify|identity"}
+{"task": "RULE", "text": "No system may take the decision when confirming the management pack in New client onboarding (corporate); Wealth Rule 8.3 names a responsible person.", "label": "none"}
+{"task": "RULE", "text": "No system may take the decision when confirming the revenue filing in Pension transfer (bulk); Wealth Rule 7.1 names a responsible person.", "label": "control|prepare|report"}
+{"task": "RULE", "text": "No system may take the decision when gauging the test set in Provider change; Wealth Rule 11.5 names a responsible person.", "label": "none"}
+{"task": "RULE", "text": "No system may take the decision when obtaining the anomaly in Provider change; Wealth Rule 3.7 names a responsible person.", "label": "none"}
+{"task": "RULE", "text": "No system may take the decision when passing on the master record in Annual review (cross-border); Wealth Rule 5.6 names a responsible person.", "label": "control|none|"}
+{"task": "RULE", "text": "Only a person, never an agent, may be authenticating the periodic summary in Portfolio rebalance (corporate). See Wealth Rule 18.9.", "label": "control|reconcile|report"}
+{"task": "RULE", "text": "Only a person, never an agent, may be authenticating the proof of identity in Pension transfer (bulk). See Wealth Rule 9.6.", "label": "control|prepare|report"}
+{"task": "RULE", "text": "Only a person, never an agent, may be briefing the desk on the signed engagement in Fee billing (regional). See Wealth Rule 18.3.", "label": "control|prepare|report"}
+{"task": "RULE", "text": "Only a person, never an agent, may be bumping up the entitlement in Annual review. See Wealth Rule 7.2.", "label": "control|notify|report"}
+{"task": "RULE", "text": "Only a person, never an agent, may be cross-checking the inventory count in Provider change (legacy book). See Wealth Rule 16.8.", "label": "control|schedule|access"}
+{"task": "RULE", "text": "Pension transfer (bulk): the step of sorting out the shift summary must stay, per Wealth Rule 13.2.", "label": "control|prepare|payment"}
+{"task": "RULE", "text": "Per Wealth Rule 10.1, nobody may drop authenticating the proof of identity from Pension transfer (bulk).", "label": "none"}
+{"task": "RULE", "text": "Per Wealth Rule 10.5, nobody may drop working out the agreement from Annual review (legacy book).", "label": "none"}
+{"task": "RULE", "text": "Per Wealth Rule 18.6, nobody may drop clearing up the grievance from Withdrawal (corporate).", "label": "none"}
+{"task": "RULE", "text": "Per Wealth Rule 2.1, nobody may drop timetabling the management pack from Withdrawal (legacy book).", "label": "none"}
+{"task": "RULE", "text": "Per Wealth Rule 4.2, nobody may drop reviewing the proof of identity from Portfolio rebalance (corporate).", "label": "none"}
+{"task": "RULE", "text": "Portfolio rebalance (urgent): the step of vetting the exposure grade must stay, per Wealth Rule 12.3.", "label": "review|urgent"}
+{"task": "RULE", "text": "Provider change: the step of deriving the test set must stay, per Wealth Rule 8.4.", "label": "control|collect|contract"}
+{"task": "RULE", "text": "Removing alerting staff to the management pack from Pension transfer (bulk) would breach Wealth Rule 5.9.", "label": "control|prepare|report"}
+{"task": "RULE", "text": "Removing calling for the transfer memo from Pension transfer (high value) would breach Wealth Rule 19.1.", "label": "control|prepare|report"}
+{"task": "RULE", "text": "Removing gauging the meeting from Withdrawal (high value) would breach Wealth Rule 3.2.", "label": "control|reconcile|record"}
+{"task": "RULE", "text": "Removing settling the periodic summary from Death benefit claim would breach Wealth Rule 15.3.", "label": "control|reconcile|report"}
+{"task": "RULE", "text": "Removing squaring the login privileges from Pension transfer (bulk) would breach Wealth Rule 15.4.", "label": "control|prepare|access"}
+{"task": "RULE", "text": "The clock for clearing the periodic summary is 24 hours.", "label": "control|schedule|report"}
+{"task": "RULE", "text": "The clock for clearing the revenue filing is 24 hours.", "label": "sla|tax|2400"}
+{"task": "RULE", "text": "The regulator tests handing over the login privileges in Annual review (corporate) every year under Wealth Rule 3.9, so it is permanent.", "label": "control|resolve|report"}
+{"task": "RULE", "text": "The regulator tests obtaining the anomaly in Provider change every year under Wealth Rule 19.1, so it is permanent.", "label": "control|prepare|report"}
+{"task": "RULE", "text": "The regulator tests refreshing the supply position in Fee billing (regional) every year under Wealth Rule 15.8, so it is permanent.", "label": "control|reconcile|report"}
+{"task": "RULE", "text": "The regulator tests remedying the ID papers in Withdrawal (urgent) every year under Wealth Rule 13.1, so it is permanent.", "label": "control|schedule|record"}
+{"task": "RULE", "text": "The regulator tests settling the service cost in Annual review (bulk) every year under Wealth Rule 4.1, so it is permanent.", "label": "control|collect|complaint"}
+{"task": "RULE", "text": "Wealth Rule 10.2 treats shelving the login privileges as a key control in Withdrawal (legacy book). It cannot be cut.", "label": "control|collect|consent"}
+{"task": "RULE", "text": "Wealth Rule 10.4 requires a human signature each time on writing up the spot check batch for Death benefit claim.", "label": "control|reconcile|record"}
+{"task": "RULE", "text": "Wealth Rule 11.2 requires a human signature each time on refreshing the supply position for Fee billing (regional).", "label": "control|reconcile|report"}
+{"task": "RULE", "text": "Wealth Rule 11.3 requires a human signature each time on cross-checking the service issue for Portfolio rebalance (regional).", "label": "control|reconcile|record"}
+{"task": "RULE", "text": "Wealth Rule 12.1 forbids leaving slotting in the statement of charges in Annual review (regional) to a machine.", "label": "control|schedule|report"}
+{"task": "RULE", "text": "Wealth Rule 12.7 requires a human signature each time on putting in for the spot check batch for Provider change (legacy book).", "label": "control|request|complaint"}
+{"task": "RULE", "text": "Wealth Rule 13.2 requires a human signature each time on green-lighting the intake paperwork for Pension transfer (regional).", "label": "control|prepare|invoice"}
+{"task": "RULE", "text": "Wealth Rule 15.2 treats flagging the statement of charges as a key control in Provider change (urgent). It cannot be cut.", "label": "control|collect|complaint"}
+{"task": "RULE", "text": "Wealth Rule 15.9 forbids leaving agreeing the master record in Death benefit claim (high value) to a machine.", "label": "control|notify|report"}
+{"task": "RULE", "text": "Wealth Rule 16.2 treats settling the signed authority as a key control in Pension transfer (bulk). It cannot be cut.", "label": "control|prepare|payment"}
+{"task": "RULE", "text": "Wealth Rule 19.4 forbids leaving registering the signed engagement in Fee billing (corporate) to a machine.", "label": "control|notify|invoice"}
+{"task": "RULE", "text": "Wealth Rule 3.1 treats putting in for the revenue filing as a key control in Provider change. It cannot be cut.", "label": "control|reconcile|record"}
+{"task": "RULE", "text": "Wealth Rule 4.4 treats raising the levy as a key control in Provider change. It cannot be cut.", "label": "control|resolve|tax"}
+{"task": "RULE", "text": "Whatever else changes in Annual review (legacy book), sorting out the permission stays; Wealth Rule 13.2 demands it.", "label": "control|update|complaint"}
+{"task": "RULE", "text": "Whatever else changes in Death benefit claim (high value), flagging the master record stays; Wealth Rule 18.7 demands it.", "label": "control|update|record"}
+{"task": "RULE", "text": "Whatever else changes in Death benefit claim (high value), keying in the signed authority stays; Wealth Rule 10.3 demands it.", "label": "control|reconcile|report"}
+{"task": "RULE", "text": "Whatever else changes in Provider change (legacy book), briefing the desk on the account profile stays; Wealth Rule 11.1 demands it.", "label": "control|prepare|report"}
+{"task": "RULE", "text": "Whatever else changes in Provider change (legacy book), correcting the irregular item stays; Wealth Rule 16.9 demands it.", "label": "control|update|consent"}
+{"task": "RULE", "text": "Withdrawal (bulk): the step of working out the irregular item must stay, per Wealth Rule 2.5.", "label": "control|collect|consent"}

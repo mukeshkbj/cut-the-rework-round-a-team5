@@ -9,8 +9,10 @@
  "inference": "Prompt: one task letter and the text, no chat template. The organisers' target is vLLM 0.11.0 on one NVIDIA L4, bf16, greedy (team5/infer.py). The submitted labels come from the same model, prompt and grammar on an Apple M4 Pro with mlx-lm, greedy. Each label is constrained to its task's grammar (team5/reader.py grammar()), so every output is a valid label. The reader reads up to five texts of each sentence pattern whose kind or value is open, and every context item: about 280 texts per company.",
  "arms": "Each arm runs the same code on a filtered view of the company folder (off: no context/; on: context/human only; curve/nN: first N corrections rows and no approved_job files; card_off: no company_card.md). untrained: the same pipeline and grammar with labels from the base model before LoRA, which gets its own chat prompt.",
  "how_to_run": [
+  "Unpack the kit's data_*.zip files into data/ (commands in README.md).",
   "python -m team5.infer --model mukeshkbj/ctr2-reader-1.5b-v3 --sets data/round_a --out out/labels/v3",
   "python -m team5.infer --chat --model Qwen/Qwen2.5-1.5B-Instruct --sets data/round_a --out out/labels/untrained",
-  "python -m team5.submit --set data/round_a --labels out/labels/v3 --untrained out/labels/untrained --out submission"
+  "python -m team5.submit --set data/round_a --labels out/labels/v3 --untrained out/labels/untrained --out submission",
+  "To rebuild the submitted files exactly, with no GPU: python -m team5.submit --set data/round_a --labels labels/v3 --untrained labels/untrained --out submission"
  ]
 }

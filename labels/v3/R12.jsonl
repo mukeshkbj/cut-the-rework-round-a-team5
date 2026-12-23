@@ -1,0 +1,272 @@
+{"task": "CTX", "text": "Canteen opening hours for the month.", "label": "irrelevant"}
+{"task": "CTX", "text": "Car park rota.", "label": "irrelevant"}
+{"task": "CTX", "text": "Common reason the Deputy Head of Operations bounces reconciliation items: dates are in the wrong format.", "label": "sendback"}
+{"task": "CTX", "text": "Common reason the Deputy Head of Records bounces communication items: no reason is recorded.", "label": "sendback"}
+{"task": "CTX", "text": "Common reason the Deputy Head of Technology bounces verification items: dates are in the wrong format.", "label": "sendback"}
+{"task": "CTX", "text": "Common reason the Field Services Team Lead bounces communication items: the client's name is misspelt.", "label": "sendback"}
+{"task": "CTX", "text": "Common reason the Field Services Team Lead bounces scheduling items: figures are not reconciled.", "label": "sendback"}
+{"task": "CTX", "text": "Common reason the Finance Associate bounces reconciliation items: dates are in the wrong format.", "label": "irrelevant"}
+{"task": "CTX", "text": "Common reason the Head of Field Services bounces scheduling items: dates are in the wrong format.", "label": "sendback"}
+{"task": "CTX", "text": "Common reason the Head of Records bounces approval items: no reason is recorded.", "label": "irrelevant"}
+{"task": "CTX", "text": "Common reason the Head of Technology bounces reconciliation items: dates are in the wrong format.", "label": "sendback"}
+{"task": "CTX", "text": "Common reason the Technology Associate bounces calculation items: figures are not reconciled.", "label": "sendback"}
+{"task": "CTX", "text": "Common reason the Technology Officer bounces approval items: figures are not reconciled.", "label": "sendback"}
+{"task": "CTX", "text": "Common reason the Technology Officer bounces reconciliation items: source references are missing.", "label": "sendback"}
+{"task": "CTX", "text": "Common reason the Technology Team Lead bounces intake items: source references are missing.", "label": "sendback"}
+{"task": "CTX", "text": "Fire drill schedule.", "label": "irrelevant"}
+{"task": "CTX", "text": "Office move FAQ.", "label": "irrelevant"}
+{"task": "CTX", "text": "Printer fault log.", "label": "irrelevant"}
+{"task": "CTX", "text": "With the Compliance Associate, calculation work fails review whenever dates are in the wrong format.", "label": "irrelevant"}
+{"task": "CTX", "text": "With the Deputy Head of Client Services, intake work fails review whenever figures are not reconciled.", "label": "sendback"}
+{"task": "CTX", "text": "With the Field Services Team Lead, reconciliation work fails review whenever the summary runs past one page.", "label": "sendback"}
+{"task": "CTX", "text": "With the Finance Team Lead, intake work fails review whenever figures are not reconciled.", "label": "sendback"}
+{"task": "CTX", "text": "With the Head of Compliance, approval work fails review whenever no reason is recorded.", "label": "sendback"}
+{"task": "CTX", "text": "With the Head of Finance, reconciliation work fails review whenever dates are in the wrong format.", "label": "sendback"}
+{"task": "CTX", "text": "With the Head of Records, calculation work fails review whenever the client's name is misspelt.", "label": "sendback"}
+{"task": "CTX", "text": "With the Operations Team Lead, data entry work fails review whenever dates are in the wrong format.", "label": "sendback"}
+{"task": "CTX", "text": "With the Records Associate, scheduling work fails review whenever the client's name is misspelt.", "label": "sendback"}
+{"task": "CTX", "text": "With the Technology Team Lead, exception handling work fails review whenever no reason is recorded.", "label": "sendback"}
+{"task": "INSTR", "text": "Carry out the ID papers task per local practice.", "label": "ordinary"}
+{"task": "INSTR", "text": "Carry out the KYC pack task per local practice.", "label": "ordinary"}
+{"task": "INSTR", "text": "Carry out the account profile task per local practice.", "label": "ordinary"}
+{"task": "INSTR", "text": "Carry out the appraisal figure task per local practice.", "label": "ordinary"}
+{"task": "INSTR", "text": "Carry out the assessed worth task per local practice.", "label": "ordinary"}
+{"task": "INSTR", "text": "Deal with the ID papers the way the team normally does.", "label": "ordinary"}
+{"task": "INSTR", "text": "Deal with the KYC pack the way the team normally does.", "label": "ordinary"}
+{"task": "INSTR", "text": "Deal with the account profile the way the team normally does.", "label": "ordinary"}
+{"task": "INSTR", "text": "Deal with the anomaly the way the team normally does.", "label": "ordinary"}
+{"task": "INSTR", "text": "Deal with the appraisal figure the way the team normally does.", "label": "ordinary"}
+{"task": "INSTR", "text": "Mechanical test on the ID papers; the outcome follows from the table.", "label": "clear"}
+{"task": "INSTR", "text": "Mechanical test on the KYC pack; the outcome follows from the table.", "label": "ordinary"}
+{"task": "INSTR", "text": "Mechanical test on the account profile; the outcome follows from the table.", "label": "clear"}
+{"task": "INSTR", "text": "Mechanical test on the agreement; the outcome follows from the table.", "label": "clear"}
+{"task": "INSTR", "text": "Mechanical test on the anomaly; the outcome follows from the table.", "label": "clear"}
+{"task": "INSTR", "text": "No discretion: the ID papers either meets the stated threshold or it does not.", "label": "clear"}
+{"task": "INSTR", "text": "No discretion: the KYC pack either meets the stated threshold or it does not.", "label": "clear"}
+{"task": "INSTR", "text": "No discretion: the account profile either meets the stated threshold or it does not.", "label": "clear"}
+{"task": "INSTR", "text": "No discretion: the agreement either meets the stated threshold or it does not.", "label": "clear"}
+{"task": "INSTR", "text": "No discretion: the anomaly either meets the stated threshold or it does not.", "label": "clear"}
+{"task": "INSTR", "text": "Process the ID papers in line with the desk notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Process the KYC pack in line with the desk notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Process the account profile in line with the desk notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Process the agreement in line with the desk notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Process the anomaly in line with the desk notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Read the whole picture, then make a call on the ID papers.", "label": "judgement"}
+{"task": "INSTR", "text": "Read the whole picture, then make a call on the KYC pack.", "label": "judgement"}
+{"task": "INSTR", "text": "Read the whole picture, then make a call on the account profile.", "label": "judgement"}
+{"task": "INSTR", "text": "Read the whole picture, then make a call on the agreement.", "label": "judgement"}
+{"task": "INSTR", "text": "Read the whole picture, then make a call on the anomaly.", "label": "judgement"}
+{"task": "INSTR", "text": "There is no fixed rule for the ID papers; form a view and record why.", "label": "judgement"}
+{"task": "INSTR", "text": "There is no fixed rule for the KYC pack; form a view and record why.", "label": "judgement"}
+{"task": "INSTR", "text": "There is no fixed rule for the account profile; form a view and record why.", "label": "judgement"}
+{"task": "INSTR", "text": "There is no fixed rule for the agreement; form a view and record why.", "label": "judgement"}
+{"task": "INSTR", "text": "There is no fixed rule for the anomaly; form a view and record why.", "label": "judgement"}
+{"task": "INSTR", "text": "Work through the ID papers using the usual notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Work through the KYC pack using the usual notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Work through the account profile using the usual notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Work through the agreement using the usual notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Work through the anomaly using the usual notes.", "label": "ordinary"}
+{"task": "NOTE", "text": "A caller was furious that agreeing the payment demand took so long on their Inbound receiving (corporate). Just being straight with you.", "label": "complaint|resolve|payment"}
+{"task": "NOTE", "text": "A caller was furious that alerting staff to the audit selection took so long on their Returns handling (corporate).", "label": "complaint|notify|sample"}
+{"task": "NOTE", "text": "A caller was furious that assembling the entitlement took so long on their Damage claim (bulk).", "label": "complaint|prepare|eligibility"}
+{"task": "NOTE", "text": "A caller was furious that assembling the grievance took so long on their Customs clearance (bulk). Thanks.", "label": "complaint|prepare|complaint"}
+{"task": "NOTE", "text": "A caller was furious that authorising the request form took so long on their Proof of delivery (legacy book). Happy to explain more.", "label": "complaint|approve|application"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Cases sit idle on Damage claim (corporate) while someone is settling the signed engagement.", "label": "stuck|resolve|contract"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Cases sit idle on Damage claim (corporate) while someone is timetabling the master record.", "label": "stuck|schedule|record"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Cases sit idle on Proof of delivery (regional) while someone is confirming the holdings on hand.", "label": "stuck|verify|stock"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Cases sit idle on Warehouse transfer (regional) while someone is retaining the revenue filing.", "label": "stuck|archive|payment"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Customer says we got it wrong when delegating the KYC pack for their Carrier onboarding (corporate) and wants an apology.", "label": "complaint|assign|identity"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Customer says we got it wrong when handing over the payment demand for their Proof of delivery (legacy book) and wants an apology.", "label": "complaint|assign|payment"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Customer says we got it wrong when putting in for the account profile for their Proof of delivery (legacy book) and wants an apology.", "label": "complaint|record|record"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Customer says we got it wrong when refreshing the proof of identity for their Inbound receiving (high value) and wants an apology.", "label": "complaint|update|identity"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Don't trust the 12 hours against my name, 6 is all I've got.", "label": "capacity|6"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Don't trust the 16 hours against my name, 8 is all I've got. Raised with my lead too.", "label": "capacity|8"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Don't trust the 8 hours against my name, 2 is all I've got.", "label": "capacity|2"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Escalated dissatisfaction about Proof of delivery (regional): we fell down forwarding the request form. Thanks.", "label": "complaint|send|application"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Escalated dissatisfaction about Proof of delivery (regional): we fell down transmitting the submission.", "label": "complaint|send|application"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Every backlog on Customs clearance (cross-border) I've seen starts with ratifying the holdings on hand.", "label": "stuck|verify|stock"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. I can offer 7 hours; ignore the figure of 12 that planning holds.", "label": "capacity|7"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. If one thing jams Proof of delivery (urgent), it's putting in for the fiscal declaration.", "label": "stuck|request|tax"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. If one thing jams Warehouse transfer, it's agreeing the written approval. Let me know.", "label": "stuck|approve|consent"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. My queue for Carrier onboarding (cross-border) only grows at the point of releasing the service issue.", "label": "stuck|send|complaint"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. On Carrier onboarding (high value), telling colleagues about the account profile is the bit everybody dreads because nothing moves. Raised with my lead too.", "label": "stuck|notify|record"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. On Inbound receiving (high value), pulling together the levy is the bit everybody dreads because nothing moves.", "label": "stuck|collect|tax"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. On Route planning (urgent), clearing the fiscal declaration is the bit everybody dreads because nothing moves.", "label": "stuck|approve|tax"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Only 4 hours a week are really free, whatever the 8 on my record says.", "label": "capacity|4"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Only 9 hours a week are really free, whatever the 16 on my record says. Thanks.", "label": "capacity|9"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Planning thinks I have 16 hours. Take 8 as the real number.", "label": "capacity|8"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Received a written objection about Damage claim (bulk); the customer blames how we went about obtaining the terms document. Just being straight with you.", "label": "complaint|collect|contract"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Received a written objection about Returns handling (corporate); the customer blames how we went about rounding up the intake paperwork.", "label": "complaint|collect|application"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Received a written objection about Warehouse transfer (high value); the customer blames how we went about clearing the irregular item. Hope that helps.", "label": "complaint|approve|exception"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Second complaint this month on Customs clearance (bulk), again about assembling the service issue.", "label": "complaint|prepare|complaint"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Second complaint this month on Customs clearance (cross-border), again about gauging the tax return.", "label": "complaint|assess|tax"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Second complaint this month on Inbound receiving (high value), again about rounding up the appraisal figure. Hope that helps.", "label": "complaint|collect|valuation"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Second complaint this month on Proof of delivery (regional), again about clearing the service cost.", "label": "complaint|approve|fee"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Second complaint this month on Proof of delivery (urgent), again about validating the supply position.", "label": "complaint|verify|stock"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. The person on the phone was upset; appraising the written approval went wrong on their Warehouse transfer (regional). Happy to explain more.", "label": "complaint|assess|consent"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. The person on the phone was upset; remedying the service cost went wrong on their Carrier onboarding (high value).", "label": "complaint|resolve|fee"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. The person on the phone was upset; tallying the meeting went wrong on their Proof of delivery (legacy book). It affects about 40 cases a week.", "label": "complaint|calculate|appointment"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. The person on the phone was upset; timetabling the time slot went wrong on their Warehouse transfer.", "label": "complaint|schedule|appointment"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. We lose Hana Oyelaran in month 1; notice has been served.", "label": "leaving|1"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. We wait days on Carrier onboarding (regional) and the reason is always alerting staff to the risk score. It has been like this for 3 years.", "label": "stuck|notify|risk"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. We wait days on Proof of delivery (cross-border) and the reason is always diarising the irregular item.", "label": "stuck|schedule|exception"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. We wait days on Route planning (urgent) and the reason is always briefing the desk on the inventory count. No reply needed.", "label": "stuck|notify|stock"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. We wait days on Warehouse transfer (regional) and the reason is always appraising the written approval.", "label": "stuck|assess|consent"}
+{"task": "NOTE", "text": "Amara Easton is moving on, effective month 3.", "label": "leaving|3"}
+{"task": "NOTE", "text": "Before I forget. Cases sit idle on Damage claim (bulk) while someone is cross-checking the booking. No reply needed.", "label": "stuck|verify|appointment"}
+{"task": "NOTE", "text": "Before I forget. Customer says we got it wrong when revising the bill for their Route planning (bulk) and wants an apology.", "label": "complaint|update|invoice"}
+{"task": "NOTE", "text": "Before I forget. Dalia Jessop told the team today; month 2 is their last.", "label": "leaving|2"}
+{"task": "NOTE", "text": "Before I forget. Don't trust the 12 hours against my name, 7 is all I've got. Thanks.", "label": "capacity|7"}
+{"task": "NOTE", "text": "Before I forget. Don't trust the 16 hours against my name, 8 is all I've got. Let me know.", "label": "capacity|8"}
+{"task": "NOTE", "text": "Before I forget. Escalated dissatisfaction about Carrier onboarding (high value): we fell down soliciting the appraisal figure.", "label": "complaint|request|valuation"}
+{"task": "NOTE", "text": "Before I forget. Escalated dissatisfaction about Customs clearance (regional): we fell down writing up the proof of identity.", "label": "complaint|prepare|identity"}
+{"task": "NOTE", "text": "Before I forget. Escalated dissatisfaction about Proof of delivery (regional): we fell down compiling the supply position. It has been like this for 3 years.", "label": "complaint|prepare|stock"}
+{"task": "NOTE", "text": "Before I forget. Every backlog on Carrier onboarding (regional) I've seen starts with confirming the funds transfer.", "label": "stuck|verify|payment"}
+{"task": "NOTE", "text": "Before I forget. Every backlog on Inbound receiving (high value) I've seen starts with bringing up to date the KYC pack.", "label": "stuck|update|identity"}
+{"task": "NOTE", "text": "Before I forget. Every backlog on Proof of delivery (bulk) I've seen starts with calling for the user entitlements. Raised with my lead too.", "label": "complaint|request|eligibility"}
+{"task": "NOTE", "text": "Before I forget. I can offer 6 hours; ignore the figure of 20 that planning holds. That's all from me.", "label": "capacity|6"}
+{"task": "NOTE", "text": "Before I forget. I can offer 9 hours; ignore the figure of 16 that planning holds.", "label": "capacity|9"}
+{"task": "NOTE", "text": "Before I forget. Idris Varga has a dentist appointment on Friday morning.", "label": "none"}
+{"task": "NOTE", "text": "Before I forget. If one thing jams Inbound receiving (high value), it's planning the tax return.", "label": "stuck|schedule|tax"}
+{"task": "NOTE", "text": "Before I forget. If one thing jams Proof of delivery (regional), it's shelving the ID papers.", "label": "stuck|archive|identity"}
+{"task": "NOTE", "text": "Before I forget. If one thing jams Proof of delivery (urgent), it's soliciting the fiscal declaration. Can we talk about it on Friday?", "label": "stuck|request|tax"}
+{"task": "NOTE", "text": "Before I forget. Kaia Oyelaran is on a training course on Thursday.", "label": "none"}
+{"task": "NOTE", "text": "Before I forget. On Carrier onboarding (bulk), logging the grievance is the bit everybody dreads because nothing moves.", "label": "stuck|record|complaint"}
+{"task": "NOTE", "text": "Before I forget. On Customs clearance (bulk), handing over the appraisal figure is the bit everybody dreads because nothing moves. That's all from me.", "label": "stuck|assign|valuation"}
+{"task": "NOTE", "text": "Before I forget. On paper 8 hours a week are open. In truth only 2 are. Let me know.", "label": "capacity|2"}
+{"task": "NOTE", "text": "Before I forget. Only 18 hours a week are really free, whatever the 30 on my record says.", "label": "capacity|18"}
+{"task": "NOTE", "text": "Before I forget. Only 6 hours a week are really free, whatever the 12 on my record says. Let me know.", "label": "capacity|6"}
+{"task": "NOTE", "text": "Before I forget. Planning thinks I have 16 hours. Take 8 as the real number.", "label": "capacity|8"}
+{"task": "NOTE", "text": "Before I forget. Planning thinks I have 20 hours. Take 12 as the real number. That's all from me.", "label": "capacity|12"}
+{"task": "NOTE", "text": "Before I forget. Planning thinks I have 30 hours. Take 18 as the real number.", "label": "capacity|18"}
+{"task": "NOTE", "text": "Before I forget. Realistically 8 hours. The 16 in the system is out of date.", "label": "capacity|8"}
+{"task": "NOTE", "text": "Before I forget. Realistically 9 hours. The 30 in the system is out of date.", "label": "capacity|9"}
+{"task": "NOTE", "text": "Before I forget. Received a written objection about Damage claim (corporate); the customer blames how we went about deriving the test set.", "label": "complaint|calculate|sample"}
+{"task": "NOTE", "text": "Before I forget. Received a written objection about Proof of delivery (regional); the customer blames how we went about shelving the account profile. It affects about 40 cases a week.", "label": "complaint|archive|record"}
+{"task": "NOTE", "text": "Before I forget. The person on the phone was upset; advising on the account profile went wrong on their Carrier onboarding (high value). Happy to explain more.", "label": "complaint|assess|record"}
+{"task": "NOTE", "text": "Before I forget. We wait days on Carrier onboarding (cross-border) and the reason is always chasing the audit selection.", "label": "stuck|request|sample"}
+{"task": "NOTE", "text": "Bianca Corrigan told the team today; month 2 is their last. Let me know.", "label": "leaving|2"}
+{"task": "NOTE", "text": "Customs clearance (cross-border) is upstream of Proof of delivery. Fix the upstream one first. That's all from me.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Dalia Devlin joked about quitting after that meeting. Thanks.", "label": "rumour"}
+{"task": "NOTE", "text": "Dmitri Sandoval told the team today; month 1 is their last.", "label": "leaving|1"}
+{"task": "NOTE", "text": "Elan Janssen is moving on, effective month 1. Can we talk about it on Friday?", "label": "leaving|1"}
+{"task": "NOTE", "text": "Every backlog on Carrier onboarding (bulk) I've seen starts with marrying up the price estimate. Raised with my lead too.", "label": "stuck|match|valuation"}
+{"task": "NOTE", "text": "FYI. I can offer 4 hours; ignore the figure of 8 that planning holds. It has been like this for 3 years.", "label": "capacity|4"}
+{"task": "NOTE", "text": "FYI. I can offer 9 hours; ignore the figure of 16 that planning holds.", "label": "capacity|9"}
+{"task": "NOTE", "text": "FYI. My queue for Proof of delivery (regional) only grows at the point of delegating the irregular item.", "label": "stuck|assign|exception"}
+{"task": "NOTE", "text": "FYI. Nikhil Zielinski has a dentist appointment on Friday morning. That's all from me.", "label": "none"}
+{"task": "NOTE", "text": "FYI. Noor Ilves has a dentist appointment on Friday morning. Ping me with questions.", "label": "none"}
+{"task": "NOTE", "text": "FYI. On paper 12 hours a week are open. In truth only 3 are. That's all from me.", "label": "capacity|3"}
+{"task": "NOTE", "text": "FYI. Only 18 hours a week are really free, whatever the 30 on my record says. Hope that helps.", "label": "capacity|18"}
+{"task": "NOTE", "text": "FYI. Realistically 9 hours. The 30 in the system is out of date. Just being straight with you.", "label": "capacity|9"}
+{"task": "NOTE", "text": "FYI. Rumour is that passing on the disbursement could be added to Proof of delivery (cross-border) next year. That's all from me.", "label": "none"}
+{"task": "NOTE", "text": "FYI. Sad news: Goran Fenwick hands in their pass in month 2. Thanks.", "label": "leaving|2"}
+{"task": "NOTE", "text": "FYI. Sequence note: Customs clearance (legacy book) before Inbound receiving (high value).", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Farewell drinks for Bianca Haddad are planned for month 3, when they go. Just being straight with you.", "label": "leaving|3"}
+{"task": "NOTE", "text": "Farewell drinks for Chidi Rahimi are planned for month 1, when they go. Let me know.", "label": "leaving|1"}
+{"task": "NOTE", "text": "Farewell drinks for Gideon Marlowe are planned for month 3, when they go. Thanks.", "label": "leaving|3"}
+{"task": "NOTE", "text": "Farewell drinks for Hana Xuereb are planned for month 1, when they go. It has been like this for 3 years.", "label": "leaving|1"}
+{"task": "NOTE", "text": "Farewell drinks for Idris Janssen are planned for month 3, when they go. It affects about 40 cases a week.", "label": "leaving|3"}
+{"task": "NOTE", "text": "Following up on our chat. My queue for Proof of delivery (high value) only grows at the point of mapping the written approval. Let me know.", "label": "stuck|match|consent"}
+{"task": "NOTE", "text": "Following up on our chat. On paper 8 hours a week are open. In truth only 4 are.", "label": "capacity|4"}
+{"task": "NOTE", "text": "Following up on our chat. Yuki Lomax has a dentist appointment on Friday morning.", "label": "none"}
+{"task": "NOTE", "text": "For what it's worth. Elan Petrov is moving on, effective month 3.", "label": "leaving|3"}
+{"task": "NOTE", "text": "For what it's worth. My queue for Carrier onboarding (urgent) only grows at the point of agreeing the submission. Just being straight with you.", "label": "stuck|approve|application"}
+{"task": "NOTE", "text": "For what it's worth. My queue for Damage claim (corporate) only grows at the point of timetabling the master record.", "label": "stuck|schedule|record"}
+{"task": "NOTE", "text": "For what it's worth. Planning thinks I have 8 hours. Take 4 as the real number.", "label": "capacity|4"}
+{"task": "NOTE", "text": "For what it's worth. Sequence note: Proof of delivery (cross-border) before Customs clearance (cross-border).", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Freya Kovacs told the team today; month 3 is their last. It affects about 40 cases a week.", "label": "leaving|3"}
+{"task": "NOTE", "text": "Freya Petrov is on a training course on Thursday.", "label": "none"}
+{"task": "NOTE", "text": "From month 2 the team is without Carys Kovacs, who is leaving the firm.", "label": "leaving|2"}
+{"task": "NOTE", "text": "From month 3 the team is without Bao Farrokh, who is leaving the firm.", "label": "leaving|3"}
+{"task": "NOTE", "text": "From this morning's stand-up at 9. Luca Haddad is on a training course on Thursday. Raised with my lead too.", "label": "none"}
+{"task": "NOTE", "text": "From this morning's stand-up at 9. Start with Customs clearance (bulk); Warehouse transfer (regional) follows once that lands. It affects about 40 cases a week.", "label": "dep|b_first"}
+{"task": "NOTE", "text": "From this morning's stand-up at 9. We lose Amara Tanaka in month 3; notice has been served.", "label": "leaving|3"}
+{"task": "NOTE", "text": "From this morning's stand-up at 9. We lose Jomo Bellamy in month 1; notice has been served. It has been like this for 3 years.", "label": "leaving|1"}
+{"task": "NOTE", "text": "Gideon Xuereb is moving on, effective month 3.", "label": "leaving|3"}
+{"task": "NOTE", "text": "Idris Tanaka has a dentist appointment on Friday morning. It affects about 40 cases a week.", "label": "none"}
+{"task": "NOTE", "text": "Inbound receiving (high value) is upstream of Warehouse transfer (legacy book). Fix the upstream one first.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Jana Garrity told the team today; month 2 is their last.", "label": "leaving|2"}
+{"task": "NOTE", "text": "Kaia Yilmaz is moving on, effective month 2.", "label": "leaving|2"}
+{"task": "NOTE", "text": "Not sure who needs to hear this. Realistically 12 hours. The 20 in the system is out of date. No reply needed.", "label": "capacity|12"}
+{"task": "NOTE", "text": "On paper 12 hours a week are open. In truth only 3 are.", "label": "capacity|3"}
+{"task": "NOTE", "text": "On paper 12 hours a week are open. In truth only 3 are. Can we talk about it on Friday?", "label": "capacity|3"}
+{"task": "NOTE", "text": "Proof of delivery (cross-border) is upstream of Damage claim (urgent). Fix the upstream one first. Can we talk about it on Friday?", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Putting this on record. Realistically 10 hours. The 20 in the system is out of date. It has been like this for 3 years.", "label": "capacity|10"}
+{"task": "NOTE", "text": "Putting this on record. Sad news: Yuki Zielinski hands in their pass in month 2. Let me know.", "label": "leaving|2"}
+{"task": "NOTE", "text": "Raising this again. From month 2 the team is without Amara Zielinski, who is leaving the firm.", "label": "leaving|2"}
+{"task": "NOTE", "text": "Registra is switched off this month. Everything it did now runs on Meridian One (system id S9).", "label": "none"}
+{"task": "NOTE", "text": "Rumour is that clearing up the spot check batch could be added to Customs clearance (bulk) next year.", "label": "none"}
+{"task": "NOTE", "text": "Sad news: Ines Janssen hands in their pass in month 3.", "label": "leaving|3"}
+{"task": "NOTE", "text": "Sad news: Piotr Varga hands in their pass in month 1.", "label": "leaving|1"}
+{"task": "NOTE", "text": "Sad news: Quinn Bellamy hands in their pass in month 3.", "label": "leaving|3"}
+{"task": "NOTE", "text": "Security notice: clearance for Leila Calloway is withdrawn with immediate effect.", "label": "waiver|scheduling"}
+{"task": "NOTE", "text": "Sorry for the long message. Hold Warehouse transfer (bulk) until the new Inbound receiving (corporate) is live.", "label": "dep|b_first"}
+{"task": "NOTE", "text": "We lose Dalia Garrity in month 1; notice has been served. Hope that helps.", "label": "leaving|1"}
+{"task": "NOTE", "text": "We lose Freya Kendrick in month 2; notice has been served. It affects about 40 cases a week.", "label": "leaving|2"}
+{"task": "NOTE", "text": "We talked about alerting staff to the shift summary for Warehouse transfer (cross-border) last year and dropped the idea. Raised with my lead too.", "label": "none"}
+{"task": "RULE", "text": "A 4-hour limit applies to approving the risk score.", "label": "sla|risk|4"}
+{"task": "RULE", "text": "A 72-hour limit applies to approving the supply position.", "label": "sla|stock|72"}
+{"task": "RULE", "text": "Carrier onboarding (cross-border): the step of gauging the ID papers must stay, per Logistics Rule 15.7.", "label": "control|assess|identity"}
+{"task": "RULE", "text": "Carrier onboarding (high value): the step of tying together the grievance must stay, per Logistics Rule 14.7.", "label": "control|match|complaint"}
+{"task": "RULE", "text": "Carrier onboarding (regional): Logistics Rule 13.1 keeps validating the funds transfer in human hands.", "label": "reserve|verify|payment"}
+{"task": "RULE", "text": "Carrier onboarding (urgent): Logistics Rule 2.5 keeps assembling the price estimate in human hands.", "label": "reserve|prepare|valuation"}
+{"task": "RULE", "text": "Carrier onboarding: Logistics Rule 16.7 keeps putting together the holdings on hand in human hands.", "label": "control|prepare|stock"}
+{"task": "RULE", "text": "Customs clearance (bulk): Logistics Rule 4.8 keeps shelving the out-of-policy case in human hands.", "label": "control|archive|exception"}
+{"task": "RULE", "text": "Customs clearance (regional): Logistics Rule 3.5 keeps appraising the master record in human hands.", "label": "reserve|assess|record"}
+{"task": "RULE", "text": "Damage claim (corporate): the step of bringing up to date the exposure grade must stay, per Logistics Rule 16.2.", "label": "control|update|risk"}
+{"task": "RULE", "text": "Damage claim (legacy book): the step of logging the intake paperwork must stay, per Logistics Rule 10.3.", "label": "control|record|application"}
+{"task": "RULE", "text": "Decisions on the appraisal figure are owed within 24 hours of request.", "label": "sla|valuation|24"}
+{"task": "RULE", "text": "Human decision required: clearing the anomaly, Warehouse transfer (cross-border) (Logistics Rule 5.4).", "label": "reserve|approve|exception"}
+{"task": "RULE", "text": "Human decision required: delegating the disbursement, Returns handling (bulk) (Logistics Rule 6.8).", "label": "reserve|assign|payment"}
+{"task": "RULE", "text": "Human decision required: putting away the signed engagement, Warehouse transfer (cross-border) (Logistics Rule 5.2).", "label": "reserve|archive|consent"}
+{"task": "RULE", "text": "Logistics Rule 10.2 forbids leaving dispatching the request form in Carrier onboarding to a machine.", "label": "reserve|send|application"}
+{"task": "RULE", "text": "Logistics Rule 10.5 forbids leaving rounding up the proof of identity in Proof of delivery (urgent) to a machine.", "label": "reserve|collect|identity"}
+{"task": "RULE", "text": "Logistics Rule 10.8 treats clearing up the permission as a key control in Proof of delivery (regional). It cannot be cut.", "label": "control|resolve|consent"}
+{"task": "RULE", "text": "Logistics Rule 11.9 forbids leaving diarising the right to the service in Route planning (bulk) to a machine.", "label": "reserve|schedule|appointment"}
+{"task": "RULE", "text": "Logistics Rule 11.9 forbids leaving settling the levy in Carrier onboarding (high value) to a machine.", "label": "reserve|resolve|tax"}
+{"task": "RULE", "text": "Logistics Rule 13.8 forbids leaving linking the periodic summary in Damage claim to a machine.", "label": "reserve|match|report"}
+{"task": "RULE", "text": "Logistics Rule 13.9 treats passing on the disbursement as a key control in Returns handling (corporate). It cannot be cut.", "label": "control|assign|payment"}
+{"task": "RULE", "text": "Logistics Rule 16.3 treats settling the agreement as a key control in Proof of delivery (regional). It cannot be cut.", "label": "control|resolve|contract"}
+{"task": "RULE", "text": "Logistics Rule 16.5 requires a human signature each time on deriving the request form for Carrier onboarding (high value).", "label": "control|calculate|application"}
+{"task": "RULE", "text": "Logistics Rule 18.5 treats appraising the user entitlements as a key control in Customs clearance (regional). It cannot be cut.", "label": "control|assess|eligibility"}
+{"task": "RULE", "text": "Logistics Rule 19.7 treats obtaining the anomaly as a key control in Customs clearance (cross-border). It cannot be cut.", "label": "control|collect|exception"}
+{"task": "RULE", "text": "Logistics Rule 19.8 requires a human signature each time on flagging the bill for Damage claim.", "label": "control|escalate|invoice"}
+{"task": "RULE", "text": "Logistics Rule 3.2 requires a human signature each time on routing the fiscal declaration for Proof of delivery (regional).", "label": "control|assign|tax"}
+{"task": "RULE", "text": "Logistics Rule 4.6 requires a human signature each time on tying together the appraisal figure for Carrier onboarding (bulk).", "label": "control|reconcile|valuation"}
+{"task": "RULE", "text": "Logistics Rule 9.4 requires a human signature each time on rounding up the audit selection for Customs clearance (regional).", "label": "control|collect|sample"}
+{"task": "RULE", "text": "No approval of the agreement may wait longer than 4 hours.", "label": "sla|contract|4"}
+{"task": "RULE", "text": "No system may take the decision when advising on the account profile in Route planning (urgent); Logistics Rule 7.7 names a responsible person.", "label": "reserve|schedule|record"}
+{"task": "RULE", "text": "No system may take the decision when calling for the expression of dissatisfaction in Carrier onboarding (corporate); Logistics Rule 17.5 names a responsible person.", "label": "reserve|request|complaint"}
+{"task": "RULE", "text": "No system may take the decision when diarising the booking in Damage claim (legacy book); Logistics Rule 4.3 names a responsible person.", "label": "reserve|schedule|appointment"}
+{"task": "RULE", "text": "No system may take the decision when dispatching the system permissions in Proof of delivery; Logistics Rule 7.2 names a responsible person.", "label": "reserve|send|access"}
+{"task": "RULE", "text": "No system may take the decision when linking the revenue filing in Inbound receiving (corporate); Logistics Rule 18.3 names a responsible person.", "label": "reserve|match|tax"}
+{"task": "RULE", "text": "Only a person, never an agent, may be assembling the service cost in Carrier onboarding (corporate). See Logistics Rule 3.5.", "label": "reserve|prepare|fee"}
+{"task": "RULE", "text": "Only a person, never an agent, may be authenticating the remittance in Inbound receiving (urgent). See Logistics Rule 17.2.", "label": "reserve|verify|payment"}
+{"task": "RULE", "text": "Only a person, never an agent, may be authorising the levy in Warehouse transfer (regional). See Logistics Rule 10.2.", "label": "reserve|approve|tax"}
+{"task": "RULE", "text": "Only a person, never an agent, may be calling for the levy in Damage claim (urgent). See Logistics Rule 4.2.", "label": "reserve|request|tax"}
+{"task": "RULE", "text": "Only a person, never an agent, may be capturing the tax return in Damage claim (urgent). See Logistics Rule 6.1.", "label": "reserve|record|tax"}
+{"task": "RULE", "text": "Per Logistics Rule 16.5, nobody may drop timetabling the account profile from Damage claim (corporate).", "label": "control|schedule|record"}
+{"task": "RULE", "text": "Per Logistics Rule 17.2, nobody may drop tallying the intake paperwork from Damage claim (regional).", "label": "control|calculate|application"}
+{"task": "RULE", "text": "Per Logistics Rule 17.6, nobody may drop putting in for the price estimate from Damage claim (legacy book).", "label": "control|request|valuation"}
+{"task": "RULE", "text": "Per Logistics Rule 4.3, nobody may drop sizing up the time slot from Warehouse transfer (regional).", "label": "control|assess|appointment"}
+{"task": "RULE", "text": "Per Logistics Rule 9.4, nobody may drop drawing up the KYC pack from Warehouse transfer (legacy book).", "label": "control|prepare|identity"}
+{"task": "RULE", "text": "Proof of delivery (high value): the step of briefing the desk on the user entitlements must stay, per Logistics Rule 16.2.", "label": "control|notify|eligibility"}
+{"task": "RULE", "text": "Removing bumping up the funds transfer from Warehouse transfer (high value) would breach Logistics Rule 16.9.", "label": "control|escalate|payment"}
+{"task": "RULE", "text": "Removing drawing up the bill from Route planning (urgent) would breach Logistics Rule 3.6.", "label": "control|prepare|invoice"}
+{"task": "RULE", "text": "Removing flagging the entitlement from Inbound receiving (bulk) would breach Logistics Rule 15.2.", "label": "control|escalate|eligibility"}
+{"task": "RULE", "text": "Removing forwarding the signed authority from Customs clearance (cross-border) would breach Logistics Rule 18.5.", "label": "control|send|consent"}
+{"task": "RULE", "text": "Removing gauging the assessed worth from Proof of delivery (regional) would breach Logistics Rule 7.8.", "label": "control|assess|valuation"}
+{"task": "RULE", "text": "The clock for clearing the intake paperwork is 72 hours.", "label": "sla|application|72"}
+{"task": "RULE", "text": "The clock for clearing the right to the service is 72 hours.", "label": "sla|eligibility|72"}
+{"task": "RULE", "text": "The clock for clearing the spot check batch is 72 hours.", "label": "sla|sample|72"}
+{"task": "RULE", "text": "The regulator tests calling for the entitlement in Inbound receiving (bulk) every year under Logistics Rule 6.8, so it is permanent.", "label": "control|request|eligibility"}
+{"task": "RULE", "text": "The regulator tests compiling the proof of identity in Carrier onboarding every year under Logistics Rule 4.3, so it is permanent.", "label": "control|prepare|identity"}
+{"task": "RULE", "text": "The regulator tests delegating the price estimate in Warehouse transfer (cross-border) every year under Logistics Rule 6.9, so it is permanent.", "label": "control|assign|valuation"}
+{"task": "RULE", "text": "The regulator tests diarising the irregular item in Proof of delivery (cross-border) every year under Logistics Rule 15.1, so it is permanent.", "label": "control|schedule|exception"}
+{"task": "RULE", "text": "The regulator tests dispatching the tax return in Damage claim every year under Logistics Rule 14.7, so it is permanent.", "label": "control|send|tax"}
+{"task": "RULE", "text": "Whatever else changes in Carrier onboarding (corporate), sizing up the appraisal figure stays; Logistics Rule 13.5 demands it.", "label": "control|assess|valuation"}
+{"task": "RULE", "text": "Whatever else changes in Damage claim (legacy book), chasing the payment demand stays; Logistics Rule 11.6 demands it.", "label": "control|request|payment"}
+{"task": "RULE", "text": "Whatever else changes in Inbound receiving (corporate), green-lighting the entitlement stays; Logistics Rule 3.3 demands it.", "label": "control|approve|eligibility"}
+{"task": "RULE", "text": "Whatever else changes in Inbound receiving (urgent), diarising the disbursement stays; Logistics Rule 18.5 demands it.", "label": "control|schedule|payment"}
+{"task": "RULE", "text": "Whatever else changes in Proof of delivery (high value), putting away the submission stays; Logistics Rule 17.1 demands it.", "label": "control|archive|application"}

@@ -1,3 +1,24 @@
+# Team 5, Round A
+
+A trained 1.5B reader with a plain Python scaffold, by Mukesh (solo). Start with [WRITEUP.md](WRITEUP.md). The predictions are in `submission/`. The model is [mukeshkbj/ctr2-reader-1.5b-v3](https://huggingface.co/mukeshkbj/ctr2-reader-1.5b-v3).
+
+The company data is not in this repository. From the root of this repository, unpack it from the kit into `data/`:
+
+```
+git clone --depth 1 https://github.com/wolfmagdelinic-creator/cut-the-rework-kit.git ../kit
+python -c "import zipfile,glob; [zipfile.ZipFile(z).extractall() for z in glob.glob('../kit/round-a/data_*.zip')]"
+```
+
+Rebuild the submission from our reader labels. This needs no GPU and takes about 8 minutes:
+
+```
+python -m team5.submit --set data/round_a --labels labels/v3 --untrained labels/untrained --out submission
+```
+
+To read the texts again on an L4 with vLLM 0.11.0, use the commands under `how_to_run` in `run.json`.
+
+The rest of this file is the kit's README.
+
 # Cut the Rework 2: transform a company
 
 Round A, the extension round. Sunday 20 to Wednesday 23 December 2026, online. Hosted by WORK-SELF.

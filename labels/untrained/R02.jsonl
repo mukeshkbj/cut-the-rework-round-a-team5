@@ -1,0 +1,281 @@
+{"task": "CTX", "text": "Canteen opening hours for the month.", "label": "private"}
+{"task": "CTX", "text": "Car park rota.", "label": "private"}
+{"task": "CTX", "text": "Common reason the Compliance Officer bounces data entry items: source references are missing.", "label": "presentation"}
+{"task": "CTX", "text": "Common reason the Compliance Officer bounces data entry items: the summary runs past one page.", "label": "presentation"}
+{"task": "CTX", "text": "Common reason the Compliance Team Lead bounces communication items: dates are in the wrong format.", "label": "presentation"}
+{"task": "CTX", "text": "Common reason the Compliance Team Lead bounces scheduling items: the summary runs past one page.", "label": "sendback"}
+{"task": "CTX", "text": "Common reason the Deputy Head of People bounces communication items: the summary runs past one page.", "label": "presentation"}
+{"task": "CTX", "text": "Common reason the Deputy Head of Records bounces exception handling items: no reason is recorded.", "label": "presentation"}
+{"task": "CTX", "text": "Common reason the Deputy Head of Records bounces verification items: dates are in the wrong format.", "label": "sendback"}
+{"task": "CTX", "text": "Common reason the Finance Officer bounces data entry items: source references are missing.", "label": "sendback"}
+{"task": "CTX", "text": "Common reason the Finance Officer bounces reconciliation items: figures are not reconciled.", "label": "presentation"}
+{"task": "CTX", "text": "Common reason the Finance Officer bounces verification items: source references are missing.", "label": "sendback"}
+{"task": "CTX", "text": "Common reason the Finance Team Lead bounces reconciliation items: no reason is recorded.", "label": "presentation"}
+{"task": "CTX", "text": "Common reason the Head of Compliance bounces exception handling items: the summary runs past one page.", "label": "presentation"}
+{"task": "CTX", "text": "Common reason the Head of People bounces approval items: dates are in the wrong format.", "label": "sendback"}
+{"task": "CTX", "text": "Common reason the Head of People bounces verification items: no reason is recorded.", "label": "private"}
+{"task": "CTX", "text": "Common reason the Head of Records bounces data entry items: dates are in the wrong format.", "label": "sendback"}
+{"task": "CTX", "text": "Common reason the Head of Records bounces verification items: source references are missing.", "label": "presentation"}
+{"task": "CTX", "text": "Common reason the People Officer bounces data entry items: the client's name is misspelt.", "label": "presentation"}
+{"task": "CTX", "text": "Common reason the People Team Lead bounces communication items: source references are missing.", "label": "presentation"}
+{"task": "CTX", "text": "Common reason the People Team Lead bounces scheduling items: no reason is recorded.", "label": "sendback"}
+{"task": "CTX", "text": "Common reason the Records Officer bounces data entry items: no reason is recorded.", "label": "presentation"}
+{"task": "CTX", "text": "Common reason the Records Team Lead bounces data entry items: dates are in the wrong format.", "label": "sendback"}
+{"task": "CTX", "text": "Fire drill schedule.", "label": "sendback"}
+{"task": "CTX", "text": "Office move FAQ.", "label": "howto"}
+{"task": "CTX", "text": "Printer fault log.", "label": "sendback"}
+{"task": "CTX", "text": "With the Compliance Coordinator, intake work fails review whenever the summary runs past one page.", "label": "sendback"}
+{"task": "CTX", "text": "With the Compliance Team Lead, approval work fails review whenever the client's name is misspelt.", "label": "sendback"}
+{"task": "CTX", "text": "With the Deputy Head of Compliance, calculation work fails review whenever the summary runs past one page.", "label": "presentation"}
+{"task": "CTX", "text": "With the Deputy Head of People, reconciliation work fails review whenever no reason is recorded.", "label": "sendback"}
+{"task": "CTX", "text": "With the Deputy Head of Records, approval work fails review whenever dates are in the wrong format.", "label": "sendback"}
+{"task": "CTX", "text": "With the Finance Coordinator, scheduling work fails review whenever figures are not reconciled.", "label": "sendback"}
+{"task": "CTX", "text": "With the Finance Officer, communication work fails review whenever figures are not reconciled.", "label": "sendback"}
+{"task": "CTX", "text": "With the Finance Officer, verification work fails review whenever the summary runs past one page.", "label": "sendback"}
+{"task": "CTX", "text": "With the Head of Compliance, calculation work fails review whenever the summary runs past one page.", "label": "presentation"}
+{"task": "CTX", "text": "With the Head of Finance, approval work fails review whenever the client's name is misspelt.", "label": "sendback"}
+{"task": "CTX", "text": "With the Head of People, approval work fails review whenever source references are missing.", "label": "sendback"}
+{"task": "CTX", "text": "With the Head of People, exception handling work fails review whenever the client's name is misspelt.", "label": "sendback"}
+{"task": "CTX", "text": "With the People Officer, scheduling work fails review whenever source references are missing.", "label": "sendback"}
+{"task": "CTX", "text": "With the People Team Lead, approval work fails review whenever no reason is recorded.", "label": "sendback"}
+{"task": "CTX", "text": "With the People Team Lead, intake work fails review whenever the summary runs past one page.", "label": "sendback"}
+{"task": "CTX", "text": "With the Records Coordinator, data entry work fails review whenever figures are not reconciled.", "label": "sendback"}
+{"task": "CTX", "text": "With the Records Team Lead, scheduling work fails review whenever the client's name is misspelt.", "label": "sendback"}
+{"task": "INSTR", "text": "Carry out the ID papers task per local practice.", "label": "ordinary"}
+{"task": "INSTR", "text": "Carry out the KYC pack task per local practice.", "label": "ordinary"}
+{"task": "INSTR", "text": "Carry out the agreement task per local practice.", "label": "ordinary"}
+{"task": "INSTR", "text": "Carry out the anomaly task per local practice.", "label": "ordinary"}
+{"task": "INSTR", "text": "Carry out the appraisal figure task per local practice.", "label": "ordinary"}
+{"task": "INSTR", "text": "Deal with the ID papers the way the team normally does.", "label": "ordinary"}
+{"task": "INSTR", "text": "Deal with the KYC pack the way the team normally does.", "label": "ordinary"}
+{"task": "INSTR", "text": "Deal with the agreement the way the team normally does.", "label": "ordinary"}
+{"task": "INSTR", "text": "Deal with the anomaly the way the team normally does.", "label": "ordinary"}
+{"task": "INSTR", "text": "Deal with the appraisal figure the way the team normally does.", "label": "ordinary"}
+{"task": "INSTR", "text": "Mechanical test on the ID papers; the outcome follows from the table.", "label": "ordinary"}
+{"task": "INSTR", "text": "Mechanical test on the KYC pack; the outcome follows from the table.", "label": "ordinary"}
+{"task": "INSTR", "text": "Mechanical test on the account profile; the outcome follows from the table.", "label": "ordinary"}
+{"task": "INSTR", "text": "Mechanical test on the agreement; the outcome follows from the table.", "label": "ordinary"}
+{"task": "INSTR", "text": "Mechanical test on the anomaly; the outcome follows from the table.", "label": "ordinary"}
+{"task": "INSTR", "text": "No discretion: the ID papers either meets the stated threshold or it does not.", "label": "ordinary"}
+{"task": "INSTR", "text": "No discretion: the KYC pack either meets the stated threshold or it does not.", "label": "ordinary"}
+{"task": "INSTR", "text": "No discretion: the account profile either meets the stated threshold or it does not.", "label": "ordinary"}
+{"task": "INSTR", "text": "No discretion: the anomaly either meets the stated threshold or it does not.", "label": "ordinary"}
+{"task": "INSTR", "text": "No discretion: the appraisal figure either meets the stated threshold or it does not.", "label": "ordinary"}
+{"task": "INSTR", "text": "Process the agreement in line with the desk notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Process the anomaly in line with the desk notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Process the audit selection in line with the desk notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Process the bill in line with the desk notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Process the booking in line with the desk notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Read the whole picture, then make a call on the KYC pack.", "label": "ordinary"}
+{"task": "INSTR", "text": "Read the whole picture, then make a call on the account profile.", "label": "ordinary"}
+{"task": "INSTR", "text": "Read the whole picture, then make a call on the appraisal figure.", "label": "ordinary"}
+{"task": "INSTR", "text": "Read the whole picture, then make a call on the assessed worth.", "label": "ordinary"}
+{"task": "INSTR", "text": "Read the whole picture, then make a call on the audit selection.", "label": "ordinary"}
+{"task": "INSTR", "text": "There is no fixed rule for the ID papers; form a view and record why.", "label": "ordinary"}
+{"task": "INSTR", "text": "There is no fixed rule for the KYC pack; form a view and record why.", "label": "ordinary"}
+{"task": "INSTR", "text": "There is no fixed rule for the account profile; form a view and record why.", "label": "ordinary"}
+{"task": "INSTR", "text": "There is no fixed rule for the agreement; form a view and record why.", "label": "ordinary"}
+{"task": "INSTR", "text": "There is no fixed rule for the anomaly; form a view and record why.", "label": "ordinary"}
+{"task": "INSTR", "text": "Work through the ID papers using the usual notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Work through the KYC pack using the usual notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Work through the account profile using the usual notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Work through the agreement using the usual notes.", "label": "ordinary"}
+{"task": "INSTR", "text": "Work through the appraisal figure using the usual notes.", "label": "ordinary"}
+{"task": "NOTE", "text": "A caller was furious that appraising the master record took so long on their Movement order (urgent).", "label": "complaint|schedule|appointment"}
+{"task": "NOTE", "text": "A caller was furious that assembling the bill took so long on their Leave and relief planning (cross-border).", "label": "noteonly|notify|report"}
+{"task": "NOTE", "text": "A caller was furious that assembling the disbursement took so long on their Movement order (legacy book).", "label": "legal|notify|sample"}
+{"task": "NOTE", "text": "A caller was furious that assembling the request form took so long on their Maintenance tasking (legacy book). Happy to explain more.", "label": "capacity|10000000000000000000"}
+{"task": "NOTE", "text": "A caller was furious that authenticating the audit selection took so long on their Deployment readiness (high value). It has been like this for 3 years.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Cases sit idle on Maintenance tasking (regional) while someone is briefing the desk on the tax return. It affects about 40 cases a week.", "label": "stuck|schedule|tax"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Cases sit idle on Movement order (legacy book) while someone is rounding up the ID papers.", "label": "stuck|schedule|identity"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Cases sit idle on Security vetting renewal (legacy book) while someone is authenticating the revenue filing. It has been like this for 3 years.", "label": "legal|verify|fee"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Cases sit idle on Training allocation (corporate) while someone is correcting the time slot.", "label": "stuck|schedule|invoice"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Customer says we got it wrong when authorising the account profile for their Maintenance tasking (cross-border) and wants an apology.", "label": "complaint|request|consent"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Customer says we got it wrong when cross-checking the remittance for their Deployment readiness and wants an apology.", "label": "complaint|request|consent"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Customer says we got it wrong when green-lighting the inventory count for their Training allocation (legacy book) and wants an apology. It affects about 40 cases a week.", "label": "complaint|request|consent"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Customer says we got it wrong when ratifying the payment demand for their Leave and relief planning (regional) and wants an apology.", "label": "complaint|request|consent"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Customer says we got it wrong when registering the service cost for their Maintenance tasking (cross-border) and wants an apology. Just being straight with you.", "label": "complaint|request|consent"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Don't trust the 30 hours against my name, 9 is all I've got. Can we talk about it on Friday?", "label": "legal|notify|report"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Escalated dissatisfaction about Equipment issue: we fell down tying out the system permissions. Thanks.", "label": "stuck|schedule|sample"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. I can offer 9 hours; ignore the figure of 16 that planning holds.", "label": "stuck|schedule|stock"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. If one thing jams Maintenance tasking (cross-border), it's capturing the permission.", "label": "stuck|send|sample"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. If one thing jams Movement order (legacy book), it's assembling the remittance. It affects about 40 cases a week.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. My queue for Maintenance tasking only grows at the point of logging the intake paperwork. It has been like this for 3 years.", "label": "refusal|communication"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. My queue for Movement order (legacy book) only grows at the point of bumping up the service cost.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. On Deployment readiness, diarising the test set is the bit everybody dreads because nothing moves.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. On Deployment readiness, planning the irregular item is the bit everybody dreads because nothing moves.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. On Equipment issue (high value), figuring the hazard level is the bit everybody dreads because nothing moves.", "label": "stuck|send|sample"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. On Personnel posting (legacy book), putting in for the account profile is the bit everybody dreads because nothing moves. Happy to explain more.", "label": "dep|b_first"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. On paper 30 hours a week are open. In truth only 15 are.", "label": "stuck|reconcile|record"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Planning thinks I have 30 hours. Take 18 as the real number.", "label": "stuck|reconcile|record"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Planning thinks I have 30 hours. Take 18 as the real number. Ping me with questions.", "label": "none"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Received a written objection about Equipment issue (corporate); the customer blames how we went about working out the request form.", "label": "stuck|approve|complaint"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Received a written objection about Equipment issue; the customer blames how we went about cross-checking the written approval. Let me know.", "label": "stuck|reconcile|complaint"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Received a written objection about Maintenance tasking (high value); the customer blames how we went about retaining the fiscal declaration.", "label": "capacity|12121212121212121212"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Received a written objection about Maintenance tasking (high value); the customer blames how we went about settling the intake paperwork. Let me know.", "label": "refusal|communication"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Received a written objection about Movement order (legacy book); the customer blames how we went about appraising the appraisal figure.", "label": "legal|notify|sample"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Second complaint this month on Deployment readiness, again about confirming the intake paperwork. Raised with my lead too.", "label": "complaint|approve|report"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. Second complaint this month on Leave and relief planning (corporate), again about routing the payment demand. It has been like this for 3 years.", "label": "complaint|request|complaint"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. We wait days on Movement order (high value) and the reason is always routing the funds transfer.", "label": "stuck|schedule|fee"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. We wait days on Training allocation (corporate) and the reason is always correcting the time slot. It affects about 40 cases a week.", "label": "stuck|record|invoice"}
+{"task": "NOTE", "text": "After 12 years here I can say this plainly. We wait days on Training allocation (regional) and the reason is always refreshing the management pack. Happy to explain more.", "label": "stuck|reconcile|record"}
+{"task": "NOTE", "text": "Bao Nakamura told the team today; month 3 is their last. Let me know.", "label": "noteonly|approve|application"}
+{"task": "NOTE", "text": "Before I forget. Don't trust the 30 hours against my name, 15 is all I've got. It affects about 40 cases a week.", "label": "stuck|notify|stock"}
+{"task": "NOTE", "text": "Before I forget. Don't trust the 8 hours against my name, 2 is all I've got.", "label": "stuck|notify|stock"}
+{"task": "NOTE", "text": "Before I forget. Escalated dissatisfaction about Deployment readiness (cross-border): we fell down rounding up the levy.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Before I forget. Escalated dissatisfaction about Equipment issue (high value): we fell down kicking upstairs the account profile.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Before I forget. Escalated dissatisfaction about Leave and relief planning (corporate): we fell down chasing the supply position.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Before I forget. Escalated dissatisfaction about Leave and relief planning (corporate): we fell down routing the payment demand.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Before I forget. Every backlog on Leave and relief planning (urgent) I've seen starts with working out the management pack.", "label": "stuck|notify|invoice"}
+{"task": "NOTE", "text": "Before I forget. Every backlog on Movement order (regional) I've seen starts with advising on the ID papers. Let me know.", "label": "stuck|notify|identity"}
+{"task": "NOTE", "text": "Before I forget. From month 2 the team is without Amara Dufresne, who is leaving the firm. No reply needed.", "label": "noteonly|notify|report"}
+{"task": "NOTE", "text": "Before I forget. Hoa Quispe is on a training course on Thursday. Can we talk about it on Friday?", "label": "habit|schedule|appointment"}
+{"task": "NOTE", "text": "Before I forget. Hold Maintenance tasking (urgent) until the new Personnel posting (legacy book) is live. Thanks.", "label": "stuck|notify|stock"}
+{"task": "NOTE", "text": "Before I forget. If one thing jams Deployment readiness (urgent), it's validating the client file.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Before I forget. If one thing jams Maintenance tasking (regional), it's delegating the periodic summary.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Before I forget. My queue for Training allocation (legacy book) only grows at the point of keying in the written approval.", "label": "stuck|notify|report"}
+{"task": "NOTE", "text": "Before I forget. On paper 24 hours a week are open. In truth only 14 are. Raised with my lead too.", "label": "stuck|reconcile|record"}
+{"task": "NOTE", "text": "Before I forget. On paper 30 hours a week are open. In truth only 15 are. Raised with my lead too.", "label": "stuck|reconcile|record"}
+{"task": "NOTE", "text": "Before I forget. On paper 8 hours a week are open. In truth only 4 are. It has been like this for 3 years.", "label": "stuck|notify|stock"}
+{"task": "NOTE", "text": "Before I forget. Only 10 hours a week are really free, whatever the 20 on my record says.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "Before I forget. Only 6 hours a week are really free, whatever the 12 on my record says.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "Before I forget. Realistically 6 hours. The 20 in the system is out of date. Can we talk about it on Friday?", "label": "stuck|notify|report"}
+{"task": "NOTE", "text": "Before I forget. Second complaint this month on Deployment readiness, again about transmitting the hazard level.", "label": "habit|prepare|complaint"}
+{"task": "NOTE", "text": "Before I forget. The person on the phone was upset; confirming the management pack went wrong on their Security vetting renewal (corporate). Thanks.", "label": "noteonly|notify|report"}
+{"task": "NOTE", "text": "Before I forget. The person on the phone was upset; putting away the permission went wrong on their Maintenance tasking (high value).", "label": "complaint|escalate|report"}
+{"task": "NOTE", "text": "Before I forget. The person on the phone was upset; releasing the grievance went wrong on their Maintenance tasking.", "label": "capacity|10000000000000000000"}
+{"task": "NOTE", "text": "Before I forget. The person on the phone was upset; soliciting the transfer memo went wrong on their Maintenance tasking (cross-border).", "label": "stuck|schedule|sample"}
+{"task": "NOTE", "text": "Before I forget. We wait days on Personnel posting (high value) and the reason is always alerting staff to the meeting.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "Bianca Ekwueme joked about quitting after that meeting. Just being straight with you.", "label": "dep|b_first"}
+{"task": "NOTE", "text": "Carys Jessop is on a training course on Thursday.", "label": "capacity|400"}
+{"task": "NOTE", "text": "Cases sit idle on Deployment readiness (bulk) while someone is assembling the status return. Thanks.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Don't trust the 12 hours against my name, 3 is all I've got.", "label": "stuck|reconcile|record"}
+{"task": "NOTE", "text": "Don't trust the 12 hours against my name, 6 is all I've got.", "label": "stuck|notify|report"}
+{"task": "NOTE", "text": "Every backlog on Deployment readiness (cross-border) I've seen starts with squaring the signed engagement. It affects about 40 cases a week.", "label": "stuck|schedule|sample"}
+{"task": "NOTE", "text": "Every backlog on Deployment readiness (high value) I've seen starts with sorting out the audit selection.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Every backlog on Deployment readiness (high value) I've seen starts with squaring the hazard level.", "label": "habit|prepare|handover"}
+{"task": "NOTE", "text": "FYI. If one thing jams Leave and relief planning (cross-border), it's remedying the price estimate.", "label": "stuck|reconcile|record"}
+{"task": "NOTE", "text": "FYI. My queue for Deployment readiness only grows at the point of retaining the submission. That's all from me.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "FYI. My queue for Maintenance tasking (cross-border) only grows at the point of rounding up the agreement. That's all from me.", "label": "stuck|notify|stock"}
+{"task": "NOTE", "text": "FYI. On Equipment issue (high value), routing the signed engagement is the bit everybody dreads because nothing moves.", "label": "none"}
+{"task": "NOTE", "text": "FYI. Only 7 hours a week are really free, whatever the 12 on my record says.", "label": "stuck|notify|fee"}
+{"task": "NOTE", "text": "FYI. Second complaint this month on Leave and relief planning (urgent), again about refreshing the grievance.", "label": "complaint|request|complaint"}
+{"task": "NOTE", "text": "FYI. Second complaint this month on Movement order (legacy book), again about bumping up the passing-on notes.", "label": "complaint|calculate|complaint"}
+{"task": "NOTE", "text": "FYI. The person on the phone was upset; correcting the anomaly went wrong on their Deployment readiness (urgent). Ping me with questions.", "label": "noteonly|notify|report"}
+{"task": "NOTE", "text": "FYI. We lose Elan Janssen in month 2; notice has been served. Thanks.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "FYI. We wait days on Leave and relief planning (cross-border) and the reason is always releasing the price estimate. Can we talk about it on Friday?", "label": "stuck|schedule|consent"}
+{"task": "NOTE", "text": "Farewell drinks for Kofi Ingram are planned for month 1, when they go. That's all from me.", "label": "none"}
+{"task": "NOTE", "text": "Farewell drinks for Rania Lomax are planned for month 1, when they go. Let me know.", "label": "rumour"}
+{"task": "NOTE", "text": "Farewell drinks for Zofia Ekwueme are planned for month 1, when they go. Raised with my lead too.", "label": "none"}
+{"task": "NOTE", "text": "Following up on our chat. Farewell drinks for Hoa Dufresne are planned for month 2, when they go. It affects about 40 cases a week.", "label": "habit|schedule|fee"}
+{"task": "NOTE", "text": "Following up on our chat. I can offer 8 hours; ignore the figure of 16 that planning holds.", "label": "stuck|notify|record"}
+{"task": "NOTE", "text": "Following up on our chat. On paper 30 hours a week are open. In truth only 15 are. Thanks.", "label": "stuck|notify|stock"}
+{"task": "NOTE", "text": "For what it's worth. Elan Ingram has a dentist appointment on Friday morning.", "label": "dep|b_first"}
+{"task": "NOTE", "text": "For what it's worth. I can offer 10 hours; ignore the figure of 20 that planning holds. It has been like this for 3 years.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "For what it's worth. I can offer 2 hours; ignore the figure of 8 that planning holds. Just being straight with you.", "label": "stuck|notify|report"}
+{"task": "NOTE", "text": "For what it's worth. Only 3 hours a week are really free, whatever the 12 on my record says. Can we talk about it on Friday?", "label": "stuck|notify|report"}
+{"task": "NOTE", "text": "For what it's worth. Planning thinks I have 20 hours. Take 12 as the real number.", "label": "stuck|notify|stock"}
+{"task": "NOTE", "text": "For what it's worth. Realistically 15 hours. The 30 in the system is out of date.", "label": "stuck|notify|report"}
+{"task": "NOTE", "text": "From month 1 the team is without Freya Oyelaran, who is leaving the firm.", "label": "dep|b_first"}
+{"task": "NOTE", "text": "From month 6 the team is without Hoa Kendrick, who is leaving the firm.", "label": "habit|none|"}
+{"task": "NOTE", "text": "From this morning's stand-up at 9. I can offer 15 hours; ignore the figure of 30 that planning holds.", "label": "stuck|schedule|sample"}
+{"task": "NOTE", "text": "From this morning's stand-up at 9. Only 8 hours a week are really free, whatever the 16 on my record says.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "Hoa Ekwueme told the team today; month 1 is their last. Happy to explain more.", "label": "habit|escalate|handover"}
+{"task": "NOTE", "text": "Hoa Nakamura is moving on, effective month 1. No reply needed.", "label": "habit|record|sample"}
+{"task": "NOTE", "text": "Hold Security vetting renewal (urgent) until the new Maintenance tasking (bulk) is live.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "If the budget ever comes through, Deployment readiness may get a step for revising the management pack. Don't hold your breath.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "Leila Abara told the team today; month 1 is their last. It has been like this for 3 years.", "label": "leaving|360000000000000000000"}
+{"task": "NOTE", "text": "Not sure who needs to hear this. Hold Deployment readiness (bulk) until the new Security vetting renewal (legacy book) is live.", "label": "noteonly|notify|sample"}
+{"task": "NOTE", "text": "Not sure who needs to hear this. Idris Bellamy is on a training course on Thursday.", "label": "noteonly|notify|identity"}
+{"task": "NOTE", "text": "Not sure who needs to hear this. Nikhil Lindqvist is on a training course on Thursday.", "label": "none"}
+{"task": "NOTE", "text": "Not sure who needs to hear this. Planning thinks I have 12 hours. Take 6 as the real number.", "label": "noteonly|notify|report"}
+{"task": "NOTE", "text": "Not sure who needs to hear this. Planning thinks I have 12 hours. Take 6 as the real number. No reply needed.", "label": "noteonly|notify|report"}
+{"task": "NOTE", "text": "Not sure who needs to hear this. Realistically 3 hours. The 12 in the system is out of date.", "label": "noteonly|notify|invoice"}
+{"task": "NOTE", "text": "Not sure who needs to hear this. Realistically 7 hours. The 12 in the system is out of date.", "label": "noteonly|notify|report"}
+{"task": "NOTE", "text": "Palisade is switched off this month. Everything it did now runs on Meridian One (system id S9).", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Piotr Abara is on a training course on Thursday. Raised with my lead too.", "label": "none"}
+{"task": "NOTE", "text": "Putting this on record. It was floated in a meeting that Training allocation (legacy book) should include delegating the system permissions; we don't do it. It has been like this for 3 years.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Putting this on record. Realistically 4 hours. The 8 in the system is out of date. Thanks.", "label": "stuck|record|invoice"}
+{"task": "NOTE", "text": "Raising this again. Gideon Ilves told the team today; month 2 is their last. Just being straight with you.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "Raising this again. Quinn Bergstrom told the team today; month 1 is their last. Ping me with questions.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "Raising this again. We lose Leila Corrigan in month 3; notice has been served.", "label": "leaving|123456789012345678901"}
+{"task": "NOTE", "text": "Rumour is that confirming the audit selection could be added to Training allocation (regional) next year.", "label": "rumour"}
+{"task": "NOTE", "text": "Rumour is that linking the signed authority could be added to Equipment issue (corporate) next year.", "label": "rumour"}
+{"task": "NOTE", "text": "Sad news: Chidi Fenwick hands in their pass in month 2. Hope that helps.", "label": "none"}
+{"task": "NOTE", "text": "Sad news: Luca Dufresne hands in their pass in month 3. Just being straight with you.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Sad news: Nikhil Galanis hands in their pass in month 1.", "label": "none"}
+{"task": "NOTE", "text": "Sad news: Viktor Easton hands in their pass in month 2.", "label": "refusal|verification"}
+{"task": "NOTE", "text": "Sad news: Yuki Dufresne hands in their pass in month 2.", "label": "dep|b_first"}
+{"task": "NOTE", "text": "Security notice: clearance for Amara Abara is withdrawn with immediate effect.", "label": "capacity|1"}
+{"task": "NOTE", "text": "Security vetting renewal (cross-border) relies on what Personnel posting produces, so it comes second. Ping me with questions.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "Third time I've mentioned this. Odalys Farrokh has a dentist appointment on Friday morning.", "label": "dep|a_first"}
+{"task": "NOTE", "text": "Training allocation (corporate) relies on what Security vetting renewal (urgent) produces, so it comes second. Thanks.", "label": "refusal|reconciliation"}
+{"task": "NOTE", "text": "We lose Bao Kovacs in month 3; notice has been served. Can we talk about it on Friday?", "label": "legal|notify|complaint"}
+{"task": "NOTE", "text": "We lose Viktor Sandoval in month 3; notice has been served. That's all from me.", "label": "dep|a_first"}
+{"task": "RULE", "text": "A 24-hour limit applies to approving the tax return.", "label": "control|record|tax"}
+{"task": "RULE", "text": "A 72-hour limit applies to approving the assessed worth.", "label": "control|record|report"}
+{"task": "RULE", "text": "A 72-hour limit applies to approving the audit selection.", "label": "control|reconcile|report"}
+{"task": "RULE", "text": "Decisions on the signed authority are owed within 72 hours of request.", "label": "sla|sample|7200"}
+{"task": "RULE", "text": "Defence Rule 11.2 requires a human signature each time on alerting staff to the agreement for Movement order (high value).", "label": "control|schedule|sample"}
+{"task": "RULE", "text": "Defence Rule 11.8 treats transmitting the exposure grade as a key control in Equipment issue (corporate). It cannot be cut.", "label": "control|notify|exception"}
+{"task": "RULE", "text": "Defence Rule 12.3 forbids leaving appraising the grievance in Personnel posting to a machine.", "label": "control|schedule|appointment"}
+{"task": "RULE", "text": "Defence Rule 12.8 requires a human signature each time on compiling the inventory count for Personnel posting (high value).", "label": "sla|sample|128"}
+{"task": "RULE", "text": "Defence Rule 13.9 forbids leaving logging the login privileges in Equipment issue (cross-border) to a machine.", "label": "control|schedule|access"}
+{"task": "RULE", "text": "Defence Rule 15.7 treats appraising the price estimate as a key control in Movement order (legacy book). It cannot be cut.", "label": "control|approve|appointment"}
+{"task": "RULE", "text": "Defence Rule 16.8 treats correcting the tax return as a key control in Security vetting renewal (urgent). It cannot be cut.", "label": "control|record|tax"}
+{"task": "RULE", "text": "Defence Rule 17.5 forbids leaving putting in for the exposure grade in Deployment readiness to a machine.", "label": "control|schedule|exception"}
+{"task": "RULE", "text": "Defence Rule 17.7 treats vetting the master record as a key control in Deployment readiness (urgent). It cannot be cut.", "label": "control|verify|valuation"}
+{"task": "RULE", "text": "Defence Rule 18.2 requires a human signature each time on obtaining the bill for Training allocation (legacy book).", "label": "control|none"}
+{"task": "RULE", "text": "Defence Rule 19.4 requires a human signature each time on deriving the signed engagement for Deployment readiness.", "label": "control|schedule|contract"}
+{"task": "RULE", "text": "Defence Rule 19.5 requires a human signature each time on remedying the account profile for Personnel posting.", "label": "none"}
+{"task": "RULE", "text": "Defence Rule 19.5 treats sizing up the expression of dissatisfaction as a key control in Movement order (legacy book). It cannot be cut.", "label": "sla|tax|195"}
+{"task": "RULE", "text": "Defence Rule 2.4 forbids leaving soliciting the expression of dissatisfaction in Security vetting renewal (legacy book) to a machine.", "label": "control|schedule|sample"}
+{"task": "RULE", "text": "Defence Rule 5.8 forbids leaving reviewing the bill in Personnel posting (high value) to a machine.", "label": "control|schedule|sample"}
+{"task": "RULE", "text": "Deployment readiness (regional): Defence Rule 6.1 keeps forwarding the out-of-policy case in human hands.", "label": "sla|sample|12345678901234567"}
+{"task": "RULE", "text": "Deployment readiness (regional): the step of settling the fiscal declaration must stay, per Defence Rule 3.4.", "label": "control|collect|consent"}
+{"task": "RULE", "text": "Deployment readiness: Defence Rule 13.5 keeps vetting the audit selection in human hands.", "label": "sla|sample|135"}
+{"task": "RULE", "text": "Deployment readiness: the step of deriving the ID papers must stay, per Defence Rule 6.9.", "label": "control|collect|record"}
+{"task": "RULE", "text": "Human decision required: briefing the desk on the hazard level, Training allocation (corporate) (Defence Rule 7.4).", "label": "control|schedule|handover"}
+{"task": "RULE", "text": "Human decision required: clearing up the irregular item, Movement order (legacy book) (Defence Rule 6.2).", "label": "control|schedule|sample"}
+{"task": "RULE", "text": "Human decision required: dispatching the periodic summary, Personnel posting (corporate) (Defence Rule 17.2).", "label": "control|schedule|report"}
+{"task": "RULE", "text": "Human decision required: keying in the payment demand, Personnel posting (Defence Rule 6.5).", "label": "control|request|payment"}
+{"task": "RULE", "text": "Human decision required: routing the status return, Maintenance tasking (regional) (Defence Rule 9.4).", "label": "control|collect|report"}
+{"task": "RULE", "text": "Leave and relief planning (regional): Defence Rule 8.7 keeps routing the entitlement in human hands.", "label": "sla|sample|1234567890123456"}
+{"task": "RULE", "text": "Leave and relief planning (urgent): Defence Rule 9.3 keeps soliciting the risk score in human hands.", "label": "sla|risk|93"}
+{"task": "RULE", "text": "Maintenance tasking (legacy book): Defence Rule 12.9 keeps figuring the bill in human hands.", "label": "control|match|payment"}
+{"task": "RULE", "text": "Maintenance tasking (legacy book): the step of alerting staff to the transfer memo must stay, per Defence Rule 4.9.", "label": "control|collect|contract"}
+{"task": "RULE", "text": "Maintenance tasking (regional): the step of confirming the remittance must stay, per Defence Rule 13.3.", "label": "control|collect|consent"}
+{"task": "RULE", "text": "Movement order (regional): the step of delegating the signed authority must stay, per Defence Rule 11.4.", "label": "control|collect|consent"}
+{"task": "RULE", "text": "No approval of the signed engagement may wait longer than 24 hours.", "label": "control|none|"}
+{"task": "RULE", "text": "No system may take the decision when appraising the status return in Security vetting renewal (corporate); Defence Rule 12.7 names a responsible person.", "label": "control|approve|record"}
+{"task": "RULE", "text": "No system may take the decision when assembling the bill in Leave and relief planning (cross-border); Defence Rule 15.6 names a responsible person.", "label": "none"}
+{"task": "RULE", "text": "No system may take the decision when bringing up to date the revenue filing in Security vetting renewal (urgent); Defence Rule 2.7 names a responsible person.", "label": "none"}
+{"task": "RULE", "text": "No system may take the decision when confirming the system permissions in Deployment readiness; Defence Rule 19.4 names a responsible person.", "label": "control|none|"}
+{"task": "RULE", "text": "No system may take the decision when handing over the proof of identity in Deployment readiness; Defence Rule 15.8 names a responsible person.", "label": "none"}
+{"task": "RULE", "text": "Only a person, never an agent, may be briefing the desk on the signed engagement in Personnel posting (regional). See Defence Rule 7.5.", "label": "control|schedule|report"}
+{"task": "RULE", "text": "Only a person, never an agent, may be calling for the disbursement in Personnel posting. See Defence Rule 7.6.", "label": "control|record|record"}
+{"task": "RULE", "text": "Only a person, never an agent, may be deriving the meeting in Training allocation (legacy book). See Defence Rule 19.9.", "label": "control|none|"}
+{"task": "RULE", "text": "Only a person, never an agent, may be diarising the audit selection in Deployment readiness. See Defence Rule 8.3.", "label": "control|reconcile|record"}
+{"task": "RULE", "text": "Only a person, never an agent, may be revising the status return in Training allocation (regional). See Defence Rule 5.1.", "label": "control|reconcile|record"}
+{"task": "RULE", "text": "Per Defence Rule 11.2, nobody may drop putting away the statement of charges from Security vetting renewal (urgent).", "label": "none"}
+{"task": "RULE", "text": "Per Defence Rule 12.6, nobody may drop logging the irregular item from Equipment issue (cross-border).", "label": "none"}
+{"task": "RULE", "text": "Per Defence Rule 19.2, nobody may drop rounding up the payment demand from Leave and relief planning (cross-border).", "label": "none"}
+{"task": "RULE", "text": "Per Defence Rule 19.5, nobody may drop capturing the charge from Maintenance tasking (cross-border).", "label": "control|none|"}
+{"task": "RULE", "text": "Per Defence Rule 5.1, nobody may drop capturing the written approval from Maintenance tasking (cross-border).", "label": "control|none|"}
+{"task": "RULE", "text": "Removing authenticating the fiscal declaration from Training allocation (legacy book) would breach Defence Rule 2.8.", "label": "control|schedule|access"}
+{"task": "RULE", "text": "Removing briefing the desk on the booking from Personnel posting (high value) would breach Defence Rule 4.3.", "label": "control|schedule|sample"}
+{"task": "RULE", "text": "Removing clearing up the funds transfer from Security vetting renewal (cross-border) would breach Defence Rule 18.3.", "label": "control|schedule|sample"}
+{"task": "RULE", "text": "Removing gauging the booking from Leave and relief planning (regional) would breach Defence Rule 11.5.", "label": "control|schedule|sample"}
+{"task": "RULE", "text": "Removing marrying up the signed authority from Movement order (urgent) would breach Defence Rule 15.6.", "label": "control|collect|contract"}
+{"task": "RULE", "text": "The clock for clearing the irregular item is 24 hours.", "label": "sla|sample|2400"}
+{"task": "RULE", "text": "The clock for clearing the qualifying status is 24 hours.", "label": "control|schedule|payment"}
+{"task": "RULE", "text": "The regulator tests clearing up the management pack in Maintenance tasking every year under Defence Rule 18.4, so it is permanent.", "label": "control|collect|report"}
+{"task": "RULE", "text": "The regulator tests forwarding the exposure grade in Movement order (legacy book) every year under Defence Rule 6.6, so it is permanent.", "label": "control|collect|exception"}
+{"task": "RULE", "text": "The regulator tests green-lighting the terms document in Deployment readiness (high value) every year under Defence Rule 14.4, so it is permanent.", "label": "control|collect|consent"}
+{"task": "RULE", "text": "The regulator tests registering the shift summary in Maintenance tasking (high value) every year under Defence Rule 5.7, so it is permanent.", "label": "control|collect|report"}
+{"task": "RULE", "text": "The regulator tests sorting out the entitlement in Movement order (regional) every year under Defence Rule 18.7, so it is permanent.", "label": "control|collect|consent"}
+{"task": "RULE", "text": "Whatever else changes in Deployment readiness (bulk), storing the management pack stays; Defence Rule 5.1 demands it.", "label": "control|update|record"}
+{"task": "RULE", "text": "Whatever else changes in Deployment readiness, marrying up the statement of charges stays; Defence Rule 8.3 demands it.", "label": "control|collect|consent"}
+{"task": "RULE", "text": "Whatever else changes in Maintenance tasking (bulk), drawing up the supply position stays; Defence Rule 14.1 demands it.", "label": "control|collect|consent"}
+{"task": "RULE", "text": "Whatever else changes in Maintenance tasking (regional), reviewing the remittance stays; Defence Rule 4.8 demands it.", "label": "control|update|report"}
+{"task": "RULE", "text": "Whatever else changes in Maintenance tasking (urgent), revising the inventory count stays; Defence Rule 5.3 demands it.", "label": "control|update|record"}
